@@ -1,0 +1,34 @@
+.elementor-add-analogwp-button {
+	background-color: #FF7965;
+	margin-left: 5px;
+}
+
+#analogwp-templates-modal .dialog-widget-content {
+    width: 95vw;
+    max-width: 1275px;
+    height: 800px;
+    height: 95vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#analogwp-templates {
+    text-align: left;
+}
+
+#analogwp-templates input[type=search] {
+    background: #fff;
+    border-radius: 0;
+    font-weight: bold;
+}
+
+#analogwp-templates > div {
+    margin: 0 -20px;
+}
+
+.elementor-add-analogwp-button {
+	background-image: url('../img/triangle.svg');
+	background-repeat: no-repeat;
+	background-size: 20px;
+	background-position: center;
+}
