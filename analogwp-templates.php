@@ -3,7 +3,7 @@
  * Plugin Name: AnalogWP Templates
  * Plugin URI:  https://analogwp.com/
  * Description: A handcrafted design library for Elementor templates.
- * Version:     1.0.0
+ * Version:     1.1
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -81,7 +81,7 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.0.0' );
+			define( 'ANG_VERSION', '1.1' );
 		}
 
 		// Plugin Folder Path.
@@ -116,6 +116,8 @@ final class Analog_Templates {
 		require_once ANG_PLUGIN_DIR . 'inc/api/class-local.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-analog-importer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-elementor.php';
+		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
+		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 	}
 
 	/**
@@ -130,6 +132,26 @@ final class Analog_Templates {
 
 		wp_enqueue_style( 'wp-components' );
 		wp_enqueue_style( 'analog-google-fonts', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600,700', [], '20190128' );
+
+		$script_suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? 'development' : 'production';
+
+		wp_deregister_script( 'react' );
+		wp_deregister_script( 'react-dom' );
+
+		wp_enqueue_script(
+			'react',
+			"https://cdn.jsdelivr.net/npm/react@16.8.4/umd/react.{$script_suffix}.min.js",
+			[],
+			'16.8.4',
+			true
+		);
+		wp_enqueue_script(
+			'react-dom',
+			"https://cdn.jsdelivr.net/npm/react-dom@16.8.4/umd/react-dom.{$script_suffix}.min.js",
+			[ 'react' ],
+			'16.8.4',
+			true
+		);
 
 		wp_enqueue_script(
 			'analogwp-app',
@@ -149,6 +171,8 @@ final class Analog_Templates {
 
 		if ( ! $favorites )  $favorites = [];
 
+		$current_user = wp_get_current_user();
+
 		wp_localize_script(
 			'analogwp-app',
 			'AGWP',
@@ -157,9 +181,15 @@ final class Analog_Templates {
 				'is_settings_page' => ( 'toplevel_page_analogwp_templates' === $hook ) ? true : false,
 				'favorites'        => $favorites,
 				'elementorURL'     => admin_url( 'edit.php?post_type=elementor_library' ),
-				'debugMode'        => defined( 'ANALOG_DEV_DEBUG' ),
+				'debugMode'        => ( defined( 'ANALOG_DEV_DEBUG' ) && ANALOG_DEV_DEBUG ),
 				'isPro'            => false,
+				'pluginURL'        => plugin_dir_url( __FILE__ ),
 				'permission'       => (bool) current_user_can( 'manage_options' ),
+				'user'             => [
+					'email' => $current_user->user_email,
+					'fname' => $current_user->user_firstname,
+					'lname' => $current_user->user_lastname,
+				],
 				'license'          => [
 					'status'  => Options::get_instance()->get( 'ang_license_key_status' ),
 					'message' => get_transient( 'ang_license_message' ),
@@ -171,10 +201,8 @@ final class Analog_Templates {
 		wp_add_inline_script( 'analogwp-app', $helpscout );
 		wp_add_inline_script( 'analogwp-app', "window.Beacon('init', 'a7572e82-da95-4f09-880e-5c1f071aaf07')" );
 
-		$current_user = wp_get_current_user();
-		$current_user = $current_user->data;
-		$version      = ANG_VERSION;
-		$url          = home_url();
+		$version = ANG_VERSION;
+		$url     = home_url();
 
 		$identify_customer = "Beacon('identify', {
 			name: '{$current_user->display_name}',
@@ -252,14 +280,29 @@ function analog_fail_load() {
 	echo '<div class="error"><p>' . $message . '</p></div>'; // @codingStandardsIgnoreLine
 }
 
+/**
+ * Fail loading, if WordPress version requirements not met.
+ *
+ * @since 1.1
+ * @return void
+ */
+function analog_fail_wp_version() {
+	/* translators: %s: WordPress version */
+	$message      = sprintf( esc_html__( 'Analog Templates requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING.', 'ang' ), '5.0' );
+	$html_message = sprintf( '<div class="error">%s</div>', wpautop( $message ) );
+	echo wp_kses_post( $html_message );
+}
+
 // Fire up plugin instance.
 add_action(
 	'plugins_loaded',
 	function() {
 		if ( ! did_action( 'elementor/loaded' ) ) {
-				add_action( 'admin_notices', __NAMESPACE__ . '\analog_fail_load' );
-
-				return;
+			add_action( 'admin_notices', __NAMESPACE__ . '\analog_fail_load' );
+			return;
+		} elseif ( ! version_compare( get_bloginfo( 'version' ), '5.0', '>=' ) ) {
+			add_action( 'admin_notices', __NAMESPACE__ . '\analog_fail_wp_version' );
+			return;
 		}
 
 		ANG();
