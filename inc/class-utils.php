@@ -64,6 +64,59 @@ class Utils extends Base {
 
 		update_option( '_ang_import_history', $imports );
 	}
+
+	/**
+	 * Get registered tokens.
+	 *
+	 * @param boolean $prefix Where to prefix selected Global Style Kit with 'Global: '.
+	 * @return array
+	 */
+	public static function get_tokens( $prefix = true ) {
+		$query = new \WP_Query(
+			[
+				'post_type'      => 'ang_tokens',
+				'posts_per_page' => -1,
+			]
+		);
+
+		if ( ! $query->have_posts() ) {
+			return [];
+		}
+
+		$tokens = [];
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			$post_id = \get_the_ID();
+
+			$global_token = (int) get_option( 'elementor_ang_global_kit' );
+			if ( $global_token && $post_id === $global_token && $prefix ) {
+				$title = __( 'Global: ', 'ang' ) . \get_the_title();
+			} else {
+				$title = \get_the_title();
+			}
+
+			$tokens[ $post_id ] = $title;
+		}
+
+		wp_reset_postdata();
+
+		return $tokens;
+	}
+
+	/**
+	 * Get global token post metadata.
+	 *
+	 * @return array|bool Tokens data.
+	 */
+	public static function get_global_token_data() {
+		$global_token = (int) \get_option( 'elementor_ang_global_kit' );
+
+		if ( $global_token ) {
+			return \get_post_meta( $global_token, '_tokens_data', true );
+		}
+
+		return false;
+	}
 }
 
 new Utils();

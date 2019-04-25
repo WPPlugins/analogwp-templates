@@ -3,7 +3,7 @@
  * Plugin Name: AnalogWP Templates
  * Plugin URI:  https://analogwp.com/
  * Description: A handcrafted design library for Elementor templates.
- * Version:     1.1.2
+ * Version:     1.2
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -81,7 +81,7 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.1.2' );
+			define( 'ANG_VERSION', '1.2' );
 		}
 
 		// Plugin Folder Path.
@@ -118,11 +118,10 @@ final class Analog_Templates {
 		require_once ANG_PLUGIN_DIR . 'inc/class-elementor.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
-
-		$beta_enabled = Options::get_instance()->get( 'ang_beta_features' );
-		if ( $beta_enabled ) {
-			require_once ANG_PLUGIN_DIR . 'inc/elementor/class-typography.php';
-		}
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-typography.php';
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-post-type.php';
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-analog-settings.php';
+		require_once ANG_PLUGIN_DIR . 'inc/upgrade-functions.php';
 	}
 
 	/**
@@ -188,6 +187,7 @@ final class Analog_Templates {
 				'elementorURL'     => admin_url( 'edit.php?post_type=elementor_library' ),
 				'debugMode'        => ( defined( 'ANALOG_DEV_DEBUG' ) && ANALOG_DEV_DEBUG ),
 				'isPro'            => false,
+				'version'          => ANG_VERSION,
 				'pluginURL'        => plugin_dir_url( __FILE__ ),
 				'permission'       => (bool) current_user_can( 'manage_options' ),
 				'user'             => [

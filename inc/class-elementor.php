@@ -17,6 +17,24 @@ class Elementor {
 	public function __construct() {
 		add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'enqueue_editor_scripts' ] );
 		add_action( 'elementor/preview/enqueue_styles', [ $this, 'enqueue_editor_scripts' ] );
+
+		add_action(
+			'elementor/finder/categories/init',
+			function( $categories_manager ) {
+				include_once ANG_PLUGIN_DIR . 'inc/elementor/class-finder-shortcuts.php';
+
+				$categories_manager->add_category( 'ang-shortcuts', new Finder_Shortcuts() );
+			}
+		);
+
+		add_action( 'elementor/controls/controls_registered', [ $this, 'register_controls' ] );
+	}
+
+	public function register_controls() {
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-ang-action.php';
+
+		$controls_manager = \Elementor\Plugin::$instance->controls_manager;
+		$controls_manager->register_control( 'ang_action', new \Analog\Elementor\ANG_Action() );
 	}
 
 	/**
@@ -82,6 +100,7 @@ class Elementor {
 				'is_settings_page' => false,
 				'favorites'        => $favorites,
 				'isPro'            => false,
+				'version'          => ANG_VERSION,
 				'pluginURL'        => ANG_PLUGIN_URL,
 				'license'          => [
 					'status'  => Options::get_instance()->get( 'ang_license_key_status' ),
