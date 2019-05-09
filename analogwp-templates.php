@@ -3,7 +3,7 @@
  * Plugin Name: AnalogWP Templates
  * Plugin URI:  https://analogwp.com/
  * Description: A handcrafted design library for Elementor templates.
- * Version:     1.2
+ * Version:     1.2.1
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -81,7 +81,7 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.2' );
+			define( 'ANG_VERSION', '1.2.1' );
 		}
 
 		// Plugin Folder Path.
@@ -120,6 +120,7 @@ final class Analog_Templates {
 		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-typography.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-post-type.php';
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-tools.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-analog-settings.php';
 		require_once ANG_PLUGIN_DIR . 'inc/upgrade-functions.php';
 	}
@@ -173,7 +174,9 @@ final class Analog_Templates {
 
 		$favorites = get_user_meta( get_current_user_id(), self::$user_meta_prefix, true );
 
-		if ( ! $favorites )  $favorites = [];
+		if ( ! $favorites ) {
+			$favorites = [];
+		}
 
 		$current_user = wp_get_current_user();
 
@@ -235,9 +238,9 @@ final class Analog_Templates {
 /**
  * The main function for that returns Analog_Templates.
  *
- * @return object|Analog_Templates The one true Analog_Templates Instance.
+ * @return void|Analog_Templates The one true Analog_Templates Instance.
  */
-function ANG() {
+function ANG() { // @codingStandardsIgnoreLine
 	return Analog_Templates::instance();
 }
 
