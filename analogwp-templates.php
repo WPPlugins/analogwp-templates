@@ -3,7 +3,7 @@
  * Plugin Name: AnalogWP Templates
  * Plugin URI:  https://analogwp.com/
  * Description: A handcrafted design library for Elementor templates.
- * Version:     1.2.1
+ * Version:     1.2.2
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -81,7 +81,7 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.2.1' );
+			define( 'ANG_VERSION', '1.2.2' );
 		}
 
 		// Plugin Folder Path.
@@ -166,6 +166,7 @@ final class Analog_Templates {
 				'react-dom',
 				'wp-components',
 				'wp-i18n',
+				'wp-html-entities',
 			],
 			filemtime( ANG_PLUGIN_DIR . 'assets/js/app.js' ),
 			true

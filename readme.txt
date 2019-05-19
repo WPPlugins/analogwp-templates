@@ -3,7 +3,7 @@ Contributors: analogwp, mauryaratan
 Requires at least: 5.0
 Requires PHP: 5.4
 Tested up to: 5.2
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Tags: elementor, landing page, design, website builder, templates
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -68,6 +68,10 @@ Our dedicated support team has your back. Please reach out via our website at ht
 3. Access AnalogWP templates directly under Elementor.
 
 == Changelog ==
+
+= 1.2.2 =
+* Fixed an issue with padding section media queries
+* Fix broken dependency on Settings page ahead of new Gutenberg version
 
 = 1.2.1 =
 * New: Added ability to import/export Style Kits 🎉.
