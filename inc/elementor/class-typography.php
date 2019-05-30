@@ -132,7 +132,7 @@ class Typography extends Module {
 					'name'           => 'ang_heading_' . $i,
 					/* translators: %s: Heading 1-6 type */
 					'label'          => sprintf( __( 'Heading %s', 'ang' ), $i ),
-					'selector'       => "body h{$i}, body .elementor-widget-heading h{$i}.elementor-heading-title",
+					'selector'       => "body h{$i}, body .elementor-widget-heading h{$i}.elementor-heading-title, body h{$i} a, body .elementor-widget-heading h{$i}.elementor-heading-title a",
 					'scheme'         => Scheme_Typography::TYPOGRAPHY_1,
 					'fields_options' => $this->get_default_typography_values( 'ang_heading_' . $i ),
 				]
@@ -213,7 +213,7 @@ class Typography extends Module {
 
 		foreach ( $settings as $setting ) {
 			$element->add_control(
-				'toggle_heading_size_' . $setting[0],
+				'ang_toggle_heading_size_' . $setting[0],
 				[
 					'label'        => $setting[1],
 					'type'         => Controls_Manager::POPOVER_TOGGLE,
@@ -316,7 +316,7 @@ class Typography extends Module {
 
 		foreach ( $settings as $setting ) {
 			$element->add_control(
-				'toggle_text_size' . $setting[0],
+				'ang_toggle_text_size' . $setting[0],
 				[
 					'label'        => $setting[1],
 					'type'         => Controls_Manager::POPOVER_TOGGLE,
