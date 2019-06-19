@@ -521,13 +521,13 @@ This file is distributed under the same license as the AnalogWP Templates plugin
 
 	// Reference: inc/elementor/class-typography.php:207
 	// Reference: inc/elementor/class-typography.php:310
-	// Reference: languages/ang-translations.php:526
-	__( 'Small', 'ang' ),
+	// Reference: languages/ang-translations.php:546
+	__( 'XXL', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:208
 	// Reference: inc/elementor/class-typography.php:311
-	// Reference: languages/ang-translations.php:531
-	__( 'Medium', 'ang' ),
+	// Reference: languages/ang-translations.php:541
+	__( 'XL', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:209
 	// Reference: inc/elementor/class-typography.php:312
@@ -536,13 +536,13 @@ This file is distributed under the same license as the AnalogWP Templates plugin
 
 	// Reference: inc/elementor/class-typography.php:210
 	// Reference: inc/elementor/class-typography.php:313
-	// Reference: languages/ang-translations.php:541
-	__( 'XL', 'ang' ),
+	// Reference: languages/ang-translations.php:531
+	__( 'Medium', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:211
 	// Reference: inc/elementor/class-typography.php:314
-	// Reference: languages/ang-translations.php:546
-	__( 'XXL', 'ang' ),
+	// Reference: languages/ang-translations.php:526
+	__( 'Small', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:229
 	// Reference: inc/elementor/class-typography.php:332
@@ -853,24 +853,24 @@ This file is distributed under the same license as the AnalogWP Templates plugin
 	// Reference: languages/ang-translations.php:855
 	__( 'Something went wrong.', 'ang' ),
 
-	// Reference: inc/api/class-local.php:330
+	// Reference: inc/api/class-local.php:332
 	// Reference: languages/ang-translations.php:859
 	__( 'Setting updated.', 'ang' ),
 
-	// Reference: inc/api/class-local.php:418
+	// Reference: inc/api/class-local.php:420
 	// Reference: languages/ang-translations.php:863
 	__( 'Unable to create a post', 'ang' ),
 
-	// Reference: inc/api/class-local.php:423
+	// Reference: inc/api/class-local.php:425
 	// Reference: languages/ang-translations.php:867
 	__( 'Token saved.', 'ang' ),
 
-	// Reference: inc/api/class-local.php:441
-	// Reference: inc/api/class-local.php:471
+	// Reference: inc/api/class-local.php:443
+	// Reference: inc/api/class-local.php:473
 	// Reference: languages/ang-translations.php:872
 	__( 'Please provide a valid post ID.', 'ang' ),
 
-	// Reference: inc/api/class-local.php:445
+	// Reference: inc/api/class-local.php:447
 	// Reference: languages/ang-translations.php:876
 	__( 'Invalid Post ID', 'ang' ),
 
