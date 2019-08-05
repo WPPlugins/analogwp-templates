@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name: AnalogWP Templates
+ * Plugin Name: Style Kits for Elementor
  * Plugin URI:  https://analogwp.com/
  * Description: A handcrafted design library for Elementor templates.
- * Version:     1.2.4
+ * Version:     1.3
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -81,7 +81,7 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.2.4' );
+			define( 'ANG_VERSION', '1.3' );
 		}
 
 		define( 'ANG_LAST_STABLE_VERSION', '1.2.2' );
@@ -138,7 +138,7 @@ final class Analog_Templates {
 		}
 
 		wp_enqueue_style( 'wp-components' );
-		wp_enqueue_style( 'analog-google-fonts', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600,700', [], '20190128' );
+		wp_enqueue_style( 'analog-google-fonts', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap', [], '20190716' );
 
 		$script_suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? 'development' : 'production';
 
@@ -168,6 +168,7 @@ final class Analog_Templates {
 				'react-dom',
 				'wp-components',
 				'wp-i18n',
+				'wp-api-fetch',
 				'wp-html-entities',
 			],
 			filemtime( ANG_PLUGIN_DIR . 'assets/js/app.js' ),
