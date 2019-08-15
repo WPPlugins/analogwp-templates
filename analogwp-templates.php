@@ -2,8 +2,8 @@
 /**
  * Plugin Name: Style Kits for Elementor
  * Plugin URI:  https://analogwp.com/
- * Description: A handcrafted design library for Elementor templates.
- * Version:     1.3
+ * Description: Style Kits adds intuitive styling controls in the Elementor editor that power-up your design workflow.
+ * Version:     1.3.1
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -47,6 +47,7 @@ final class Analog_Templates {
 
 			add_action( 'plugins_loaded', [ self::$instance, 'load_textdomain' ] );
 			add_action( 'admin_enqueue_scripts', [ self::$instance, 'scripts' ] );
+			add_filter( 'plugin_action_links_' . plugin_basename( ANG_PLUGIN_FILE ), [ self::$instance, 'plugin_action_links' ] );
 
 			self::$instance->includes();
 		}
@@ -81,7 +82,7 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.3' );
+			define( 'ANG_VERSION', '1.3.1' );
 		}
 
 		define( 'ANG_LAST_STABLE_VERSION', '1.2.2' );
@@ -121,6 +122,7 @@ final class Analog_Templates {
 		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-typography.php';
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-colors.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-post-type.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-tools.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-analog-settings.php';
@@ -238,6 +240,28 @@ final class Analog_Templates {
 	 */
 	public function load_textdomain() {
 		load_plugin_textdomain( 'ang', false, dirname( plugin_basename( ANG_PLUGIN_DIR ) ) . '/languages/' );
+	}
+
+	/**
+	 * Plugin action links.
+	 *
+	 * Adds action links to the plugin list table
+	 *
+	 * Fired by `plugin_action_links` filter.
+	 *
+	 * @since 1.3.1
+	 * @access public
+	 *
+	 * @param array $links An array of plugin action links.
+	 *
+	 * @return array An array of plugin action links.
+	 */
+	public function plugin_action_links( $links ) {
+		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'admin.php?page=analogwp_templates' ), __( 'Settings', 'ang' ) );
+
+		array_unshift( $links, $settings_link );
+
+		return $links;
 	}
 }
 
