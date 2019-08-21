@@ -26,7 +26,7 @@ This file is distributed under the same license as the Style Kits for Elementor 
 	__( 'Syncing...', 'ang' ),
 
 	// Reference: src/js/app/Nav.js:54
-	// Reference: inc/register-settings.php:33
+	// Reference: inc/register-settings.php:29
 	// Reference: languages/ang-translations.php:32
 	__( 'Library', 'ang' ),
 
@@ -695,513 +695,514 @@ This file is distributed under the same license as the Style Kits for Elementor 
 	__( 'Primary Accent', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:39
-	// Reference: languages/ang-translations.php:699
+	// Reference: languages/ang-translations.php:700
 	__( 'The primary accent color applies on Links.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:52
-	// Reference: languages/ang-translations.php:703
+	// Reference: languages/ang-translations.php:704
 	__( 'Secondary Accent', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:54
-	// Reference: languages/ang-translations.php:706
+	// Reference: languages/ang-translations.php:708
 	__( 'The default Button color. You can also set button colors in the Buttons tab.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:65
-	// Reference: languages/ang-translations.php:709
+	// Reference: languages/ang-translations.php:712
 	__( 'Text and Headings Color', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:67
-	// Reference: languages/ang-translations.php:712
+	// Reference: languages/ang-translations.php:716
 	__( 'Applies on the text and headings in the layout.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:79
 	// Reference: inc/elementor/tags/class-light-background.php:13
-	// Reference: languages/ang-translations.php:717
+	// Reference: languages/ang-translations.php:721
 	__( 'Light Background', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:81
-	// Reference: languages/ang-translations.php:720
+	// Reference: languages/ang-translations.php:725
 	__( 'Apply this color to sections or columns, using the <code>sk-light-bg</code>. The text inside will inherit the Text and titles color.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:92
 	// Reference: inc/elementor/tags/class-dark-background.php:13
-	// Reference: languages/ang-translations.php:725
+	// Reference: languages/ang-translations.php:730
 	__( 'Dark Background', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:94
-	// Reference: languages/ang-translations.php:728
+	// Reference: languages/ang-translations.php:734
 	__( 'Apply this color to sections or columns, using the <code>sk-dark-bg</code>. The text inside will inherit the <em>Text over Dark Background</em> color that can be set below.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:111
-	// Reference: languages/ang-translations.php:732
+	// Reference: languages/ang-translations.php:738
 	__( 'Text over dark background', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:113
-	// Reference: languages/ang-translations.php:735
+	// Reference: languages/ang-translations.php:742
 	__( 'This color will apply on the text in a section or column with the Dark Background Color, as it has been set above.', 'ang' ),
 
 	// Reference: inc/elementor/class-finder-shortcuts.php:23
-	// Reference: languages/ang-translations.php:739
+	// Reference: languages/ang-translations.php:746
 	__( 'Style Kits for Elementor Shortcuts', 'ang' ),
 
 	// Reference: inc/elementor/class-finder-shortcuts.php:36
-	// Reference: languages/ang-translations.php:743
+	// Reference: languages/ang-translations.php:750
 	__( 'Templates Library', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:33
-	// Reference: languages/ang-translations.php:747
+	// Reference: languages/ang-translations.php:754
 	__( 'Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:37
-	// Reference: languages/ang-translations.php:751
+	// Reference: languages/ang-translations.php:758
 	__( 'Add New Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:38
-	// Reference: languages/ang-translations.php:755
+	// Reference: languages/ang-translations.php:762
 	__( 'New Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:39
-	// Reference: languages/ang-translations.php:759
+	// Reference: languages/ang-translations.php:766
 	__( 'Edit Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:40
-	// Reference: languages/ang-translations.php:763
+	// Reference: languages/ang-translations.php:770
 	__( 'View Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:42
-	// Reference: languages/ang-translations.php:767
+	// Reference: languages/ang-translations.php:774
 	__( 'Search Style Kits', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:43
-	// Reference: languages/ang-translations.php:771
+	// Reference: languages/ang-translations.php:778
 	__( 'Parent Style Kits:', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:44
-	// Reference: languages/ang-translations.php:775
+	// Reference: languages/ang-translations.php:782
 	__( 'No Style Kit found.', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:45
-	// Reference: languages/ang-translations.php:779
+	// Reference: languages/ang-translations.php:786
 	__( 'No Style Kit found in Trash.', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:178
-	// Reference: languages/ang-translations.php:783
+	// Reference: languages/ang-translations.php:790
 	__( 'Export Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:199
-	// Reference: languages/ang-translations.php:787
+	// Reference: languages/ang-translations.php:794
 	__( 'Export', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:406
-	// Reference: languages/ang-translations.php:791
+	// Reference: languages/ang-translations.php:798
 	__( 'Import Style Kits', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:409
-	// Reference: languages/ang-translations.php:795
+	// Reference: languages/ang-translations.php:802
 	__( 'Choose an Analog template JSON file or a .zip archive of Analog Style Kits, and add them to the list of Style Kits available in your library.', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:420
-	// Reference: languages/ang-translations.php:799
+	// Reference: languages/ang-translations.php:806
 	__( 'Import Now', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:609
-	// Reference: languages/ang-translations.php:803
+	// Reference: languages/ang-translations.php:810
 	__( 'Rollback to Previous Version', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:639
-	// Reference: languages/ang-translations.php:808
+	// Reference: languages/ang-translations.php:815
 	/* translators: %s: Style kit title. */
 	__( 'Style Kit: %s <span style="color:#3152FF;">&#9679;</span>', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:663
-	// Reference: languages/ang-translations.php:812
+	// Reference: languages/ang-translations.php:819
 	__( 'Apply Global Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:704
-	// Reference: languages/ang-translations.php:816
+	// Reference: languages/ang-translations.php:823
 	__( 'Invalid/empty Post ID.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:105
-	// Reference: languages/ang-translations.php:820
+	// Reference: languages/ang-translations.php:827
 	__( 'Headings Typography', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:113
-	// Reference: languages/ang-translations.php:824
+	// Reference: languages/ang-translations.php:831
 	__( 'These settings apply to all Headings in your layout. You can still override individual values at each element.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:128
-	// Reference: languages/ang-translations.php:828
+	// Reference: languages/ang-translations.php:835
 	__( 'Default Headings Font', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:143
-	// Reference: languages/ang-translations.php:833
+	// Reference: languages/ang-translations.php:840
 	/* translators: %s: Heading 1-6 type */
 	__( 'Heading %s', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:168
 	// Reference: inc/elementor/class-typography.php:186
-	// Reference: languages/ang-translations.php:838
+	// Reference: languages/ang-translations.php:845
 	__( 'Body Typography', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:176
-	// Reference: languages/ang-translations.php:842
+	// Reference: languages/ang-translations.php:849
 	__( 'Recently Imported', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:210
-	// Reference: languages/ang-translations.php:846
+	// Reference: languages/ang-translations.php:853
 	__( 'Heading Sizes', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:216
 	// Reference: inc/elementor/class-typography.php:267
-	// Reference: languages/ang-translations.php:851
+	// Reference: languages/ang-translations.php:858
 	__( 'XXL', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:217
 	// Reference: inc/elementor/class-typography.php:268
 	// Reference: inc/elementor/class-typography.php:454
-	// Reference: languages/ang-translations.php:857
+	// Reference: languages/ang-translations.php:864
 	__( 'XL', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:218
 	// Reference: inc/elementor/class-typography.php:269
 	// Reference: inc/elementor/class-typography.php:306
 	// Reference: inc/elementor/class-typography.php:736
-	// Reference: languages/ang-translations.php:863
+	// Reference: languages/ang-translations.php:871
 	__( 'Large', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:219
 	// Reference: inc/elementor/class-typography.php:270
 	// Reference: inc/elementor/class-typography.php:305
 	// Reference: inc/elementor/class-typography.php:735
-	// Reference: languages/ang-translations.php:869
+	// Reference: languages/ang-translations.php:878
 	__( 'Medium', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:220
 	// Reference: inc/elementor/class-typography.php:271
 	// Reference: inc/elementor/class-typography.php:304
 	// Reference: inc/elementor/class-typography.php:734
-	// Reference: languages/ang-translations.php:875
+	// Reference: languages/ang-translations.php:885
 	__( 'Small', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:261
-	// Reference: languages/ang-translations.php:879
+	// Reference: languages/ang-translations.php:889
 	__( 'Text Sizes', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:303
 	// Reference: inc/elementor/class-typography.php:733
-	// Reference: languages/ang-translations.php:1059
+	// Reference: languages/ang-translations.php:894
 	__( 'Normal', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:307
 	// Reference: inc/elementor/class-typography.php:737
-	// Reference: languages/ang-translations.php:1062
+	// Reference: languages/ang-translations.php:899
 	__( 'Extra Large', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:313
 	// Reference: inc/elementor/class-typography.php:726
-	// Reference: languages/ang-translations.php:899
+	// Reference: languages/ang-translations.php:904
 	__( 'Outer Section Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:321
-	// Reference: languages/ang-translations.php:903
+	// Reference: languages/ang-translations.php:908
 	__( 'This padding applies <strong>only on the Outer Sections</strong> of your layout, and not on Inner Section widgets.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:363
-	// Reference: languages/ang-translations.php:907
+	// Reference: languages/ang-translations.php:912
 	__( 'Default Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:364
-	// Reference: languages/ang-translations.php:911
+	// Reference: languages/ang-translations.php:916
 	__( 'Narrow Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:365
-	// Reference: languages/ang-translations.php:915
+	// Reference: languages/ang-translations.php:920
 	__( 'Extended Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:366
-	// Reference: languages/ang-translations.php:919
+	// Reference: languages/ang-translations.php:924
 	__( 'Wide Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:367
-	// Reference: languages/ang-translations.php:923
+	// Reference: languages/ang-translations.php:928
 	__( 'Wider Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:373
-	// Reference: languages/ang-translations.php:927
+	// Reference: languages/ang-translations.php:932
 	__( 'Column Gaps', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:381
-	// Reference: languages/ang-translations.php:931
+	// Reference: languages/ang-translations.php:936
 	__( 'Set the default values of the column gaps. Based on Elementor&apos;s default sizes.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:408
-	// Reference: languages/ang-translations.php:935
+	// Reference: languages/ang-translations.php:940
 	__( 'Space Between Widgets', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:409
-	// Reference: languages/ang-translations.php:939
+	// Reference: languages/ang-translations.php:944
 	__( 'Sets the default space between widgets, overrides the default value set in Elementor > Style > Space Between Widgets.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:435
-	// Reference: languages/ang-translations.php:943
+	// Reference: languages/ang-translations.php:948
 	__( 'Buttons', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:443
-	// Reference: languages/ang-translations.php:947
+	// Reference: languages/ang-translations.php:952
 	__( 'Create the styles for each button size', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:450
-	// Reference: languages/ang-translations.php:951
+	// Reference: languages/ang-translations.php:956
 	__( 'XS', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:451
-	// Reference: languages/ang-translations.php:955
+	// Reference: languages/ang-translations.php:960
 	__( 'S', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:452
-	// Reference: languages/ang-translations.php:959
+	// Reference: languages/ang-translations.php:964
 	__( 'M', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:453
-	// Reference: languages/ang-translations.php:963
+	// Reference: languages/ang-translations.php:968
 	__( 'L', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:466
-	// Reference: languages/ang-translations.php:967
+	// Reference: languages/ang-translations.php:972
 	__( 'Typography', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:476
-	// Reference: languages/ang-translations.php:971
+	// Reference: languages/ang-translations.php:976
 	__( 'Text Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:488
-	// Reference: languages/ang-translations.php:975
+	// Reference: languages/ang-translations.php:980
 	__( 'Text Hover Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:500
-	// Reference: languages/ang-translations.php:979
+	// Reference: languages/ang-translations.php:984
 	__( 'Background Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:512
-	// Reference: languages/ang-translations.php:983
+	// Reference: languages/ang-translations.php:988
 	__( 'Background Hover Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:534
-	// Reference: languages/ang-translations.php:987
+	// Reference: languages/ang-translations.php:992
 	__( 'Border Radius', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:556
-	// Reference: languages/ang-translations.php:991
+	// Reference: languages/ang-translations.php:996
 	__( 'Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:605
-	// Reference: languages/ang-translations.php:995
+	// Reference: languages/ang-translations.php:1000
 	__( '<strong>You are editing the style kit that has been set as global.</strong> You can optionally choose a different Style Kit for this page below.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:614
-	// Reference: languages/ang-translations.php:999
+	// Reference: languages/ang-translations.php:1004
 	__( 'A style kit is a collection of all the custom styles added at page styling settings. Your Style Kit is updated every time you click the Update Style Kit Button below.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:618
-	// Reference: languages/ang-translations.php:1003
+	// Reference: languages/ang-translations.php:1008
 	__( 'Page Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:628
-	// Reference: languages/ang-translations.php:1007
+	// Reference: languages/ang-translations.php:1012
 	__( 'Update Your Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:638
-	// Reference: languages/ang-translations.php:1011
+	// Reference: languages/ang-translations.php:1016
 	__( 'Save all the styles as a Style Kit that you can apply on other pages or globally. Please note that only the custom styles added in the styles page are saved with the stylekit.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:642
-	// Reference: languages/ang-translations.php:1015
+	// Reference: languages/ang-translations.php:1020
 	__( 'Save Style Kit as...', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:645
-	// Reference: languages/ang-translations.php:1019
+	// Reference: languages/ang-translations.php:1024
 	__( 'Save as...', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:654
-	// Reference: languages/ang-translations.php:1024
+	// Reference: languages/ang-translations.php:1029
 	/* translators: %s: Link to Style Kits */
 	__( 'You can set a Global Style Kit <a href="%s" target="_blank">here</a>.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:680
-	// Reference: languages/ang-translations.php:1028
+	// Reference: languages/ang-translations.php:1033
 	__( 'Tools', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:685
-	// Reference: languages/ang-translations.php:1032
+	// Reference: languages/ang-translations.php:1037
 	__( 'This will reset all the custom style values added in the Style tab, and detach this page from any Style kits', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:689
-	// Reference: languages/ang-translations.php:1036
+	// Reference: languages/ang-translations.php:1041
 	__( 'Reset all styling', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:692
-	// Reference: languages/ang-translations.php:1040
+	// Reference: languages/ang-translations.php:1045
 	__( 'Reset all', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:696
-	// Reference: languages/ang-translations.php:1044
+	// Reference: languages/ang-translations.php:1049
 	__( 'Export styles as custom CSS text.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:700
-	// Reference: languages/ang-translations.php:1048
+	// Reference: languages/ang-translations.php:1053
 	__( 'Export Custom CSS', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:727
-	// Reference: languages/ang-translations.php:1052
+	// Reference: languages/ang-translations.php:1057
 	__( 'A Style Kits control that adds padding to your outer sections. You can edit the values', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:732
+	// Reference: languages/ang-translations.php:1060
 	__( 'No Padding', 'ang' ),
 
-	// Reference: inc/register-settings.php:32
-	// Reference: languages/ang-translations.php:1066
+	// Reference: inc/register-settings.php:28
+	// Reference: languages/ang-translations.php:1064
 	__( 'Style Kits Library', 'ang' ),
 
-	// Reference: inc/register-settings.php:38
-	// Reference: languages/ang-translations.php:1070
+	// Reference: inc/register-settings.php:34
+	// Reference: languages/ang-translations.php:1068
 	__( 'Kits', 'ang' ),
 
-	// Reference: inc/register-settings.php:76
-	// Reference: languages/ang-translations.php:1074
+	// Reference: inc/register-settings.php:71
+	// Reference: languages/ang-translations.php:1072
 	__( 'Imported Count', 'ang' ),
 
-	// Reference: inc/register-settings.php:88
-	// Reference: languages/ang-translations.php:1078
+	// Reference: inc/register-settings.php:83
+	// Reference: languages/ang-translations.php:1076
 	__( 'Imported templates', 'ang' ),
 
-	// Reference: languages/ang-translations.php:882
+	// Reference: languages/ang-translations.php:1079
 	__( 'Normal Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:885
+	// Reference: languages/ang-translations.php:1082
 	__( 'Small Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:888
+	// Reference: languages/ang-translations.php:1085
 	__( 'Medium Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:891
+	// Reference: languages/ang-translations.php:1088
 	__( 'Large Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:894
+	// Reference: languages/ang-translations.php:1091
 	__( 'Extra Large Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1056
+	// Reference: languages/ang-translations.php:1094
 	__( 'No Gap', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1081
+	// Reference: languages/ang-translations.php:1097
 	__( 'Sets the primary brand color, applies on Links.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1084
+	// Reference: languages/ang-translations.php:1100
 	__( 'Sets the default color for Buttons. You can also apply button colors in the Global buttons tab.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1087
+	// Reference: languages/ang-translations.php:1103
 	__( 'Text over light background', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1090
+	// Reference: languages/ang-translations.php:1106
 	__( 'Applies on the text and titles over a section or column with light bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1093
+	// Reference: languages/ang-translations.php:1109
 	__( 'Applies on the text and titles over a section or column with dark bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1096
+	// Reference: languages/ang-translations.php:1112
 	__( 'Apply the class <strong>sk-light-bg</strong> to a section or column to apply this color as a background. Text will inherit the <strong>Text over Light bg</strong> color.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1099
+	// Reference: languages/ang-translations.php:1115
 	__( 'Apply the class <strong>sk-dark-bg</strong> to a section or column to apply this color as a background. Text will inherit the <strong>Text over Dark bg</strong> color.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1102
+	// Reference: languages/ang-translations.php:1118
 	__( 'Default', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1105
+	// Reference: languages/ang-translations.php:1121
 	__( 'Narrow', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1108
+	// Reference: languages/ang-translations.php:1124
 	__( 'Extended', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1111
+	// Reference: languages/ang-translations.php:1127
 	__( 'Wide', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1114
+	// Reference: languages/ang-translations.php:1130
 	__( 'Wider', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1117
+	// Reference: languages/ang-translations.php:1133
 	__( 'Outer Section Gaps', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1120
+	// Reference: languages/ang-translations.php:1136
 	__( 'A handcrafted design library for Elementor templates.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1123
+	// Reference: languages/ang-translations.php:1139
 	__( 'Outer Section Gap', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1126
+	// Reference: languages/ang-translations.php:1142
 	__( 'Set the padding <strong>only for the outer section</strong>, does not apply on inner section widgets, in case you have any. You can tweak the section gap', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1129
+	// Reference: languages/ang-translations.php:1145
 	__( 'Set the padding <strong>only for the outer section</strong>, does not apply on inner section widgets, in case you have any. You can tweak the section gap here.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1132
+	// Reference: languages/ang-translations.php:1148
 	__( 'AnalogWP Templates', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1135
+	// Reference: languages/ang-translations.php:1151
 	__( 'Analog Templates', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1138
+	// Reference: languages/ang-translations.php:1154
 	__( 'AnalogWP Settings', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1141
+	// Reference: languages/ang-translations.php:1157
 	__( 'Meet Style Kits by AnalogWP', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1144
+	// Reference: languages/ang-translations.php:1160
 	__( 'Page Styles', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1147
+	// Reference: languages/ang-translations.php:1163
 	__( 'Font Size', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1150
+	// Reference: languages/ang-translations.php:1166
 	__( 'Line Height', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1153
+	// Reference: languages/ang-translations.php:1169
 	__( 'AnalogWP Shortcuts', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1156
+	// Reference: languages/ang-translations.php:1172
 	__( 'Applies to all links by default', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1159
+	// Reference: languages/ang-translations.php:1175
 	__( 'Adds a background color to all buttons on page.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1162
+	// Reference: languages/ang-translations.php:1178
 	__( 'Text and Headings (Dark)', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1165
+	// Reference: languages/ang-translations.php:1181
 	__( 'Applies on the text and titles over light bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1168
+	// Reference: languages/ang-translations.php:1184
 	__( 'Text and Headings (Light)', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1171
+	// Reference: languages/ang-translations.php:1187
 	__( 'Applies on the text and titles over dark bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1174
+	// Reference: languages/ang-translations.php:1190
 	__( 'If you are having issues with current version of Analog Templates, you can rollback to a previous stable version.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:29
-	// Reference: languages/ang-translations.php:1178
+	// Reference: languages/ang-translations.php:1194
 	_x( 'Global Colors', 'Section Title', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:34
-	// Reference: languages/ang-translations.php:1182
+	// Reference: languages/ang-translations.php:1198
 	_x( 'Style Kits', 'admin menu', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:35
-	// Reference: languages/ang-translations.php:1186
+	// Reference: languages/ang-translations.php:1202
 	_x( 'Style Kit', 'add new on admin bar', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:36
-	// Reference: languages/ang-translations.php:1190
+	// Reference: languages/ang-translations.php:1206
 	_x( 'Add New', 'book', 'ang' )
 );
 /* THIS IS THE END OF THE GENERATED FILE */
