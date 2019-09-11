@@ -2,15 +2,15 @@
 # This file is distributed under the same license as the Style Kits for Elementor plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Style Kits for Elementor 1.3.4\n"
+"Project-Id-Version: Style Kits for Elementor 1.3.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/analogwp-templates\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2019-08-28T11:29:02+00:00\n"
-"PO-Revision-Date: 2019-08-28T11:29:02+00:00\n"
+"POT-Creation-Date: 2019-09-11T18:50:08+00:00\n"
+"PO-Revision-Date: 2019-09-11T18:50:08+00:00\n"
 "X-Generator: WP-CLI 2.3.0\n"
 "X-Domain: ang\n"
 
@@ -47,11 +47,11 @@ msgid "Templates"
 msgstr ""
 
 #: src/js/app/Nav.js:62
-#: inc/elementor/class-ang-action.php:111
+#: inc/elementor/class-ang-action.php:117
 #: inc/elementor/class-finder-shortcuts.php:48
 #: inc/elementor/class-post-type.php:32
 #: inc/elementor/class-post-type.php:41
-#: inc/elementor/class-typography.php:636
+#: inc/elementor/class-typography.php:627
 #: inc/register-settings.php:18
 #: inc/register-settings.php:36
 #: inc/register-settings.php:44
@@ -61,7 +61,7 @@ msgid "Style Kits"
 msgstr ""
 
 #: src/js/app/Nav.js:63
-#: analogwp-templates.php:288
+#: analogwp-templates.php:290
 #: inc/elementor/class-finder-shortcuts.php:42
 #: inc/register-settings.php:45
 #: languages/ang-translations.php:52
@@ -239,7 +239,7 @@ msgid "Edit Template"
 msgstr ""
 
 #: src/js/app/Templates.js:316
-#: src/js/app/stylekits/stylekits.js:238
+#: src/js/app/stylekits/stylekits.js:240
 #: languages/ang-translations.php:193
 msgid "Importing "
 msgstr ""
@@ -300,7 +300,7 @@ msgid "Preview"
 msgstr ""
 
 #: src/js/app/Templates.js:410
-#: src/js/app/stylekits/stylekits.js:212
+#: src/js/app/stylekits/stylekits.js:214
 #: languages/ang-translations.php:242
 msgid "Import"
 msgstr ""
@@ -480,1184 +480,1186 @@ msgstr ""
 msgid "Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed."
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:148
+#: src/js/app/stylekits/stylekits.js:150
 #: languages/ang-translations.php:386
 msgid "These are some Style Kit presets that you can use as a starting point. Once you import a Style Kit, it will be added to your"
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:148
+#: src/js/app/stylekits/stylekits.js:150
 #: languages/ang-translations.php:390
 msgid "Style Kits list"
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:149
+#: src/js/app/stylekits/stylekits.js:151
 #: languages/ang-translations.php:394
 msgid "You will then be able to apply on any page."
 msgstr ""
 
 #. translators: %s: Link text
-#: src/js/app/stylekits/stylekits.js:150
-#: inc/elementor/class-ang-action.php:108
+#: src/js/app/stylekits/stylekits.js:152
+#: inc/elementor/class-ang-action.php:114
 #: languages/ang-translations.php:400
 msgid "Learn more"
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:181
+#: src/js/app/stylekits/stylekits.js:183
 #: languages/ang-translations.php:404
 msgid "A Style Kit already exists with the same name. To import it again please enter a new name below:"
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:185
+#: src/js/app/stylekits/stylekits.js:187
 #: languages/ang-translations.php:408
 msgid "Please try a different as a Style Kit with same name already exists."
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:189
+#: src/js/app/stylekits/stylekits.js:191
 #: languages/ang-translations.php:412
 msgid "Enter a Style Kit Name"
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:224
+#: src/js/app/stylekits/stylekits.js:226
 #: languages/ang-translations.php:416
 msgid "The Style Kit has been imported to your library."
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:225
+#: src/js/app/stylekits/stylekits.js:227
 #: languages/ang-translations.php:420
 msgid "%s has been imported and is now available in the Style Kits dropdown"
 msgstr ""
 
-#: src/js/app/stylekits/stylekits.js:232
+#: src/js/app/stylekits/stylekits.js:234
 #: inc/register-settings.php:53
-#: languages/ang-translations.php:1176
+#: languages/ang-translations.php:425
 msgid "Manage Style Kits"
 msgstr ""
 
 #. Plugin Name of the plugin
 #: inc/register-settings.php:17
-#: languages/ang-translations.php:429
+#: languages/ang-translations.php:430
 msgid "Style Kits for Elementor"
 msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#: languages/ang-translations.php:434
+#: languages/ang-translations.php:435
 msgid "https://analogwp.com/"
 msgstr ""
 
 #. Description of the plugin
-#: languages/ang-translations.php:438
+#: languages/ang-translations.php:439
 msgid "Style Kits adds intuitive styling controls in the Elementor editor that power-up your design workflow."
 msgstr ""
 
 #. Author of the plugin
-#: languages/ang-translations.php:442
+#: languages/ang-translations.php:443
 msgid "AnalogWP"
 msgstr ""
 
 #: analogwp-templates.php:64
 #: analogwp-templates.php:74
-#: languages/ang-translations.php:447
+#: languages/ang-translations.php:448
 msgid "Cheatin&#8217; huh?"
 msgstr ""
 
-#: analogwp-templates.php:332
-#: languages/ang-translations.php:451
+#: analogwp-templates.php:334
+#: languages/ang-translations.php:452
 msgid "Analog Templates is not working because you need to activate the Elementor plugin."
 msgstr ""
 
-#: analogwp-templates.php:333
-#: languages/ang-translations.php:455
+#: analogwp-templates.php:335
+#: languages/ang-translations.php:456
 msgid "Activate Elementor Now"
 msgstr ""
 
-#: analogwp-templates.php:340
-#: languages/ang-translations.php:459
+#: analogwp-templates.php:342
+#: languages/ang-translations.php:460
 msgid "Analog Templates is not working because you need to install the Elementor plugin."
 msgstr ""
 
-#: analogwp-templates.php:341
-#: languages/ang-translations.php:463
+#: analogwp-templates.php:343
+#: languages/ang-translations.php:464
 msgid "Install Elementor Now"
 msgstr ""
 
 #. translators: %s: WordPress version
-#: analogwp-templates.php:355
-#: languages/ang-translations.php:468
+#: analogwp-templates.php:357
+#: languages/ang-translations.php:469
 msgid "Analog Templates requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING."
 msgstr ""
 
 #: inc/api/class-local.php:338
-#: languages/ang-translations.php:472
+#: languages/ang-translations.php:473
 msgid "Setting updated."
 msgstr ""
 
 #: inc/api/class-local.php:426
-#: languages/ang-translations.php:476
+#: languages/ang-translations.php:477
 msgid "Unable to create a post"
 msgstr ""
 
 #: inc/api/class-local.php:431
-#: languages/ang-translations.php:480
+#: languages/ang-translations.php:481
 msgid "Token saved."
 msgstr ""
 
 #: inc/api/class-local.php:449
 #: inc/api/class-local.php:479
-#: languages/ang-translations.php:485
+#: languages/ang-translations.php:486
 msgid "Please provide a valid post ID."
 msgstr ""
 
 #: inc/api/class-local.php:453
-#: languages/ang-translations.php:489
+#: languages/ang-translations.php:490
 msgid "Invalid Post ID"
 msgstr ""
 
 #: inc/api/class-local.php:522
-#: languages/ang-translations.php:493
+#: languages/ang-translations.php:494
 msgid "Invalid Style Kit ID."
 msgstr ""
 
 #: inc/api/class-local.php:528
-#: languages/ang-translations.php:497
+#: languages/ang-translations.php:498
 msgid "Error occured while requesting Style Kit data."
 msgstr ""
 
 #: inc/api/class-local.php:558
-#: languages/ang-translations.php:501
+#: languages/ang-translations.php:502
 msgid "Style Kit imported"
 msgstr ""
 
 #: inc/class-base.php:41
 #: inc/class-base.php:51
-#: languages/ang-translations.php:506
+#: languages/ang-translations.php:507
 msgid "Something went wrong."
 msgstr ""
 
 #: inc/class-cron.php:41
-#: languages/ang-translations.php:510
+#: languages/ang-translations.php:511
 msgid "Once Weekly"
 msgstr ""
 
 #: inc/class-elementor.php:42
-#: languages/ang-translations.php:514
+#: languages/ang-translations.php:515
 msgid "AnalogWP Classes"
 msgstr ""
 
 #: inc/class-licensemanager.php:62
-#: languages/ang-translations.php:518
+#: languages/ang-translations.php:519
 msgid "Theme License"
 msgstr ""
 
 #: inc/class-licensemanager.php:63
-#: languages/ang-translations.php:522
+#: languages/ang-translations.php:523
 msgid "Enter your theme license key received upon purchase from <a target=\"_blank\" href=\"https://analogwp.com/account/\">AnalogWP</a>."
 msgstr ""
 
 #: inc/class-licensemanager.php:67
-#: languages/ang-translations.php:526
+#: languages/ang-translations.php:527
 msgid "License Key"
 msgstr ""
 
 #: inc/class-licensemanager.php:68
-#: languages/ang-translations.php:530
+#: languages/ang-translations.php:531
 msgid "License Action"
 msgstr ""
 
 #: inc/class-licensemanager.php:69
-#: languages/ang-translations.php:534
+#: languages/ang-translations.php:535
 msgid "Deactivate License"
 msgstr ""
 
 #: inc/class-licensemanager.php:70
-#: languages/ang-translations.php:538
+#: languages/ang-translations.php:539
 msgid "Activate License"
 msgstr ""
 
 #: inc/class-licensemanager.php:71
 #: inc/class-licensemanager.php:90
-#: languages/ang-translations.php:543
+#: languages/ang-translations.php:544
 msgid "License status is unknown."
 msgstr ""
 
 #: inc/class-licensemanager.php:72
-#: languages/ang-translations.php:547
+#: languages/ang-translations.php:548
 msgid "Renew?"
 msgstr ""
 
 #: inc/class-licensemanager.php:73
-#: languages/ang-translations.php:551
+#: languages/ang-translations.php:552
 msgid "unlimited"
 msgstr ""
 
 #: inc/class-licensemanager.php:74
-#: languages/ang-translations.php:555
+#: languages/ang-translations.php:556
 msgid "License key is active."
 msgstr ""
 
 #. translators: %s: expiration date
 #: inc/class-licensemanager.php:76
-#: languages/ang-translations.php:560
+#: languages/ang-translations.php:561
 msgid "Expires %s."
 msgstr ""
 
 #: inc/class-licensemanager.php:77
-#: languages/ang-translations.php:564
+#: languages/ang-translations.php:565
 msgid "Lifetime License."
 msgstr ""
 
 #. translators: %1$s: active sites, %2$s: sites limit
 #: inc/class-licensemanager.php:79
-#: languages/ang-translations.php:569
+#: languages/ang-translations.php:570
 msgid "You have %1$s / %2$s sites activated."
 msgstr ""
 
 #. translators: %s: product name
 #: inc/class-licensemanager.php:81
-#: languages/ang-translations.php:574
+#: languages/ang-translations.php:575
 msgid "License key expired %s."
 msgstr ""
 
 #: inc/class-licensemanager.php:82
-#: languages/ang-translations.php:578
+#: languages/ang-translations.php:579
 msgid "License key has expired."
 msgstr ""
 
 #: inc/class-licensemanager.php:83
-#: languages/ang-translations.php:582
+#: languages/ang-translations.php:583
 msgid "License keys do not match. <br><br> Enter your theme license key received upon purchase from <a target=\"_blank\" href=\"https://analogwp.com/account/\">AnalogWP</a>."
 msgstr ""
 
 #: inc/class-licensemanager.php:87
-#: languages/ang-translations.php:586
+#: languages/ang-translations.php:587
 msgid "License is inactive."
 msgstr ""
 
 #: inc/class-licensemanager.php:88
-#: languages/ang-translations.php:590
+#: languages/ang-translations.php:591
 msgid "License key is disabled."
 msgstr ""
 
 #: inc/class-licensemanager.php:89
-#: languages/ang-translations.php:594
+#: languages/ang-translations.php:595
 msgid "Site is inactive."
 msgstr ""
 
 #: inc/class-licensemanager.php:91
-#: languages/ang-translations.php:598
+#: languages/ang-translations.php:599
 msgid "Updating this theme will lose any customizations you have made. 'Cancel' to stop, 'OK' to update."
 msgstr ""
 
 #: inc/class-licensemanager.php:92
-#: languages/ang-translations.php:602
+#: languages/ang-translations.php:603
 msgid "<strong>%1$s %2$s</strong> is available. <a href=\"%3$s\" class=\"thickbox\" title=\"%4$s\">Check out what's new</a> or <a href=\"%5$s\" %6$s>update now</a>."
 msgstr ""
 
 #: inc/class-licensemanager.php:338
 #: inc/class-licensemanager.php:376
 #: inc/class-licensemanager.php:435
-#: languages/ang-translations.php:608
+#: languages/ang-translations.php:609
 msgid "An error occurred, please try again."
 msgstr ""
 
 #. translators: %s: expiration date
 #: inc/class-licensemanager.php:348
-#: languages/ang-translations.php:613
+#: languages/ang-translations.php:614
 msgid "Your license key expired on %s."
 msgstr ""
 
 #: inc/class-licensemanager.php:354
-#: languages/ang-translations.php:617
+#: languages/ang-translations.php:618
 msgid "Your license key has been disabled."
 msgstr ""
 
 #: inc/class-licensemanager.php:358
-#: languages/ang-translations.php:621
+#: languages/ang-translations.php:622
 msgid "Invalid license."
 msgstr ""
 
 #: inc/class-licensemanager.php:363
-#: languages/ang-translations.php:625
+#: languages/ang-translations.php:626
 msgid "Your license is not active for this URL."
 msgstr ""
 
 #. translators: %s: site name/email
 #: inc/class-licensemanager.php:368
-#: languages/ang-translations.php:630
+#: languages/ang-translations.php:631
 msgid "This appears to be an invalid license key for %s."
 msgstr ""
 
 #: inc/class-licensemanager.php:372
-#: languages/ang-translations.php:634
+#: languages/ang-translations.php:635
 msgid "Your license key has reached its activation limit."
 msgstr ""
 
 #: inc/class-quick-edit.php:54
 #: inc/class-quick-edit.php:125
 #: inc/elementor/class-post-type.php:33
-#: languages/ang-translations.php:640
+#: languages/ang-translations.php:641
 msgid "Style Kit"
 msgstr ""
 
 #: inc/class-utils.php:100
-#: languages/ang-translations.php:644
+#: languages/ang-translations.php:645
 msgid "Global: "
 msgstr ""
 
 #: inc/elementor/class-analog-settings.php:33
-#: languages/ang-translations.php:648
+#: languages/ang-translations.php:649
 msgid "Global Stylekit Settings Saved. It's recommended to close any open elementor tabs in your browser, and re-open them, for the effect to apply."
 msgstr ""
 
 #: inc/elementor/class-analog-settings.php:49
-#: inc/elementor/class-ang-action.php:98
-#: languages/ang-translations.php:653
+#: inc/elementor/class-ang-action.php:104
+#: languages/ang-translations.php:654
 msgid "— Select a Style Kit —"
 msgstr ""
 
 #: inc/elementor/class-analog-settings.php:56
-#: languages/ang-translations.php:657
+#: languages/ang-translations.php:658
 msgid "Style Kits for Elementor Settings"
 msgstr ""
 
 #: inc/elementor/class-analog-settings.php:60
-#: languages/ang-translations.php:661
+#: languages/ang-translations.php:662
 msgid "Global Style Kit"
 msgstr ""
 
 #. translators: %s: Style Kit Documentation link
 #: inc/elementor/class-analog-settings.php:66
-#: languages/ang-translations.php:666
+#: languages/ang-translations.php:667
 msgid "Choosing a Style Kit will make it global and apply site-wide. Learn more about <a href=\"%s\" target=\"_blank\">Style kits</a>."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:90
-#: languages/ang-translations.php:670
+#: inc/elementor/class-ang-action.php:96
+#: languages/ang-translations.php:671
 msgid "This will reset all the settings you configured previously under Page Style Settings from Analog Templates."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:91
-#: languages/ang-translations.php:674
+#: inc/elementor/class-ang-action.php:97
+#: languages/ang-translations.php:675
 msgid "Are you sure?"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:92
-#: languages/ang-translations.php:678
+#: inc/elementor/class-ang-action.php:98
+#: languages/ang-translations.php:679
 msgid "Save Style Kit as"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:93
-#: languages/ang-translations.php:682
+#: inc/elementor/class-ang-action.php:99
+#: languages/ang-translations.php:683
 msgid "Save"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:94
-#: languages/ang-translations.php:686
+#: inc/elementor/class-ang-action.php:100
+#: languages/ang-translations.php:687
 msgid "Cancel"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:95
-#: languages/ang-translations.php:690
+#: inc/elementor/class-ang-action.php:101
+#: languages/ang-translations.php:691
 msgid "Enter a title"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:96
-#: languages/ang-translations.php:694
+#: inc/elementor/class-ang-action.php:102
+#: languages/ang-translations.php:695
 msgid "Insert Style Kit"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:97
-#: inc/elementor/class-ang-action.php:100
-#: languages/ang-translations.php:699
+#: inc/elementor/class-ang-action.php:103
+#: inc/elementor/class-ang-action.php:106
+#: languages/ang-translations.php:700
 msgid "Please select a Style Kit first."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:99
-#: languages/ang-translations.php:703
+#: inc/elementor/class-ang-action.php:105
+#: languages/ang-translations.php:704
 msgid "Style Kit Updated."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:101
-#: inc/elementor/class-typography.php:676
-#: languages/ang-translations.php:708
+#: inc/elementor/class-ang-action.php:107
+#: inc/elementor/class-typography.php:667
+#: languages/ang-translations.php:709
 msgid "Update Style Kit"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:102
-#: languages/ang-translations.php:712
+#: inc/elementor/class-ang-action.php:108
+#: languages/ang-translations.php:713
 msgid "This action will update the Style Kit with the latest changes, and will affect all the pages that the style kit is used on. Do you wish to proceed?"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:103
-#: languages/ang-translations.php:716
+#: inc/elementor/class-ang-action.php:109
+#: languages/ang-translations.php:717
 msgid "Meet Style Kits by Style Kits for Elementor"
 msgstr ""
 
 #. translators: %s: Link to Style Kits documentation.
-#: inc/elementor/class-ang-action.php:106
-#: languages/ang-translations.php:721
+#: inc/elementor/class-ang-action.php:112
+#: languages/ang-translations.php:722
 msgid "Take control of your design in the macro level, with local or global settings for typography and spacing. %s."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:110
-#: languages/ang-translations.php:725
+#: inc/elementor/class-ang-action.php:116
+#: languages/ang-translations.php:726
 msgid "View Styles"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:112
-#: inc/elementor/class-typography.php:748
-#: languages/ang-translations.php:730
+#: inc/elementor/class-ang-action.php:118
+#: inc/elementor/class-typography.php:739
+#: languages/ang-translations.php:731
 msgid "Export CSS"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:113
-#: languages/ang-translations.php:734
+#: inc/elementor/class-ang-action.php:119
+#: languages/ang-translations.php:735
 msgid "Copy CSS"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:114
-#: languages/ang-translations.php:738
+#: inc/elementor/class-ang-action.php:120
+#: languages/ang-translations.php:739
 msgid "Style Kit Update Detected"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:115
-#: languages/ang-translations.php:742
+#: inc/elementor/class-ang-action.php:121
+#: languages/ang-translations.php:743
 msgid "<p>The Style kit used by this page has been updated, click ‘Apply Changes’ to apply the latest changes.</p><p>Click Discard to keep your current page styles and detach the page from the Style Kit</p>"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:116
-#: languages/ang-translations.php:746
+#: inc/elementor/class-ang-action.php:122
+#: languages/ang-translations.php:747
 msgid "Discard"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:117
-#: languages/ang-translations.php:750
+#: inc/elementor/class-ang-action.php:123
+#: languages/ang-translations.php:751
 msgid "Apply Changes"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:118
-#: languages/ang-translations.php:754
+#: inc/elementor/class-ang-action.php:124
+#: languages/ang-translations.php:755
 msgid "Ok, got it."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:119
-#: languages/ang-translations.php:758
+#: inc/elementor/class-ang-action.php:125
+#: languages/ang-translations.php:759
 msgid "Go to Page Style"
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:120
-#: languages/ang-translations.php:762
+#: inc/elementor/class-ang-action.php:126
+#: languages/ang-translations.php:763
 msgid "This template offers global typography and spacing control, through the Page Style tab."
 msgstr ""
 
-#: inc/elementor/class-ang-action.php:122
-#: languages/ang-translations.php:766
+#: inc/elementor/class-ang-action.php:128
+#: languages/ang-translations.php:767
 msgid "Typography, column gaps and more, are controlled layout-wide at Page Styles Panel, giving you the flexibility you need over the design of this template. You can save the styles and apply them to any other page. <a href=\"#\" target=\"_blank\">Learn More.</a>"
 msgstr ""
 
 #: inc/elementor/class-colors.php:29
-#: languages/ang-translations.php:1314
+#: languages/ang-translations.php:1315
 msgctxt "Section Title"
 msgid "Global Colors"
 msgstr ""
 
 #: inc/elementor/class-colors.php:37
-#: languages/ang-translations.php:770
+#: languages/ang-translations.php:771
 msgid "Set the colors for Typography, accents and more."
 msgstr ""
 
 #: inc/elementor/class-colors.php:37
-#: inc/elementor/class-typography.php:218
-#: inc/elementor/class-typography.php:278
-#: inc/elementor/class-typography.php:339
-#: inc/elementor/class-typography.php:408
+#: inc/elementor/class-typography.php:236
+#: inc/elementor/class-typography.php:296
+#: inc/elementor/class-typography.php:357
+#: inc/elementor/class-typography.php:417
 #: inc/elementor/class-typography.php:479
-#: languages/ang-translations.php:779
+#: languages/ang-translations.php:780
 msgid "Learn more."
 msgstr ""
 
 #: inc/elementor/class-colors.php:46
-#: languages/ang-translations.php:783
+#: languages/ang-translations.php:784
 msgid "Primary Accent"
 msgstr ""
 
 #: inc/elementor/class-colors.php:48
-#: languages/ang-translations.php:787
+#: languages/ang-translations.php:788
 msgid "The primary accent color applies on Links."
 msgstr ""
 
-#: inc/elementor/class-colors.php:61
-#: languages/ang-translations.php:791
+#: inc/elementor/class-colors.php:71
+#: languages/ang-translations.php:792
 msgid "Secondary Accent"
 msgstr ""
 
-#: inc/elementor/class-colors.php:63
-#: languages/ang-translations.php:795
+#: inc/elementor/class-colors.php:73
+#: languages/ang-translations.php:796
 msgid "The default Button color. You can also set button colors in the Buttons tab."
 msgstr ""
 
-#: inc/elementor/class-colors.php:74
-#: languages/ang-translations.php:799
+#: inc/elementor/class-colors.php:94
+#: languages/ang-translations.php:800
 msgid "Text and Headings Color"
 msgstr ""
 
-#: inc/elementor/class-colors.php:76
-#: languages/ang-translations.php:803
+#: inc/elementor/class-colors.php:96
+#: languages/ang-translations.php:804
 msgid "Applies on the text and headings in the layout."
 msgstr ""
 
-#: inc/elementor/class-colors.php:88
+#: inc/elementor/class-colors.php:109
 #: inc/elementor/tags/class-light-background.php:13
-#: languages/ang-translations.php:808
+#: languages/ang-translations.php:809
 msgid "Light Background"
 msgstr ""
 
-#: inc/elementor/class-colors.php:90
-#: languages/ang-translations.php:812
+#: inc/elementor/class-colors.php:111
+#: languages/ang-translations.php:813
 msgid "Apply this color to sections or columns, using the <code>sk-light-bg</code>. The text inside will inherit the Text and titles color."
 msgstr ""
 
-#: inc/elementor/class-colors.php:101
+#: inc/elementor/class-colors.php:128
 #: inc/elementor/tags/class-dark-background.php:13
-#: languages/ang-translations.php:817
+#: languages/ang-translations.php:818
 msgid "Dark Background"
 msgstr ""
 
-#: inc/elementor/class-colors.php:103
-#: languages/ang-translations.php:821
+#: inc/elementor/class-colors.php:130
+#: languages/ang-translations.php:822
 msgid "Apply this color to sections or columns, using the <code>sk-dark-bg</code>. The text inside will inherit the <em>Text over Dark Background</em> color that can be set below."
 msgstr ""
 
-#: inc/elementor/class-colors.php:120
-#: languages/ang-translations.php:825
+#: inc/elementor/class-colors.php:153
+#: languages/ang-translations.php:826
 msgid "Text over dark background"
 msgstr ""
 
-#: inc/elementor/class-colors.php:122
-#: languages/ang-translations.php:829
+#: inc/elementor/class-colors.php:155
+#: languages/ang-translations.php:830
 msgid "This color will apply on the text in a section or column with the Dark Background Color, as it has been set above."
 msgstr ""
 
 #: inc/elementor/class-finder-shortcuts.php:23
-#: languages/ang-translations.php:833
+#: languages/ang-translations.php:834
 msgid "Style Kits for Elementor Shortcuts"
 msgstr ""
 
 #: inc/elementor/class-finder-shortcuts.php:36
-#: languages/ang-translations.php:837
+#: languages/ang-translations.php:838
 msgid "Templates Library"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:34
-#: languages/ang-translations.php:1318
+#: languages/ang-translations.php:1319
 msgctxt "admin menu"
 msgid "Style Kits"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:35
-#: languages/ang-translations.php:1322
+#: languages/ang-translations.php:1323
 msgctxt "add new on admin bar"
 msgid "Style Kit"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:36
-#: languages/ang-translations.php:1326
+#: languages/ang-translations.php:1327
 msgctxt "book"
 msgid "Add New"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:37
-#: languages/ang-translations.php:841
+#: languages/ang-translations.php:842
 msgid "Add New Style Kit"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:38
-#: languages/ang-translations.php:845
+#: languages/ang-translations.php:846
 msgid "New Style Kit"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:39
-#: languages/ang-translations.php:849
+#: languages/ang-translations.php:850
 msgid "Edit Style Kit"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:40
-#: languages/ang-translations.php:853
+#: languages/ang-translations.php:854
 msgid "View Style Kit"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:42
-#: languages/ang-translations.php:857
+#: languages/ang-translations.php:858
 msgid "Search Style Kits"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:43
-#: languages/ang-translations.php:861
+#: languages/ang-translations.php:862
 msgid "Parent Style Kits:"
 msgstr ""
 
 #: inc/elementor/class-post-type.php:44
-#: languages/ang-translations.php:865
+#: languages/ang-translations.php:866
 msgid "No Style Kit found."
 msgstr ""
 
 #: inc/elementor/class-post-type.php:45
-#: languages/ang-translations.php:869
+#: languages/ang-translations.php:870
 msgid "No Style Kit found in Trash."
 msgstr ""
 
 #: inc/elementor/class-tools.php:178
-#: languages/ang-translations.php:873
+#: languages/ang-translations.php:874
 msgid "Export Style Kit"
 msgstr ""
 
 #: inc/elementor/class-tools.php:199
-#: languages/ang-translations.php:877
+#: languages/ang-translations.php:878
 msgid "Export"
 msgstr ""
 
 #: inc/elementor/class-tools.php:406
-#: languages/ang-translations.php:881
+#: languages/ang-translations.php:882
 msgid "Import Style Kits"
 msgstr ""
 
 #: inc/elementor/class-tools.php:409
-#: languages/ang-translations.php:885
+#: languages/ang-translations.php:886
 msgid "Choose an Analog template JSON file or a .zip archive of Analog Style Kits, and add them to the list of Style Kits available in your library."
 msgstr ""
 
 #: inc/elementor/class-tools.php:420
-#: languages/ang-translations.php:889
+#: languages/ang-translations.php:890
 msgid "Import Now"
 msgstr ""
 
 #: inc/elementor/class-tools.php:609
-#: languages/ang-translations.php:893
+#: languages/ang-translations.php:894
 msgid "Rollback to Previous Version"
 msgstr ""
 
 #. translators: %s: Style kit title.
 #: inc/elementor/class-tools.php:639
-#: languages/ang-translations.php:898
+#: languages/ang-translations.php:899
 msgid "Style Kit: %s <span style=\"color:#3152FF;\">&#9679;</span>"
 msgstr ""
 
 #: inc/elementor/class-tools.php:663
-#: languages/ang-translations.php:902
+#: languages/ang-translations.php:903
 msgid "Apply Global Style Kit"
 msgstr ""
 
 #: inc/elementor/class-tools.php:704
-#: languages/ang-translations.php:906
+#: languages/ang-translations.php:907
 msgid "Invalid/empty Post ID."
 msgstr ""
 
 #: inc/elementor/class-typography.php:105
-#: languages/ang-translations.php:910
+#: languages/ang-translations.php:911
 msgid "Headings Typography"
 msgstr ""
 
 #: inc/elementor/class-typography.php:113
-#: languages/ang-translations.php:914
+#: languages/ang-translations.php:915
 msgid "These settings apply to all Headings in your layout. You can still override individual values at each element."
 msgstr ""
 
 #: inc/elementor/class-typography.php:128
-#: languages/ang-translations.php:918
+#: languages/ang-translations.php:919
 msgid "Default Headings Font"
 msgstr ""
 
 #. translators: %s: Heading 1-6 type
 #: inc/elementor/class-typography.php:143
-#: languages/ang-translations.php:923
+#: languages/ang-translations.php:924
 msgid "Heading %s"
 msgstr ""
 
-#: inc/elementor/class-typography.php:168
 #: inc/elementor/class-typography.php:186
-#: languages/ang-translations.php:928
+#: inc/elementor/class-typography.php:204
+#: languages/ang-translations.php:929
 msgid "Body Typography"
 msgstr ""
 
-#: inc/elementor/class-typography.php:176
-#: languages/ang-translations.php:932
+#: inc/elementor/class-typography.php:194
+#: languages/ang-translations.php:933
 msgid "Recently Imported"
 msgstr ""
 
-#: inc/elementor/class-typography.php:210
-#: languages/ang-translations.php:936
+#: inc/elementor/class-typography.php:228
+#: languages/ang-translations.php:937
 msgid "Heading Sizes"
 msgstr ""
 
-#: inc/elementor/class-typography.php:218
-#: languages/ang-translations.php:940
+#: inc/elementor/class-typography.php:236
+#: languages/ang-translations.php:941
 msgid "Tweak the size of your Heading elements using these presets."
 msgstr ""
 
-#: inc/elementor/class-typography.php:225
-#: inc/elementor/class-typography.php:285
-#: languages/ang-translations.php:945
+#: inc/elementor/class-typography.php:243
+#: inc/elementor/class-typography.php:303
+#: languages/ang-translations.php:946
 msgid "XXL"
 msgstr ""
 
-#: inc/elementor/class-typography.php:226
-#: inc/elementor/class-typography.php:286
-#: inc/elementor/class-typography.php:499
-#: languages/ang-translations.php:951
+#: inc/elementor/class-typography.php:244
+#: inc/elementor/class-typography.php:304
+#: inc/elementor/class-typography.php:490
+#: languages/ang-translations.php:952
 msgid "XL"
 msgstr ""
 
-#: inc/elementor/class-typography.php:227
-#: inc/elementor/class-typography.php:287
-#: inc/elementor/class-typography.php:324
-#: inc/elementor/class-typography.php:781
-#: languages/ang-translations.php:958
+#: inc/elementor/class-typography.php:245
+#: inc/elementor/class-typography.php:305
+#: inc/elementor/class-typography.php:342
+#: inc/elementor/class-typography.php:783
+#: languages/ang-translations.php:959
 msgid "Large"
 msgstr ""
 
-#: inc/elementor/class-typography.php:228
-#: inc/elementor/class-typography.php:288
-#: inc/elementor/class-typography.php:323
-#: inc/elementor/class-typography.php:780
-#: languages/ang-translations.php:965
+#: inc/elementor/class-typography.php:246
+#: inc/elementor/class-typography.php:306
+#: inc/elementor/class-typography.php:341
+#: inc/elementor/class-typography.php:782
+#: languages/ang-translations.php:966
 msgid "Medium"
 msgstr ""
 
-#: inc/elementor/class-typography.php:229
-#: inc/elementor/class-typography.php:289
-#: inc/elementor/class-typography.php:322
-#: inc/elementor/class-typography.php:779
-#: languages/ang-translations.php:972
+#: inc/elementor/class-typography.php:247
+#: inc/elementor/class-typography.php:307
+#: inc/elementor/class-typography.php:340
+#: inc/elementor/class-typography.php:781
+#: languages/ang-translations.php:973
 msgid "Small"
 msgstr ""
 
-#: inc/elementor/class-typography.php:270
-#: languages/ang-translations.php:976
+#: inc/elementor/class-typography.php:288
+#: languages/ang-translations.php:977
 msgid "Text Sizes"
 msgstr ""
 
-#: inc/elementor/class-typography.php:278
-#: languages/ang-translations.php:980
+#: inc/elementor/class-typography.php:296
+#: languages/ang-translations.php:981
 msgid "Tweak the size of text elements using these presets."
 msgstr ""
 
-#: inc/elementor/class-typography.php:321
-#: inc/elementor/class-typography.php:778
-#: languages/ang-translations.php:985
+#: inc/elementor/class-typography.php:339
+#: inc/elementor/class-typography.php:780
+#: languages/ang-translations.php:986
 msgid "Normal"
 msgstr ""
 
-#: inc/elementor/class-typography.php:325
-#: inc/elementor/class-typography.php:782
-#: languages/ang-translations.php:990
+#: inc/elementor/class-typography.php:343
+#: inc/elementor/class-typography.php:784
+#: languages/ang-translations.php:991
 msgid "Extra Large"
 msgstr ""
 
-#: inc/elementor/class-typography.php:331
-#: inc/elementor/class-typography.php:771
-#: languages/ang-translations.php:995
+#: inc/elementor/class-typography.php:349
+#: inc/elementor/class-typography.php:773
+#: languages/ang-translations.php:996
 msgid "Outer Section Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:339
-#: languages/ang-translations.php:999
+#: inc/elementor/class-typography.php:357
+#: languages/ang-translations.php:1000
 msgid "Add padding to the outer sections of your layouts by using these controls."
 msgstr ""
 
-#: inc/elementor/class-typography.php:348
-#: languages/ang-translations.php:1003
-msgid "This padding applies <strong>only on the Outer Sections</strong> of your layout, and not on Inner Section widgets."
-msgstr ""
-
-#: inc/elementor/class-typography.php:390
-#: languages/ang-translations.php:1007
+#: inc/elementor/class-typography.php:399
+#: languages/ang-translations.php:1004
 msgid "Default Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:391
-#: languages/ang-translations.php:1011
+#: inc/elementor/class-typography.php:400
+#: languages/ang-translations.php:1008
 msgid "Narrow Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:392
-#: languages/ang-translations.php:1015
+#: inc/elementor/class-typography.php:401
+#: languages/ang-translations.php:1012
 msgid "Extended Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:393
-#: languages/ang-translations.php:1019
+#: inc/elementor/class-typography.php:402
+#: languages/ang-translations.php:1016
 msgid "Wide Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:394
-#: languages/ang-translations.php:1023
+#: inc/elementor/class-typography.php:403
+#: languages/ang-translations.php:1020
 msgid "Wider Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:400
-#: languages/ang-translations.php:1027
+#: inc/elementor/class-typography.php:409
+#: languages/ang-translations.php:1024
 msgid "Column Gaps"
 msgstr ""
 
-#: inc/elementor/class-typography.php:408
-#: languages/ang-translations.php:1031
+#: inc/elementor/class-typography.php:417
+#: languages/ang-translations.php:1028
 msgid "Column Gap presets add padding to the columns of a section."
 msgstr ""
 
-#: inc/elementor/class-typography.php:417
-#: languages/ang-translations.php:1035
-msgid "Set the default values of the column gaps. Based on Elementor&apos;s default sizes."
-msgstr ""
-
 #: inc/elementor/class-typography.php:444
-#: languages/ang-translations.php:1039
+#: languages/ang-translations.php:1032
 msgid "Space Between Widgets"
 msgstr ""
 
 #: inc/elementor/class-typography.php:445
-#: languages/ang-translations.php:1043
+#: languages/ang-translations.php:1036
 msgid "Sets the default space between widgets, overrides the default value set in Elementor > Style > Space Between Widgets."
 msgstr ""
 
 #: inc/elementor/class-typography.php:471
-#: languages/ang-translations.php:1047
+#: languages/ang-translations.php:1040
 msgid "Buttons"
 msgstr ""
 
 #: inc/elementor/class-typography.php:479
-#: languages/ang-translations.php:1051
+#: languages/ang-translations.php:1044
 msgid "Define the default styles for every button size."
 msgstr ""
 
-#: inc/elementor/class-typography.php:488
-#: languages/ang-translations.php:1055
-msgid "Create the styles for each button size"
-msgstr ""
-
-#: inc/elementor/class-typography.php:495
-#: languages/ang-translations.php:1059
+#: inc/elementor/class-typography.php:486
+#: languages/ang-translations.php:1048
 msgid "XS"
 msgstr ""
 
-#: inc/elementor/class-typography.php:496
-#: languages/ang-translations.php:1063
+#: inc/elementor/class-typography.php:487
+#: languages/ang-translations.php:1052
 msgid "S"
 msgstr ""
 
-#: inc/elementor/class-typography.php:497
-#: languages/ang-translations.php:1067
+#: inc/elementor/class-typography.php:488
+#: languages/ang-translations.php:1056
 msgid "M"
 msgstr ""
 
-#: inc/elementor/class-typography.php:498
-#: languages/ang-translations.php:1071
+#: inc/elementor/class-typography.php:489
+#: languages/ang-translations.php:1060
 msgid "L"
 msgstr ""
 
-#: inc/elementor/class-typography.php:511
-#: languages/ang-translations.php:1075
+#: inc/elementor/class-typography.php:502
+#: languages/ang-translations.php:1064
 msgid "Typography"
 msgstr ""
 
-#: inc/elementor/class-typography.php:521
-#: languages/ang-translations.php:1079
+#: inc/elementor/class-typography.php:512
+#: languages/ang-translations.php:1068
 msgid "Text Color"
 msgstr ""
 
-#: inc/elementor/class-typography.php:533
-#: languages/ang-translations.php:1083
+#: inc/elementor/class-typography.php:524
+#: languages/ang-translations.php:1072
 msgid "Text Hover Color"
 msgstr ""
 
-#: inc/elementor/class-typography.php:545
-#: languages/ang-translations.php:1087
+#: inc/elementor/class-typography.php:536
+#: languages/ang-translations.php:1076
 msgid "Background Color"
 msgstr ""
 
-#: inc/elementor/class-typography.php:557
-#: languages/ang-translations.php:1091
+#: inc/elementor/class-typography.php:548
+#: languages/ang-translations.php:1080
 msgid "Background Hover Color"
 msgstr ""
 
-#: inc/elementor/class-typography.php:579
-#: languages/ang-translations.php:1095
+#: inc/elementor/class-typography.php:570
+#: languages/ang-translations.php:1084
 msgid "Border Radius"
 msgstr ""
 
-#: inc/elementor/class-typography.php:601
-#: languages/ang-translations.php:1099
+#: inc/elementor/class-typography.php:592
+#: languages/ang-translations.php:1088
 msgid "Padding"
 msgstr ""
 
-#: inc/elementor/class-typography.php:650
-#: languages/ang-translations.php:1103
+#: inc/elementor/class-typography.php:641
+#: languages/ang-translations.php:1092
 msgid "<strong>You are editing the style kit that has been set as global.</strong> You can optionally choose a different Style Kit for this page below."
 msgstr ""
 
-#: inc/elementor/class-typography.php:659
-#: languages/ang-translations.php:1107
+#: inc/elementor/class-typography.php:650
+#: languages/ang-translations.php:1096
 msgid "A style kit is a collection of all the custom styles added at page styling settings. Your Style Kit is updated every time you click the Update Style Kit Button below."
 msgstr ""
 
-#: inc/elementor/class-typography.php:663
-#: languages/ang-translations.php:1111
+#: inc/elementor/class-typography.php:654
+#: languages/ang-translations.php:1100
 msgid "Page Style Kit"
 msgstr ""
 
-#: inc/elementor/class-typography.php:673
-#: languages/ang-translations.php:1115
+#: inc/elementor/class-typography.php:664
+#: languages/ang-translations.php:1104
 msgid "Update Your Style Kit"
 msgstr ""
 
-#: inc/elementor/class-typography.php:683
-#: languages/ang-translations.php:1119
+#: inc/elementor/class-typography.php:674
+#: languages/ang-translations.php:1108
 msgid "Save all the styles as a Style Kit that you can apply on other pages or globally. Please note that only the custom styles added in the styles page are saved with the stylekit."
 msgstr ""
 
-#: inc/elementor/class-typography.php:687
-#: languages/ang-translations.php:1123
+#: inc/elementor/class-typography.php:678
+#: languages/ang-translations.php:1112
 msgid "Save Style Kit as..."
 msgstr ""
 
-#: inc/elementor/class-typography.php:690
-#: languages/ang-translations.php:1127
+#: inc/elementor/class-typography.php:681
+#: languages/ang-translations.php:1116
 msgid "Save as..."
 msgstr ""
 
 #. translators: %s: Link to Style Kits
-#: inc/elementor/class-typography.php:699
-#: languages/ang-translations.php:1132
+#: inc/elementor/class-typography.php:690
+#: languages/ang-translations.php:1121
 msgid "You can set a Global Style Kit <a href=\"%s\" target=\"_blank\">here</a>."
 msgstr ""
 
-#: inc/elementor/class-typography.php:725
-#: languages/ang-translations.php:1136
+#: inc/elementor/class-typography.php:716
+#: languages/ang-translations.php:1125
 msgid "Tools"
 msgstr ""
 
-#: inc/elementor/class-typography.php:730
-#: languages/ang-translations.php:1140
+#: inc/elementor/class-typography.php:721
+#: languages/ang-translations.php:1129
 msgid "This will reset all the custom style values added in the Style tab, and detach this page from any Style kits"
 msgstr ""
 
-#: inc/elementor/class-typography.php:734
-#: languages/ang-translations.php:1144
+#: inc/elementor/class-typography.php:725
+#: languages/ang-translations.php:1133
 msgid "Reset all styling"
 msgstr ""
 
-#: inc/elementor/class-typography.php:737
-#: languages/ang-translations.php:1148
+#: inc/elementor/class-typography.php:728
+#: languages/ang-translations.php:1137
 msgid "Reset all"
 msgstr ""
 
-#: inc/elementor/class-typography.php:741
-#: languages/ang-translations.php:1152
+#: inc/elementor/class-typography.php:732
+#: languages/ang-translations.php:1141
 msgid "Export styles as custom CSS text."
 msgstr ""
 
-#: inc/elementor/class-typography.php:745
-#: languages/ang-translations.php:1156
+#: inc/elementor/class-typography.php:736
+#: languages/ang-translations.php:1145
 msgid "Export Custom CSS"
 msgstr ""
 
-#: inc/elementor/class-typography.php:772
-#: languages/ang-translations.php:1160
+#: inc/elementor/class-typography.php:746
+#: languages/ang-translations.php:1149
+msgid "Do not apply link color on active titles"
+msgstr ""
+
+#: inc/elementor/class-typography.php:774
+#: languages/ang-translations.php:1153
 msgid "A Style Kits control that adds padding to your outer sections. You can edit the values"
 msgstr ""
 
-#: inc/elementor/class-typography.php:777
-#: languages/ang-translations.php:1164
+#: inc/elementor/class-typography.php:779
+#: languages/ang-translations.php:1157
 msgid "No Padding"
 msgstr ""
 
 #: inc/register-settings.php:28
-#: languages/ang-translations.php:1168
+#: languages/ang-translations.php:1161
 msgid "Style Kits Library"
 msgstr ""
 
 #: inc/register-settings.php:37
-#: languages/ang-translations.php:1172
+#: languages/ang-translations.php:1165
 msgid "Library"
 msgstr ""
 
 #: inc/register-settings.php:86
-#: languages/ang-translations.php:1180
+#: languages/ang-translations.php:1169
 msgid "Imported Count"
 msgstr ""
 
 #: inc/register-settings.php:98
-#: languages/ang-translations.php:1184
+#: languages/ang-translations.php:1173
 msgid "Imported templates"
 msgstr ""
 
-#: languages/ang-translations.php:424
+#: languages/ang-translations.php:1176
+msgid "This padding applies <strong>only on the Outer Sections</strong> of your layout, and not on Inner Section widgets."
+msgstr ""
+
+#: languages/ang-translations.php:1179
+msgid "Set the default values of the column gaps. Based on Elementor&apos;s default sizes."
+msgstr ""
+
+#: languages/ang-translations.php:1182
+msgid "Create the styles for each button size"
+msgstr ""
+
+#: languages/ang-translations.php:1185
 msgid "View Library"
 msgstr ""
 
-#: languages/ang-translations.php:1187
+#: languages/ang-translations.php:1188
 msgid "Kits"
 msgstr ""
 
-#: languages/ang-translations.php:1190
+#: languages/ang-translations.php:1191
 msgid "Below are the available Style Kits. When you choose to import a Style Kit, it will be added to your available"
 msgstr ""
 
-#: languages/ang-translations.php:1193
+#: languages/ang-translations.php:1194
 msgid "Importing Style Kit "
 msgstr ""
 
-#: languages/ang-translations.php:1196
+#: languages/ang-translations.php:1197
 msgid "Blimey! Your Style Kit has been imported to library."
 msgstr ""
 
-#: languages/ang-translations.php:1199
+#: languages/ang-translations.php:1200
 msgid "Normal Padding"
 msgstr ""
 
-#: languages/ang-translations.php:1202
+#: languages/ang-translations.php:1203
 msgid "Small Padding"
 msgstr ""
 
-#: languages/ang-translations.php:1205
+#: languages/ang-translations.php:1206
 msgid "Medium Padding"
 msgstr ""
 
-#: languages/ang-translations.php:1208
+#: languages/ang-translations.php:1209
 msgid "Large Padding"
 msgstr ""
 
-#: languages/ang-translations.php:1211
+#: languages/ang-translations.php:1212
 msgid "Extra Large Padding"
 msgstr ""
 
-#: languages/ang-translations.php:1214
+#: languages/ang-translations.php:1215
 msgid "No Gap"
 msgstr ""
 
-#: languages/ang-translations.php:1217
+#: languages/ang-translations.php:1218
 msgid "Sets the primary brand color, applies on Links."
 msgstr ""
 
-#: languages/ang-translations.php:1220
+#: languages/ang-translations.php:1221
 msgid "Sets the default color for Buttons. You can also apply button colors in the Global buttons tab."
 msgstr ""
 
-#: languages/ang-translations.php:1223
+#: languages/ang-translations.php:1224
 msgid "Text over light background"
 msgstr ""
 
-#: languages/ang-translations.php:1226
+#: languages/ang-translations.php:1227
 msgid "Applies on the text and titles over a section or column with light bg"
 msgstr ""
 
-#: languages/ang-translations.php:1229
+#: languages/ang-translations.php:1230
 msgid "Applies on the text and titles over a section or column with dark bg"
 msgstr ""
 
-#: languages/ang-translations.php:1232
+#: languages/ang-translations.php:1233
 msgid "Apply the class <strong>sk-light-bg</strong> to a section or column to apply this color as a background. Text will inherit the <strong>Text over Light bg</strong> color."
 msgstr ""
 
-#: languages/ang-translations.php:1235
+#: languages/ang-translations.php:1236
 msgid "Apply the class <strong>sk-dark-bg</strong> to a section or column to apply this color as a background. Text will inherit the <strong>Text over Dark bg</strong> color."
 msgstr ""
 
-#: languages/ang-translations.php:1238
+#: languages/ang-translations.php:1239
 msgid "Default"
 msgstr ""
 
-#: languages/ang-translations.php:1241
+#: languages/ang-translations.php:1242
 msgid "Narrow"
 msgstr ""
 
-#: languages/ang-translations.php:1244
+#: languages/ang-translations.php:1245
 msgid "Extended"
 msgstr ""
 
-#: languages/ang-translations.php:1247
+#: languages/ang-translations.php:1248
 msgid "Wide"
 msgstr ""
 
-#: languages/ang-translations.php:1250
+#: languages/ang-translations.php:1251
 msgid "Wider"
 msgstr ""
 
-#: languages/ang-translations.php:1253
+#: languages/ang-translations.php:1254
 msgid "Outer Section Gaps"
 msgstr ""
 
-#: languages/ang-translations.php:1256
+#: languages/ang-translations.php:1257
 msgid "A handcrafted design library for Elementor templates."
 msgstr ""
 
-#: languages/ang-translations.php:1259
+#: languages/ang-translations.php:1260
 msgid "Outer Section Gap"
 msgstr ""
 
-#: languages/ang-translations.php:1262
+#: languages/ang-translations.php:1263
 msgid "Set the padding <strong>only for the outer section</strong>, does not apply on inner section widgets, in case you have any. You can tweak the section gap"
 msgstr ""
 
-#: languages/ang-translations.php:1265
+#: languages/ang-translations.php:1266
 msgid "Set the padding <strong>only for the outer section</strong>, does not apply on inner section widgets, in case you have any. You can tweak the section gap here."
 msgstr ""
 
-#: languages/ang-translations.php:1268
+#: languages/ang-translations.php:1269
 msgid "AnalogWP Templates"
 msgstr ""
 
-#: languages/ang-translations.php:1271
+#: languages/ang-translations.php:1272
 msgid "Analog Templates"
 msgstr ""
 
-#: languages/ang-translations.php:1274
+#: languages/ang-translations.php:1275
 msgid "AnalogWP Settings"
 msgstr ""
 
-#: languages/ang-translations.php:1277
+#: languages/ang-translations.php:1278
 msgid "Meet Style Kits by AnalogWP"
 msgstr ""
 
-#: languages/ang-translations.php:1280
+#: languages/ang-translations.php:1281
 msgid "Page Styles"
 msgstr ""
 
-#: languages/ang-translations.php:1283
+#: languages/ang-translations.php:1284
 msgid "Font Size"
 msgstr ""
 
-#: languages/ang-translations.php:1286
+#: languages/ang-translations.php:1287
 msgid "Line Height"
 msgstr ""
 
-#: languages/ang-translations.php:1289
+#: languages/ang-translations.php:1290
 msgid "AnalogWP Shortcuts"
 msgstr ""
 
-#: languages/ang-translations.php:1292
+#: languages/ang-translations.php:1293
 msgid "Applies to all links by default"
 msgstr ""
 
-#: languages/ang-translations.php:1295
+#: languages/ang-translations.php:1296
 msgid "Adds a background color to all buttons on page."
 msgstr ""
 
-#: languages/ang-translations.php:1298
+#: languages/ang-translations.php:1299
 msgid "Text and Headings (Dark)"
 msgstr ""
 
-#: languages/ang-translations.php:1301
+#: languages/ang-translations.php:1302
 msgid "Applies on the text and titles over light bg"
 msgstr ""
 
-#: languages/ang-translations.php:1304
+#: languages/ang-translations.php:1305
 msgid "Text and Headings (Light)"
 msgstr ""
 
-#: languages/ang-translations.php:1307
+#: languages/ang-translations.php:1308
 msgid "Applies on the text and titles over dark bg"
 msgstr ""
 
-#: languages/ang-translations.php:1310
+#: languages/ang-translations.php:1311
 msgid "If you are having issues with current version of Analog Templates, you can rollback to a previous stable version."
 msgstr ""

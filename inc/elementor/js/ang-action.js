@@ -18,12 +18,17 @@ jQuery( window ).on( 'elementor:init', function() {
 	};
 
 	analog.redirectToSection = function redirectToSection( tab = 'style', section = 'ang_style_settings', page = 'page_settings' ) {
-		const currentView = elementor.panel.currentView;
+		if ( elementor.helpers.compareVersions( ElementorConfig.document.version, '2.7.0', '<' ) ) {
+			const currentView = elementor.panel.currentView;
 
-		currentView.setPage( page );
-		currentView.getCurrentPageView().activateTab( tab );
-		currentView.getCurrentPageView().activateSection( section );
-		currentView.getCurrentPageView().render();
+			currentView.setPage( page );
+			currentView.getCurrentPageView().activateTab( tab );
+			currentView.getCurrentPageView().activateSection( section );
+			currentView.getCurrentPageView().render();
+		} else {
+			$e.route( `panel/page-settings/${ tab }` );
+			elementor.getPanelView().getCurrentPageView().activateSection( section )._renderChildren();
+		}
 	};
 
 	analog.showStyleKitAttentionDialog = () => {
@@ -243,6 +248,25 @@ jQuery( window ).on( 'elementor:init', function() {
 				analog.StyleKitUpdateModal.show();
 			}
 		}
+
+		// elementor.elementsModel.attributes.elements.models.forEach( ( el ) => {
+		// 	const classes = el.attributes.settings.attributes.css_classes;
+		//
+		// 	if ( classes ) {
+		// 		const ID = el.id;
+		// 		jQuery( elementorFrontend.elements.$body ).find( '[data-id="' + ID + '"]' ).css( 'box-shadow', '0 0 0 1px #3152FF' );
+		// 	}
+		//
+		// 	if ( el.attributes.elements.models.length ) {
+		// 		el.attributes.elements.models.map( childEl => {
+		// 			const childID = childEl.id;
+		//
+		// 			if ( childEl.attributes.settings.attributes.css_classes ) {
+		// 				jQuery( elementorFrontend.elements.$body ).find( '[data-id="' + childID + '"]' ).css( 'box-shadow', '0 0 0 1px #3152FF' );
+		// 			}
+		// 		} );
+		// 	}
+		// } );
 	} );
 
 	const BaseData = elementor.modules.controls.BaseData;
@@ -516,6 +540,7 @@ jQuery( window ).on( 'elementor:init', function() {
 			settings.ang_color_text_dark,
 			settings.ang_color_background_light,
 			settings.ang_color_background_dark,
+			...ANG_Action.palette,
 		];
 
 		// Remove null values.
@@ -558,6 +583,7 @@ jQuery( window ).on( 'elementor:init', function() {
 			settings.ang_color_text_dark,
 			settings.ang_color_background_light,
 			settings.ang_color_background_dark,
+			...ANG_Action.palette,
 		];
 
 		// Remove null values.

@@ -48,9 +48,19 @@ class Colors extends Module {
 				'description' => __( 'The primary accent color applies on Links.', 'ang' ),
 				'classes'     => 'ang-description-wide',
 				'selectors'   => [
-					'{{WRAPPER}} a:not[role=button], {{WRAPPER}} .sk-accent-1' => 'color: {{VALUE}}',
+					'{{WRAPPER}} a:not([role=button]), {{WRAPPER}} .sk-accent-1' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .elementor-icon-box-icon .elementor-icon, {{WRAPPER}} .elementor-icon-list-icon' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .elementor-progress-bar' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .sk-primary-accent'      => 'color: {{VALUE}}',
+
+					'{{WRAPPER}} .sk-primary-accent.sk-primary-accent h1,
+					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h2,
+					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h3,
+					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h4,
+					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h5,
+					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h6' => 'color: {{VALUE}}',
+
+					'{{WRAPPER}} .sk-primary-bg'          => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -64,6 +74,16 @@ class Colors extends Module {
 				'classes'     => 'ang-description-wide',
 				'selectors'   => [
 					'{{WRAPPER}} .elementor-button, {{WRAPPER}} .button, {{WRAPPER}} button, {{WRAPPER}} .sk-accent-2' => 'background-color: {{VALUE}}',
+					'{{WRAPPER}} .sk-secondary-accent' => 'color: {{VALUE}}',
+
+					'{{WRAPPER}} .sk-secondary-accent.sk-secondary-accent h1,
+					{{WRAPPER}} .sk-secondary-accent.sk-secondary-accent h2,
+					{{WRAPPER}} .sk-secondary-accent.sk-secondary-accent h3,
+					{{WRAPPER}} .sk-secondary-accent.sk-secondary-accent h4,
+					{{WRAPPER}} .sk-secondary-accent.sk-secondary-accent h5,
+					{{WRAPPER}} .sk-secondary-accent.sk-secondary-accent h6' => 'color: {{VALUE}}',
+
+					'{{WRAPPER}} .sk-secondary-bg'     => 'background-color: {{VALUE}}',
 				],
 			]
 		);
@@ -78,6 +98,7 @@ class Colors extends Module {
 				'selectors'   => [
 					'{{WRAPPER}},{{WRAPPER}} h1, {{WRAPPER}} h2, {{WRAPPER}} h3, {{WRAPPER}} h4, {{WRAPPER}} h5, {{WRAPPER}} h6' => 'color: {{VALUE}}',
 					':root, {{WRAPPER}} .sk-text-light' => '--ang_color_text_light: {{VALUE}}',
+					'{{WRAPPER}} .sk-text-light'        => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -91,6 +112,12 @@ class Colors extends Module {
 				'classes'     => 'ang-description-wide',
 				'selectors'   => [
 					'{{WRAPPER}} .sk-light-bg' => 'background-color: {{VALUE}}; color: var(--ang_color_text_light)',
+					'{{WRAPPER}} .sk-dark-bg .sk-light-bg h1,
+					{{WRAPPER}} .sk-dark-bg .sk-light-bg h2,
+					{{WRAPPER}} .sk-dark-bg .sk-light-bg h3,
+					{{WRAPPER}} .sk-dark-bg .sk-light-bg h4,
+					{{WRAPPER}} .sk-dark-bg .sk-light-bg h5,
+					{{WRAPPER}} .sk-dark-bg .sk-light-bg h6' => 'color: var(--ang_color_text_light)',
 				],
 			]
 		);
@@ -110,6 +137,12 @@ class Colors extends Module {
 					{{WRAPPER}} .sk-dark-bg h4,
 					{{WRAPPER}} .sk-dark-bg h5,
 					{{WRAPPER}} .sk-dark-bg h6' => 'color: var(--ang_color_text_dark)',
+					'{{WRAPPER}} .sk-light-bg .sk-dark-bg h1,
+					{{WRAPPER}} .sk-light-bg .sk-dark-bg h2,
+					{{WRAPPER}} .sk-light-bg .sk-dark-bg h3,
+					{{WRAPPER}} .sk-light-bg .sk-dark-bg h4,
+					{{WRAPPER}} .sk-light-bg .sk-dark-bg h5,
+					{{WRAPPER}} .sk-light-bg .sk-dark-bg h6' => 'color: var(--ang_color_text_dark)',
 				],
 			]
 		);
@@ -123,6 +156,7 @@ class Colors extends Module {
 				'classes'     => 'ang-description-wide',
 				'selectors'   => [
 					':root, {{WRAPPER}} .sk-text-dark' => '--ang_color_text_dark: {{VALUE}}',
+					'{{WRAPPER}} .sk-text-dark'        => 'color: {{VALUE}}',
 				],
 			]
 		);
