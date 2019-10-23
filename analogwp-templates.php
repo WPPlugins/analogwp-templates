@@ -3,7 +3,7 @@
  * Plugin Name: Style Kits for Elementor
  * Plugin URI:  https://analogwp.com/
  * Description: Style Kits adds intuitive styling controls in the Elementor editor that power-up your design workflow.
- * Version:     1.3.7
+ * Version:     1.3.8
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -34,6 +34,13 @@ final class Analog_Templates {
 	 * @var string
 	 */
 	public static $user_meta_prefix = 'analog_library_favorites';
+
+	/**
+	 * Current plugin version.
+	 *
+	 * @var string
+	 */
+	public static $version = '1.3.8';
 
 	/**
 	 * Main Analog_Templates instance.
@@ -83,10 +90,8 @@ final class Analog_Templates {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'ANG_VERSION' ) ) {
-			define( 'ANG_VERSION', '1.3.7' );
+			define( 'ANG_VERSION', self::$version );
 		}
-
-		define( 'ANG_LAST_STABLE_VERSION', '1.2.2' );
 
 		// Plugin Folder Path.
 		if ( ! defined( 'ANG_PLUGIN_DIR' ) ) {
@@ -112,6 +117,7 @@ final class Analog_Templates {
 	 */
 	private function includes() {
 		require_once ANG_PLUGIN_DIR . 'inc/register-settings.php';
+		require_once ANG_PLUGIN_DIR . 'inc/settings-helpers.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-base.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-import-image.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-utils.php';
@@ -169,12 +175,12 @@ final class Analog_Templates {
 			'analogwp-app',
 			ANG_PLUGIN_URL . 'assets/js/app.js',
 			[
-				'jquery',
 				'react',
+				'jquery',
 				'react-dom',
 				'wp-components',
-				'wp-i18n',
 				'wp-hooks',
+				'wp-i18n',
 				'wp-api-fetch',
 				'wp-html-entities',
 			],
@@ -287,7 +293,7 @@ final class Analog_Templates {
 	 * @return array An array of plugin action links.
 	 */
 	public function plugin_action_links( $links ) {
-		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'admin.php?page=analogwp_templates' ), __( 'Settings', 'ang' ) );
+		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'admin.php?page=ang-settings' ), __( 'Settings', 'ang' ) );
 
 		array_unshift( $links, $settings_link );
 

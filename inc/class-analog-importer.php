@@ -13,6 +13,7 @@ use Elementor\TemplateLibrary\Source_Remote;
 use Elementor\TemplateLibrary\Classes\Images;
 use Elementor\Api;
 use Elementor\Plugin;
+use Analog\Utils;
 
 /**
  * Class Analog_Importer.
@@ -40,7 +41,7 @@ class Analog_Importer extends Source_Remote {
 	 * @return array Remote Template data.
 	 */
 	public function get_data( array $args, $context = 'display' ) {
-		$data = Remote::get_instance()->get_template_content( $args['template_id'], $args['license'], $args['method'] );
+		$data = Remote::get_instance()->get_template_content( $args['template_id'], $args['license'], $args['method'], $args['site_id'] );
 
 		if ( is_wp_error( $data ) ) {
 			return $data;
@@ -62,6 +63,13 @@ class Analog_Importer extends Source_Remote {
 		if ( $document ) {
 			$data['content'] = $document->get_elements_raw_data( $data['content'], true );
 		}
+
+		/**
+		 * During json encode/decode between preview/demo, isInner is usually converted into string.
+		 * This helper function converts it back to Boolean so Elementor doesn't changes this control
+		 * into an "Inner Section".
+		 */
+		$data['content'] = Utils::convert_string_to_boolean( $data['content'] );
 
 		return $data;
 	}
