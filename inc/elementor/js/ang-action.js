@@ -3,6 +3,10 @@ jQuery( window ).on( 'elementor:init', function() {
 	const analog = window.analog = window.analog || {};
 	const elementorSettings = elementor.settings.page.model.attributes;
 
+	if ( 'popup' === elementor.config.document.type ) {
+		return;
+	}
+
 	/**
 	 * Determines if given key should be exported/imported into Style Kit.
 	 *
@@ -213,7 +217,7 @@ jQuery( window ).on( 'elementor:init', function() {
 	};
 
 	analog.removeFromQueue = ( id = elementor.config.document.id ) => {
-		$.ajax( {
+		jQuery.ajax( {
 			type: 'POST',
 			url: AGWP.ajaxurl,
 			data: {
@@ -363,7 +367,7 @@ jQuery( window ).on( 'elementor:init', function() {
 						text: ANG_Action.translate.copyCSS,
 						callback: function() {
 							const content = modal.getElements( 'content' );
-							$( content.find( 'textarea' ) ).select();
+							jQuery( content.find( 'textarea' ) ).select();
 							document.execCommand( 'copy' );
 						},
 					} );
