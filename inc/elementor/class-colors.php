@@ -9,16 +9,32 @@ use Elementor\Controls_Stack;
 use Elementor\Core\Settings\Manager;
 use Elementor\Core\Base\Module;
 use Elementor\Element_Base;
-use Elementor\Plugin;
 
+/**
+ * Class Colors.
+ *
+ * @package Analog\Elementor
+ */
 class Colors extends Module {
 	use Document;
 
+	/**
+	 * Colors constructor.
+	 */
 	public function __construct() {
 		add_action( 'elementor/element/after_section_end', [ $this, 'register_color_settings' ], 170, 2 );
 		add_action( 'elementor/element/divider/section_divider_style/before_section_end', [ $this, 'tweak_divider_style' ] );
+		add_action( 'elementor/element/icon-box/section_style_content/before_section_end', [ $this, 'tweak_icon_box' ] );
+		add_action( 'elementor/element/image-box/section_style_content/before_section_end', [ $this, 'tweak_image_box' ] );
+		add_action( 'elementor/element/heading/section_title_style/before_section_end', [ $this, 'tweak_heading' ] );
+		add_action( 'elementor/element/nav-menu/section_style_main-menu/before_section_end', [ $this, 'tweak_nav_menu' ] );
 	}
 
+	/**
+	 * Get module name.
+	 *
+	 * @return string
+	 */
 	public function get_name() {
 		return 'ang-colors';
 	}
@@ -48,6 +64,98 @@ class Colors extends Module {
 		}
 	}
 
+	/**
+	 * Tweak Elementor Icon Box widget.
+	 *
+	 * @since 1.3.10
+	 * @param Element_Base $element Element base.
+	 */
+	public function tweak_icon_Box( Element_Base $element ) {
+		$page_settings_manager = Manager::get_settings_managers( 'page' );
+		$page_settings_model   = $page_settings_manager->get_model( get_the_ID() );
+		$remove_link           = $page_settings_model->get_settings( 'ang_remove_title_link_color' );
+
+		if ( ! $remove_link ) {
+			$element->update_control(
+				'title_color',
+				[
+					'selectors' => [
+						'{{WRAPPER}} .elementor-icon-box-content .elementor-icon-box-title, {{WRAPPER}} .elementor-icon-box-content .elementor-icon-box-title a' => 'color: {{VALUE}};',
+					],
+				]
+			);
+		}
+	}
+
+	/**
+	 * Tweak Elementor Image Box widget.
+	 *
+	 * @since 1.3.10
+	 * @param Element_Base $element Element base.
+	 */
+	public function tweak_image_Box( Element_Base $element ) {
+		$page_settings_manager = Manager::get_settings_managers( 'page' );
+		$page_settings_model   = $page_settings_manager->get_model( get_the_ID() );
+		$remove_link           = $page_settings_model->get_settings( 'ang_remove_title_link_color' );
+
+		if ( ! $remove_link ) {
+			$element->update_control(
+				'title_color',
+				[
+					'selectors' => [
+						'{{WRAPPER}} .elementor-image-box-content .elementor-image-box-title, {{WRAPPER}} .elementor-image-box-content .elementor-image-box-title a' => 'color: {{VALUE}};',
+					],
+				]
+			);
+		}
+	}
+
+	/**
+	 * Tweak Elementor Heading widget.
+	 *
+	 * @since 1.3.10
+	 * @param Element_Base $element Element base.
+	 */
+	public function tweak_heading( Element_Base $element ) {
+		$page_settings_manager = Manager::get_settings_managers( 'page' );
+		$page_settings_model   = $page_settings_manager->get_model( get_the_ID() );
+		$remove_link           = $page_settings_model->get_settings( 'ang_remove_title_link_color' );
+
+		if ( ! $remove_link ) {
+			$element->update_control(
+				'title_color',
+				[
+					'selectors' => [
+						'{{WRAPPER}}.elementor-widget-heading .elementor-heading-title, {{WRAPPER}}.elementor-widget-heading .elementor-heading-title.elementor-heading-title a' => 'color: {{VALUE}};',
+					],
+				]
+			);
+		}
+	}
+
+	/**
+	 * Tweak Elementor Nav Menu widget.
+	 *
+	 * @since 1.3.10
+	 * @param Element_Base $element Element base.
+	 */
+	public function tweak_nav_menu( Element_Base $element ) {
+		$element->update_control(
+			'color_menu_item',
+			[
+				'selectors' => [
+					'{{WRAPPER}} .elementor-nav-menu--main .elementor-item.elementor-item' => 'color: {{VALUE}}',
+				],
+			]
+		);
+	}
+
+	/**
+	 * Register Analog Color controls.
+	 *
+	 * @param Controls_Stack $element Elementor element.
+	 * @param string         $section_id Section ID.
+	 */
 	public function register_color_settings( Controls_Stack $element, $section_id ) {
 		if ( 'section_page_style' !== $section_id || 'popup' === $this->get_document_type() ) {
 			return;
@@ -64,11 +172,51 @@ class Colors extends Module {
 		$element->add_control(
 			'ang_colors_description',
 			[
+				/* translators: %1$s: Link to documentation, %2$s: Link text. */
 				'raw'             => __( 'Set the colors for Typography, accents and more.', 'ang' ) . sprintf( ' <a href="%1$s" target="_blank">%2$s</a>', 'https://docs.analogwp.com/article/574-working-with-colours', __( 'Learn more.', 'ang' ) ),
 				'type'            => Controls_Manager::RAW_HTML,
 				'content_classes' => 'elementor-descriptor',
 			]
 		);
+
+		$page_settings_manager = Manager::get_settings_managers( 'page' );
+		$page_settings_model   = $page_settings_manager->get_model( get_the_ID() );
+		$remove_link           = $page_settings_model->get_settings( 'ang_remove_title_link_color' );
+
+		$selectors = [
+			'{{WRAPPER}} .sk-accent-1'              => 'color: {{VALUE}}',
+			'{{WRAPPER}} .elementor-icon-box-icon .elementor-icon, {{WRAPPER}} .elementor-icon-list-icon' => 'color: {{VALUE}}',
+			'{{WRAPPER}} .elementor-icon-list-icon' => 'color: {{VALUE}}',
+			'{{WRAPPER}} .elementor-view-stacked .elementor-icon' => 'background-color: {{VALUE}};',
+			'{{WRAPPER}} .elementor-view-framed .elementor-icon, {{WRAPPER}} .elementor-view-default .elementor-icon' => 'color: {{VALUE}}; border-color: {{VALUE}};',
+			'{{WRAPPER}} .elementor-progress-bar'   => 'background-color: {{VALUE}}',
+			'{{WRAPPER}} .sk-primary-accent'        => 'color: {{VALUE}}',
+
+			'{{WRAPPER}} .sk-primary-accent.sk-primary-accent h1,
+			{{WRAPPER}} .sk-primary-accent.sk-primary-accent h2,
+			{{WRAPPER}} .sk-primary-accent.sk-primary-accent h3,
+			{{WRAPPER}} .sk-primary-accent.sk-primary-accent h4,
+			{{WRAPPER}} .sk-primary-accent.sk-primary-accent h5,
+			{{WRAPPER}} .sk-primary-accent.sk-primary-accent h6' => 'color: {{VALUE}}',
+
+			'{{WRAPPER}} .sk-primary-bg:not(.elementor-column)' => 'background-color: {{VALUE}}',
+
+			'{{WRAPPER}} .elementor-nav-menu--main:not(.e--pointer-framed) .elementor-item:before,
+			{{WRAPPER}} .elementor-nav-menu--main:not(.e--pointer-framed) .elementor-item:after' => 'background-color: {{VALUE}}',
+			'{{WRAPPER}} .e--pointer-framed .elementor-item:before,
+			{{WRAPPER}} .e--pointer-framed .elementor-item:after' => 'border-color: {{VALUE}}',
+			'{{WRAPPER}} .elementor-sub-item:hover' => 'background-color: {{VALUE}}; color: #fff !important;',
+			'{{WRAPPER}} .sk-primary-bg.elementor-column > .elementor-element-populated' => 'background-color: {{VALUE}};',
+		];
+
+		if ( ! $remove_link ) {
+			$selectors += [
+				'{{WRAPPER}} *:not(.elementor-tab-title):not(.elementor-image-box-title):not(.elementor-icon-box-title) > a:not([role=button]),
+				{{WRAPPER}} .elementor-tab-title.elementor-active,
+				{{WRAPPER}} .elementor-image-box-title a,
+				{{WRAPPER}} .elementor-icon-box-title a' => 'color: {{VALUE}};',
+			];
+		}
 
 		$element->add_control(
 			'ang_color_accent_primary',
@@ -77,30 +225,7 @@ class Colors extends Module {
 				'type'        => Controls_Manager::COLOR,
 				'description' => __( 'The primary accent color applies on Links.', 'ang' ),
 				'classes'     => 'ang-description-wide',
-				'selectors'   => [
-					'{{WRAPPER}} *:not(.elementor-tab-title):not(.elementor-image-box-title):not(.elementor-icon-box-title) > a:not([role=button]),
-					{{WRAPPER}} .elementor-tab-title,
-					{{WRAPPER}} .elementor-image-box-title,
-					{{WRAPPER}} .elementor-icon-box-title,
-					{{WRAPPER}} .sk-accent-1'             => 'color: {{VALUE}}',
-					'{{WRAPPER}} .elementor-icon-box-icon .elementor-icon, {{WRAPPER}} .elementor-icon-list-icon' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .elementor-icon-list-icon' => 'color: {{VALUE}}',
-					'{{WRAPPER}} .elementor-view-stacked .elementor-icon' => 'background-color: {{VALUE}};',
-					'{{WRAPPER}} .elementor-view-framed .elementor-icon, {{WRAPPER}} .elementor-view-default .elementor-icon' => 'color: {{VALUE}}; border-color: {{VALUE}};',
-					'{{WRAPPER}} .elementor-progress-bar' => 'background-color: {{VALUE}}',
-					'{{WRAPPER}} .sk-primary-accent'      => 'color: {{VALUE}}',
-
-					'{{WRAPPER}} .sk-primary-accent.sk-primary-accent h1,
-					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h2,
-					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h3,
-					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h4,
-					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h5,
-					{{WRAPPER}} .sk-primary-accent.sk-primary-accent h6' => 'color: {{VALUE}}',
-
-					'{{WRAPPER}} .sk-primary-bg:not(.elementor-column)' => 'background-color: {{VALUE}}',
-
-					'{{WRAPPER}} .sk-primary-bg.elementor-column > .elementor-element-populated' => 'background-color: {{VALUE}};',
-				],
+				'selectors'   => $selectors,
 			]
 		);
 
