@@ -64,16 +64,16 @@ class Typography extends Module {
 		$control = $control_stack->get_controls( 'padding' );
 
 		// Exit early if $control_stack dont have the image_size control.
-		if ( empty( $control ) || ! is_array( $control )  ) {
+		if ( empty( $control ) || ! is_array( $control ) ) {
 			return;
 		}
 
 		if ( 'section_advanced' === $control['section'] ) {
 			if ( isset( $control['selectors']['{{WRAPPER}} > .elementor-element-populated'] ) ) {
 				$control['selectors'] = [
-					'{{WRAPPER}} > .elementor-element-populated.elementor-element-populated' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}} !important;',
-					'(tablet) {{WRAPPER}} > .elementor-element-populated.elementor-element-populated' => 'padding: {{padding_tablet.TOP}}{{padding_tablet.UNIT}} {{padding_tablet.RIGHT}}{{padding_tablet.UNIT}} {{padding_tablet.BOTTOM}}{{padding_tablet.UNIT}} {{padding_tablet.LEFT}}{{padding_tablet.UNIT}} !important;',
-					'(mobile) {{WRAPPER}} > .elementor-element-populated.elementor-element-populated' => 'padding: {{padding_mobile.TOP}}{{padding_mobile.UNIT}} {{padding_mobile.RIGHT}}{{padding_mobile.UNIT}} {{padding_mobile.BOTTOM}}{{padding_mobile.UNIT}} {{padding_mobile.LEFT}}{{padding_mobile.UNIT}} !important;',
+					'{{WRAPPER}} > .elementor-element-populated.elementor-element-populated.elementor-element-populated' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'(tablet) {{WRAPPER}} > .elementor-element-populated.elementor-element-populated.elementor-element-populated' => 'padding: {{padding_tablet.TOP}}{{padding_tablet.UNIT}} {{padding_tablet.RIGHT}}{{padding_tablet.UNIT}} {{padding_tablet.BOTTOM}}{{padding_tablet.UNIT}} {{padding_tablet.LEFT}}{{padding_tablet.UNIT}};',
+					'(mobile) {{WRAPPER}} > .elementor-element-populated.elementor-element-populated.elementor-element-populated' => 'padding: {{padding_mobile.TOP}}{{padding_mobile.UNIT}} {{padding_mobile.RIGHT}}{{padding_mobile.UNIT}} {{padding_mobile.BOTTOM}}{{padding_mobile.UNIT}} {{padding_mobile.LEFT}}{{padding_mobile.UNIT}};',
 				];
 
 				$control_stack->update_control( 'padding', $control );
@@ -198,6 +198,7 @@ class Typography extends Module {
 				'default'   => 'no',
 				'selectors' => [
 					'{{WRAPPER}} .elementor-heading-title' => 'line-height: inherit;',
+					'{{WRAPPER}} .dialog-message'          => 'font-size: inherit;',
 				],
 			]
 		);
@@ -379,7 +380,7 @@ class Typography extends Module {
 					'mobile_default'  => $this->get_default_value( 'ang_section_padding_' . $key . '_mobile', true ),
 					'size_units'      => [ 'px', 'em', '%' ],
 					'selectors'       => [
-						".ang-section-padding-{$key}:not(.elementor-inner-section)" =>
+						"{{WRAPPER}} .ang-section-padding-{$key}:not(.elementor-inner-section)" =>
 						'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 					],
 				]
@@ -745,17 +746,17 @@ class Typography extends Module {
 			]
 		);
 
-//		$element->add_control(
-//			'ang_remove_title_link_color',
-//			[
-//				'label'     => __( 'Do not apply link color on active titles', 'ang' ),
-//				'type'      => Controls_Manager::SWITCHER,
-//				'selectors' => [
-//					'{{WRAPPER}} .elementor-post__title.elementor-post__title a' => 'color: currentColor;',
-//					'{{WRAPPER}} .elementor-tab-title a' => 'color: currentColor;',
-//				],
-//			]
-//		);
+// $element->add_control(
+// 'ang_remove_title_link_color',
+// [
+// 'label'     => __( 'Do not apply link color on active titles', 'ang' ),
+// 'type'      => Controls_Manager::SWITCHER,
+// 'selectors' => [
+// '{{WRAPPER}} .elementor-post__title.elementor-post__title a' => 'color: currentColor;',
+// '{{WRAPPER}} .elementor-tab-title a' => 'color: currentColor;',
+// ],
+// ]
+// );
 
 		$element->end_controls_section();
 	}
