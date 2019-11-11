@@ -5,7 +5,7 @@ $generated_i18n_strings = array(
 	   This file is distributed under the same license as the Style Kits for Elementor plugin. */
 
 	// Reference: src/js/app/Header.js:108
-	// Reference: src/js/app/popup.js:129
+	// Reference: src/js/app/popup.js:134
 	// Reference: languages/ang-translations.php:11
 	__( 'Close', 'ang' ),
 
@@ -67,7 +67,7 @@ $generated_i18n_strings = array(
 	__( 'Preview', 'ang' ),
 
 	// Reference: src/js/app/Template.js:24
-	// Reference: src/js/app/stylekits/stylekits.js:201
+	// Reference: src/js/app/stylekits/stylekits.js:233
 	// Reference: languages/ang-translations.php:73
 	__( 'Import', 'ang' ),
 
@@ -211,439 +211,442 @@ $generated_i18n_strings = array(
 	// Reference: languages/ang-translations.php:213
 	__( 'Select a Style Kit to apply on this layout', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:137
+	// Reference: src/js/app/stylekits/stylekits.js:169
 	// Reference: languages/ang-translations.php:217
 	__( 'These are some Style Kit presets that you can use as a starting point. Once you import a Style Kit, it will be added to your', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:137
+	// Reference: src/js/app/stylekits/stylekits.js:169
 	// Reference: languages/ang-translations.php:221
 	__( 'Style Kits list', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:138
+	// Reference: src/js/app/stylekits/stylekits.js:170
 	// Reference: languages/ang-translations.php:225
 	__( 'You will then be able to apply on any page.', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:139
+	// Reference: src/js/app/stylekits/stylekits.js:171
 	// Reference: inc/elementor/class-ang-action.php:114
 	// Reference: languages/ang-translations.php:232
 	/* translators: translators: %s: Link text
-translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text */
+translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text */
 	__( 'Learn more', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:170
+	// Reference: src/js/app/stylekits/stylekits.js:202
 	// Reference: languages/ang-translations.php:236
 	__( 'A Style Kit already exists with the same name. To import it again please enter a new name below:', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:174
+	// Reference: src/js/app/stylekits/stylekits.js:206
 	// Reference: languages/ang-translations.php:240
 	__( 'Please try a different as a Style Kit with same name already exists.', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:178
+	// Reference: src/js/app/stylekits/stylekits.js:210
 	// Reference: languages/ang-translations.php:244
 	__( 'Enter a Style Kit Name', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:213
-	// Reference: languages/ang-translations.php:248
-	__( 'The Style Kit has been imported to your library.', 'ang' ),
+	// Reference: src/js/app/stylekits/stylekits.js:245
+	// Reference: languages/ang-translations.php:247
+	__( 'The Style Kit has been imported and is now available in the list of the available Style Kits.', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:214
-	// Reference: languages/ang-translations.php:252
-	__( '%s has been imported and is now available in the Style Kits dropdown', 'ang' ),
+	// Reference: src/js/app/stylekits/stylekits.js:259
+	// Reference: languages/ang-translations.php:250
+	__( 'Ok, thanks', 'ang' ),
 
-	// Reference: src/js/app/stylekits/stylekits.js:221
-	// Reference: inc/register-settings.php:56
-	// Reference: languages/ang-translations.php:257
-	__( 'Manage Style Kits', 'ang' ),
-
-	// Reference: src/js/app/stylekits/stylekits.js:227
-	// Reference: languages/ang-translations.php:261
+	// Reference: src/js/app/stylekits/stylekits.js:267
+	// Reference: languages/ang-translations.php:254
 	__( 'Importing ', 'ang' ),
 
+	// Reference: src/js/app/stylekits/stylekits.js:90
+	// Reference: languages/ang-translations.php:257
+	__( '%s in WordPress dashboard.', 'ang' ),
+
+	// Reference: src/js/app/stylekits/stylekits.js:93
+	// Reference: languages/ang-translations.php:260
+	__( 'Manage your Style Kits', 'ang' ),
+
 	// Reference: inc/register-settings.php:17
-	// Reference: languages/ang-translations.php:267
+	// Reference: languages/ang-translations.php:266
 	/* translators: Plugin Name of the plugin
-translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin */
+translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin */
 	__( 'Style Kits for Elementor', 'ang' ),
 
-	// Reference: languages/ang-translations.php:273
+	// Reference: languages/ang-translations.php:272
 	/* translators: Plugin URI of the plugin
 Author URI of the plugin
-translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin */
+translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin */
 	__( 'https://analogwp.com/', 'ang' ),
 
-	// Reference: languages/ang-translations.php:278
+	// Reference: languages/ang-translations.php:277
 	/* translators: Description of the plugin
-translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin */
+translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin */
 	__( 'Style Kits adds intuitive styling controls in the Elementor editor that power-up your design workflow.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:283
+	// Reference: languages/ang-translations.php:282
 	/* translators: Author of the plugin
-translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin */
+translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin */
 	__( 'AnalogWP', 'ang' ),
 
 	// Reference: analogwp-templates.php:71
 	// Reference: analogwp-templates.php:81
-	// Reference: languages/ang-translations.php:288
+	// Reference: languages/ang-translations.php:287
 	__( 'Cheatin&#8217; huh?', 'ang' ),
 
-	// Reference: analogwp-templates.php:298
+	// Reference: analogwp-templates.php:278
 	// Reference: inc/elementor/class-finder-shortcuts.php:42
 	// Reference: inc/register-settings.php:45
-	// Reference: languages/ang-translations.php:294
+	// Reference: languages/ang-translations.php:293
 	__( 'Settings', 'ang' ),
 
-	// Reference: analogwp-templates.php:342
-	// Reference: languages/ang-translations.php:298
+	// Reference: analogwp-templates.php:322
+	// Reference: languages/ang-translations.php:297
 	__( 'Analog Templates is not working because you need to activate the Elementor plugin.', 'ang' ),
 
-	// Reference: analogwp-templates.php:343
-	// Reference: languages/ang-translations.php:302
+	// Reference: analogwp-templates.php:323
+	// Reference: languages/ang-translations.php:301
 	__( 'Activate Elementor Now', 'ang' ),
 
-	// Reference: analogwp-templates.php:350
-	// Reference: languages/ang-translations.php:306
+	// Reference: analogwp-templates.php:330
+	// Reference: languages/ang-translations.php:305
 	__( 'Analog Templates is not working because you need to install the Elementor plugin.', 'ang' ),
 
-	// Reference: analogwp-templates.php:351
-	// Reference: languages/ang-translations.php:310
+	// Reference: analogwp-templates.php:331
+	// Reference: languages/ang-translations.php:309
 	__( 'Install Elementor Now', 'ang' ),
 
-	// Reference: analogwp-templates.php:365
-	// Reference: languages/ang-translations.php:316
+	// Reference: analogwp-templates.php:345
+	// Reference: languages/ang-translations.php:315
 	/* translators: translators: %s: WordPress version
-translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version */
+translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version */
 	__( 'Analog Templates requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING.', 'ang' ),
 
 	// Reference: inc/api/class-local.php:361
-	// Reference: languages/ang-translations.php:320
+	// Reference: languages/ang-translations.php:319
 	__( 'Setting updated.', 'ang' ),
 
 	// Reference: inc/api/class-local.php:449
-	// Reference: languages/ang-translations.php:324
+	// Reference: languages/ang-translations.php:323
 	__( 'Unable to create a post', 'ang' ),
 
 	// Reference: inc/api/class-local.php:454
-	// Reference: languages/ang-translations.php:328
+	// Reference: languages/ang-translations.php:327
 	__( 'Token saved.', 'ang' ),
 
 	// Reference: inc/api/class-local.php:472
 	// Reference: inc/api/class-local.php:502
-	// Reference: languages/ang-translations.php:333
+	// Reference: languages/ang-translations.php:332
 	__( 'Please provide a valid post ID.', 'ang' ),
 
 	// Reference: inc/api/class-local.php:476
-	// Reference: languages/ang-translations.php:337
+	// Reference: languages/ang-translations.php:336
 	__( 'Invalid Post ID', 'ang' ),
 
 	// Reference: inc/api/class-local.php:547
-	// Reference: languages/ang-translations.php:341
+	// Reference: languages/ang-translations.php:340
 	__( 'Invalid Style Kit ID.', 'ang' ),
 
 	// Reference: inc/api/class-local.php:567
-	// Reference: languages/ang-translations.php:345
+	// Reference: languages/ang-translations.php:344
 	__( 'Error occured while requesting Style Kit data.', 'ang' ),
 
 	// Reference: inc/api/class-local.php:597
-	// Reference: languages/ang-translations.php:349
+	// Reference: languages/ang-translations.php:348
 	__( 'Style Kit imported', 'ang' ),
 
 	// Reference: inc/api/class-local.php:633
-	// Reference: languages/ang-translations.php:353
+	// Reference: languages/ang-translations.php:352
 	__( 'Invalid token data returned', 'ang' ),
 
 	// Reference: inc/class-admin-settings.php:74
-	// Reference: languages/ang-translations.php:357
+	// Reference: languages/ang-translations.php:356
 	__( 'Your settings have been saved.', 'ang' ),
 
 	// Reference: inc/class-admin-settings.php:132
-	// Reference: languages/ang-translations.php:361
+	// Reference: languages/ang-translations.php:360
 	__( 'The changes you made will be lost if you navigate away from this page.', 'ang' ),
 
 	// Reference: inc/class-admin-settings.php:495
 	// Reference: inc/class-admin-settings.php:559
-	// Reference: languages/ang-translations.php:366
+	// Reference: languages/ang-translations.php:365
 	__( 'Toggle', 'ang' ),
 
 	// Reference: inc/class-base.php:41
 	// Reference: inc/class-base.php:51
-	// Reference: languages/ang-translations.php:371
+	// Reference: languages/ang-translations.php:370
 	__( 'Something went wrong.', 'ang' ),
 
 	// Reference: inc/class-cron.php:41
-	// Reference: languages/ang-translations.php:375
+	// Reference: languages/ang-translations.php:374
 	__( 'Once Weekly', 'ang' ),
 
 	// Reference: inc/class-elementor.php:42
-	// Reference: languages/ang-translations.php:379
+	// Reference: languages/ang-translations.php:378
 	__( 'AnalogWP Classes', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:62
-	// Reference: languages/ang-translations.php:383
+	// Reference: languages/ang-translations.php:382
 	__( 'Theme License', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:63
-	// Reference: languages/ang-translations.php:387
+	// Reference: languages/ang-translations.php:386
 	__( 'Enter your theme license key received upon purchase from <a target="_blank" href="https://analogwp.com/account/">AnalogWP</a>.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:67
-	// Reference: languages/ang-translations.php:391
+	// Reference: languages/ang-translations.php:390
 	__( 'License Key', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:68
 	// Reference: inc/settings/class-settings-license.php:59
 	// Reference: inc/settings/class-settings-license.php:67
-	// Reference: languages/ang-translations.php:397
+	// Reference: languages/ang-translations.php:396
 	__( 'License Action', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:69
-	// Reference: languages/ang-translations.php:401
+	// Reference: languages/ang-translations.php:400
 	__( 'Deactivate License', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:70
-	// Reference: languages/ang-translations.php:405
+	// Reference: languages/ang-translations.php:404
 	__( 'Activate License', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:71
 	// Reference: inc/class-licensemanager.php:90
-	// Reference: languages/ang-translations.php:410
+	// Reference: languages/ang-translations.php:409
 	__( 'License status is unknown.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:72
-	// Reference: languages/ang-translations.php:414
+	// Reference: languages/ang-translations.php:413
 	__( 'Renew?', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:73
-	// Reference: languages/ang-translations.php:418
+	// Reference: languages/ang-translations.php:417
 	__( 'unlimited', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:74
-	// Reference: languages/ang-translations.php:422
+	// Reference: languages/ang-translations.php:421
 	__( 'License key is active.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:76
-	// Reference: languages/ang-translations.php:428
+	// Reference: languages/ang-translations.php:427
 	/* translators: translators: %s: expiration date
-translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date */
+translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date */
 	__( 'Expires %s.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:77
-	// Reference: languages/ang-translations.php:432
+	// Reference: languages/ang-translations.php:431
 	__( 'Lifetime License.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:79
-	// Reference: languages/ang-translations.php:438
+	// Reference: languages/ang-translations.php:437
 	/* translators: translators: %1$s: active sites, %2$s: sites limit
-translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit */
+translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit translators: translators: %1$s: active sites, %2$s: sites limit */
 	__( 'You have %1$s / %2$s sites activated.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:81
-	// Reference: languages/ang-translations.php:444
+	// Reference: languages/ang-translations.php:443
 	/* translators: translators: %s: product name
-translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name */
+translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name translators: translators: %s: product name */
 	__( 'License key expired %s.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:82
-	// Reference: languages/ang-translations.php:448
+	// Reference: languages/ang-translations.php:447
 	__( 'License key has expired.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:83
-	// Reference: languages/ang-translations.php:452
+	// Reference: languages/ang-translations.php:451
 	__( 'License keys do not match. <br> Enter your theme license key received upon purchase from <a target="_blank" href="https://analogwp.com/account/">AnalogWP</a>.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:87
-	// Reference: languages/ang-translations.php:456
+	// Reference: languages/ang-translations.php:455
 	__( 'License is inactive.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:88
-	// Reference: languages/ang-translations.php:460
+	// Reference: languages/ang-translations.php:459
 	__( 'License key is disabled.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:89
-	// Reference: languages/ang-translations.php:464
+	// Reference: languages/ang-translations.php:463
 	__( 'Site is inactive.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:91
-	// Reference: languages/ang-translations.php:468
+	// Reference: languages/ang-translations.php:467
 	__( 'Updating this theme will lose any customizations you have made. \'Cancel\' to stop, \'OK\' to update.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:92
-	// Reference: languages/ang-translations.php:472
+	// Reference: languages/ang-translations.php:471
 	__( '<strong>%1$s %2$s</strong> is available. <a href="%3$s" class="thickbox" title="%4$s">Check out what\'s new</a> or <a href="%5$s" %6$s>update now</a>.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:356
 	// Reference: inc/class-licensemanager.php:394
 	// Reference: inc/class-licensemanager.php:453
-	// Reference: languages/ang-translations.php:478
+	// Reference: languages/ang-translations.php:477
 	__( 'An error occurred, please try again.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:366
-	// Reference: languages/ang-translations.php:484
+	// Reference: languages/ang-translations.php:483
 	/* translators: translators: %s: expiration date
-translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date */
+translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date translators: translators: %s: expiration date */
 	__( 'Your license key expired on %s.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:372
-	// Reference: languages/ang-translations.php:488
+	// Reference: languages/ang-translations.php:487
 	__( 'Your license key has been disabled.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:376
-	// Reference: languages/ang-translations.php:492
+	// Reference: languages/ang-translations.php:491
 	__( 'Invalid license.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:381
-	// Reference: languages/ang-translations.php:496
+	// Reference: languages/ang-translations.php:495
 	__( 'Your license is not active for this URL.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:386
-	// Reference: languages/ang-translations.php:502
+	// Reference: languages/ang-translations.php:501
 	/* translators: translators: %s: site name/email
-translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email */
+translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email translators: translators: %s: site name/email */
 	__( 'This appears to be an invalid license key for %s.', 'ang' ),
 
 	// Reference: inc/class-licensemanager.php:390
-	// Reference: languages/ang-translations.php:506
+	// Reference: languages/ang-translations.php:505
 	__( 'Your license key has reached its activation limit.', 'ang' ),
 
 	// Reference: inc/class-quick-edit.php:62
 	// Reference: inc/class-quick-edit.php:133
 	// Reference: inc/elementor/class-post-type.php:33
-	// Reference: languages/ang-translations.php:512
+	// Reference: languages/ang-translations.php:511
 	__( 'Style Kit', 'ang' ),
 
 	// Reference: inc/class-utils.php:98
-	// Reference: languages/ang-translations.php:518
+	// Reference: languages/ang-translations.php:517
 	/* translators: translators: Global Style Kit post title.
-translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. */
+translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. */
 	__( 'Global: %s', 'ang' ),
 
 	// Reference: inc/elementor/class-analog-settings.php:33
-	// Reference: languages/ang-translations.php:522
+	// Reference: languages/ang-translations.php:521
 	__( 'Global Stylekit Settings Saved. It\'s recommended to close any open elementor tabs in your browser, and re-open them, for the effect to apply.', 'ang' ),
 
 	// Reference: inc/elementor/class-analog-settings.php:49
 	// Reference: inc/elementor/class-ang-action.php:104
-	// Reference: languages/ang-translations.php:527
+	// Reference: languages/ang-translations.php:526
 	__( '— Select a Style Kit —', 'ang' ),
 
 	// Reference: inc/elementor/class-analog-settings.php:56
-	// Reference: languages/ang-translations.php:531
+	// Reference: languages/ang-translations.php:530
 	__( 'Style Kits for Elementor Settings', 'ang' ),
 
 	// Reference: inc/elementor/class-analog-settings.php:60
-	// Reference: languages/ang-translations.php:535
+	// Reference: languages/ang-translations.php:534
 	__( 'Global Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-analog-settings.php:66
-	// Reference: languages/ang-translations.php:541
+	// Reference: languages/ang-translations.php:540
 	/* translators: translators: %s: Style Kit Documentation link
-translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link */
+translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link */
 	__( 'Choosing a Style Kit will make it global and apply site-wide. Learn more about <a href="%s" target="_blank">Style kits</a>.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:96
-	// Reference: languages/ang-translations.php:545
+	// Reference: languages/ang-translations.php:544
 	__( 'This will reset all the settings you configured previously under Page Style Settings from Analog Templates.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:97
-	// Reference: languages/ang-translations.php:549
+	// Reference: languages/ang-translations.php:548
 	__( 'Are you sure?', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:98
-	// Reference: languages/ang-translations.php:553
+	// Reference: languages/ang-translations.php:552
 	__( 'Save Style Kit as', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:99
-	// Reference: languages/ang-translations.php:557
+	// Reference: languages/ang-translations.php:556
 	__( 'Save', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:100
-	// Reference: languages/ang-translations.php:561
+	// Reference: languages/ang-translations.php:560
 	__( 'Cancel', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:101
-	// Reference: languages/ang-translations.php:565
+	// Reference: languages/ang-translations.php:564
 	__( 'Enter a title', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:102
-	// Reference: languages/ang-translations.php:569
+	// Reference: languages/ang-translations.php:568
 	__( 'Insert Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:103
 	// Reference: inc/elementor/class-ang-action.php:106
-	// Reference: languages/ang-translations.php:574
+	// Reference: languages/ang-translations.php:573
 	__( 'Please select a Style Kit first.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:105
-	// Reference: languages/ang-translations.php:578
+	// Reference: languages/ang-translations.php:577
 	__( 'Style Kit Updated.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:107
 	// Reference: inc/elementor/class-typography.php:673
-	// Reference: languages/ang-translations.php:583
+	// Reference: languages/ang-translations.php:582
 	__( 'Update Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:108
-	// Reference: languages/ang-translations.php:587
+	// Reference: languages/ang-translations.php:586
 	__( 'This action will update the Style Kit with the latest changes, and will affect all the pages that the style kit is used on. Do you wish to proceed?', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:109
-	// Reference: languages/ang-translations.php:591
+	// Reference: languages/ang-translations.php:590
 	__( 'Meet Style Kits by Style Kits for Elementor', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:112
-	// Reference: languages/ang-translations.php:597
+	// Reference: languages/ang-translations.php:596
 	/* translators: translators: %s: Link to Style Kits documentation.
-translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. */
+translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. */
 	__( 'Take control of your design in the macro level, with local or global settings for typography and spacing. %s.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:116
-	// Reference: languages/ang-translations.php:601
+	// Reference: languages/ang-translations.php:600
 	__( 'View Styles', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:118
 	// Reference: inc/elementor/class-typography.php:745
-	// Reference: languages/ang-translations.php:606
+	// Reference: languages/ang-translations.php:605
 	__( 'Export CSS', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:119
-	// Reference: languages/ang-translations.php:610
+	// Reference: languages/ang-translations.php:609
 	__( 'Copy CSS', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:120
-	// Reference: languages/ang-translations.php:614
+	// Reference: languages/ang-translations.php:613
 	__( 'Style Kit Update Detected', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:121
-	// Reference: languages/ang-translations.php:618
+	// Reference: languages/ang-translations.php:617
 	__( '<p>The Style kit used by this page has been updated, click ‘Apply Changes’ to apply the latest changes.</p><p>Click Discard to keep your current page styles and detach the page from the Style Kit</p>', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:122
-	// Reference: languages/ang-translations.php:622
+	// Reference: languages/ang-translations.php:621
 	__( 'Discard', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:123
-	// Reference: languages/ang-translations.php:626
+	// Reference: languages/ang-translations.php:625
 	__( 'Apply Changes', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:124
-	// Reference: languages/ang-translations.php:630
+	// Reference: languages/ang-translations.php:629
 	__( 'Ok, got it.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:125
-	// Reference: languages/ang-translations.php:634
+	// Reference: languages/ang-translations.php:633
 	__( 'Go to Page Style', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:126
-	// Reference: languages/ang-translations.php:638
+	// Reference: languages/ang-translations.php:637
 	__( 'This template offers global typography and spacing control, through the Page Style tab.', 'ang' ),
 
 	// Reference: inc/elementor/class-ang-action.php:128
-	// Reference: languages/ang-translations.php:642
+	// Reference: languages/ang-translations.php:641
 	__( 'Typography, column gaps and more, are controlled layout-wide at Page Styles Panel, giving you the flexibility you need over the design of this template. You can save the styles and apply them to any other page. <a href="#" target="_blank">Learn More.</a>', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:154
-	// Reference: languages/ang-translations.php:648
+	// Reference: languages/ang-translations.php:647
 	/* translators: translators: %1$s: Link to documentation, %2$s: Link text.
-translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. */
+translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. */
 	__( 'Set the colors for Typography, accents and more.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:154
@@ -652,864 +655,874 @@ translators: translators: %1$s: Link to documentation, %2$s: Link text. translat
 	// Reference: inc/elementor/class-typography.php:363
 	// Reference: inc/elementor/class-typography.php:423
 	// Reference: inc/elementor/class-typography.php:485
-	// Reference: languages/ang-translations.php:659
+	// Reference: languages/ang-translations.php:658
 	/* translators: translators: %1$s: Link to documentation, %2$s: Link text.
-translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. */
+translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. */
 	__( 'Learn more.', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:205
-	// Reference: languages/ang-translations.php:663
+	// Reference: inc/elementor/class-colors.php:209
+	// Reference: languages/ang-translations.php:662
 	__( 'Primary Accent', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:207
-	// Reference: languages/ang-translations.php:667
+	// Reference: inc/elementor/class-colors.php:211
+	// Reference: languages/ang-translations.php:666
 	__( 'The primary accent color applies on Links.', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:216
-	// Reference: languages/ang-translations.php:671
+	// Reference: inc/elementor/class-colors.php:220
+	// Reference: languages/ang-translations.php:670
 	__( 'Secondary Accent', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:218
-	// Reference: languages/ang-translations.php:675
+	// Reference: inc/elementor/class-colors.php:222
+	// Reference: languages/ang-translations.php:674
 	__( 'The default Button color. You can also set button colors in the Buttons tab.', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:241
-	// Reference: languages/ang-translations.php:679
+	// Reference: inc/elementor/class-colors.php:245
+	// Reference: languages/ang-translations.php:678
 	__( 'Text and Headings Color', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:243
-	// Reference: languages/ang-translations.php:683
+	// Reference: inc/elementor/class-colors.php:247
+	// Reference: languages/ang-translations.php:682
 	__( 'Applies on the text and headings in the layout.', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:257
+	// Reference: inc/elementor/class-colors.php:261
 	// Reference: inc/elementor/tags/class-light-background.php:13
-	// Reference: languages/ang-translations.php:688
+	// Reference: languages/ang-translations.php:687
 	__( 'Light Background', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:259
-	// Reference: languages/ang-translations.php:692
+	// Reference: inc/elementor/class-colors.php:263
+	// Reference: languages/ang-translations.php:691
 	__( 'Apply this color to sections or columns, using the <code>sk-light-bg</code>. The text inside will inherit the Text and titles color.', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:279
+	// Reference: inc/elementor/class-colors.php:283
 	// Reference: inc/elementor/tags/class-dark-background.php:13
-	// Reference: languages/ang-translations.php:697
+	// Reference: languages/ang-translations.php:696
 	__( 'Dark Background', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:281
-	// Reference: languages/ang-translations.php:701
+	// Reference: inc/elementor/class-colors.php:285
+	// Reference: languages/ang-translations.php:700
 	__( 'Apply this color to sections or columns, using the <code>sk-dark-bg</code>. The text inside will inherit the <em>Text over Dark Background</em> color that can be set below.', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:307
-	// Reference: languages/ang-translations.php:705
+	// Reference: inc/elementor/class-colors.php:311
+	// Reference: languages/ang-translations.php:704
 	__( 'Text over dark background', 'ang' ),
 
-	// Reference: inc/elementor/class-colors.php:309
-	// Reference: languages/ang-translations.php:709
+	// Reference: inc/elementor/class-colors.php:313
+	// Reference: languages/ang-translations.php:708
 	__( 'This color will apply on the text in a section or column with the Dark Background Color, as it has been set above.', 'ang' ),
 
 	// Reference: inc/elementor/class-finder-shortcuts.php:23
-	// Reference: languages/ang-translations.php:713
+	// Reference: languages/ang-translations.php:712
 	__( 'Style Kits for Elementor Shortcuts', 'ang' ),
 
 	// Reference: inc/elementor/class-finder-shortcuts.php:36
-	// Reference: languages/ang-translations.php:717
+	// Reference: languages/ang-translations.php:716
 	__( 'Templates Library', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:37
-	// Reference: languages/ang-translations.php:721
+	// Reference: languages/ang-translations.php:720
 	__( 'Add New Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:38
-	// Reference: languages/ang-translations.php:725
+	// Reference: languages/ang-translations.php:724
 	__( 'New Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:39
-	// Reference: languages/ang-translations.php:729
+	// Reference: languages/ang-translations.php:728
 	__( 'Edit Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:40
-	// Reference: languages/ang-translations.php:733
+	// Reference: languages/ang-translations.php:732
 	__( 'View Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:42
-	// Reference: languages/ang-translations.php:737
+	// Reference: languages/ang-translations.php:736
 	__( 'Search Style Kits', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:43
-	// Reference: languages/ang-translations.php:741
+	// Reference: languages/ang-translations.php:740
 	__( 'Parent Style Kits:', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:44
-	// Reference: languages/ang-translations.php:745
+	// Reference: languages/ang-translations.php:744
 	__( 'No Style Kit found.', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:45
-	// Reference: languages/ang-translations.php:749
+	// Reference: languages/ang-translations.php:748
 	__( 'No Style Kit found in Trash.', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:178
-	// Reference: languages/ang-translations.php:753
+	// Reference: languages/ang-translations.php:752
 	__( 'Export Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:199
-	// Reference: languages/ang-translations.php:757
+	// Reference: languages/ang-translations.php:756
 	__( 'Export', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:406
-	// Reference: languages/ang-translations.php:761
+	// Reference: languages/ang-translations.php:760
 	__( 'Import Style Kits', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:409
-	// Reference: languages/ang-translations.php:765
+	// Reference: languages/ang-translations.php:764
 	__( 'Choose an Analog template JSON file or a .zip archive of Analog Style Kits, and add them to the list of Style Kits available in your library.', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:420
-	// Reference: languages/ang-translations.php:769
+	// Reference: languages/ang-translations.php:768
 	__( 'Import Now', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:570
-	// Reference: languages/ang-translations.php:773
+	// Reference: languages/ang-translations.php:772
 	__( 'Error occurred, the version selected is invalid. Try selecting different version.', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:615
-	// Reference: languages/ang-translations.php:777
+	// Reference: languages/ang-translations.php:776
 	__( 'Rollback to Previous Version', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:645
-	// Reference: languages/ang-translations.php:783
+	// Reference: languages/ang-translations.php:782
 	/* translators: translators: %s: Style kit title.
-translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. */
+translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. */
 	__( 'Style Kit: %s <span style="color:#5C32B6;">&#9679;</span>', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:669
-	// Reference: languages/ang-translations.php:787
+	// Reference: languages/ang-translations.php:786
 	__( 'Apply Global Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-tools.php:710
-	// Reference: languages/ang-translations.php:791
+	// Reference: languages/ang-translations.php:790
 	__( 'Invalid/empty Post ID.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:107
-	// Reference: languages/ang-translations.php:795
+	// Reference: languages/ang-translations.php:794
 	__( 'Headings Typography', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:115
-	// Reference: languages/ang-translations.php:799
+	// Reference: languages/ang-translations.php:798
 	__( 'These settings apply to all Headings in your layout. You can still override individual values at each element.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:130
-	// Reference: languages/ang-translations.php:803
+	// Reference: languages/ang-translations.php:802
 	__( 'Default Headings Font', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:145
-	// Reference: languages/ang-translations.php:809
+	// Reference: languages/ang-translations.php:808
 	/* translators: translators: %s: Heading 1-6 type
-translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type */
+translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type */
 	__( 'Heading %s', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:188
 	// Reference: inc/elementor/class-typography.php:210
-	// Reference: languages/ang-translations.php:814
+	// Reference: languages/ang-translations.php:813
 	__( 'Body Typography', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:196
-	// Reference: languages/ang-translations.php:818
+	// Reference: languages/ang-translations.php:817
 	__( 'Recently Imported', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:234
-	// Reference: languages/ang-translations.php:822
+	// Reference: languages/ang-translations.php:821
 	__( 'Heading Sizes', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:242
-	// Reference: languages/ang-translations.php:826
+	// Reference: languages/ang-translations.php:825
 	__( 'Tweak the size of your Heading elements using these presets.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:249
 	// Reference: inc/elementor/class-typography.php:309
-	// Reference: languages/ang-translations.php:831
+	// Reference: languages/ang-translations.php:830
 	__( 'XXL', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:250
 	// Reference: inc/elementor/class-typography.php:310
 	// Reference: inc/elementor/class-typography.php:496
-	// Reference: languages/ang-translations.php:837
+	// Reference: languages/ang-translations.php:836
 	__( 'XL', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:251
 	// Reference: inc/elementor/class-typography.php:311
 	// Reference: inc/elementor/class-typography.php:348
 	// Reference: inc/elementor/class-typography.php:790
-	// Reference: languages/ang-translations.php:844
+	// Reference: languages/ang-translations.php:843
 	__( 'Large', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:252
 	// Reference: inc/elementor/class-typography.php:312
 	// Reference: inc/elementor/class-typography.php:347
 	// Reference: inc/elementor/class-typography.php:789
-	// Reference: languages/ang-translations.php:851
+	// Reference: languages/ang-translations.php:850
 	__( 'Medium', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:253
 	// Reference: inc/elementor/class-typography.php:313
 	// Reference: inc/elementor/class-typography.php:346
 	// Reference: inc/elementor/class-typography.php:788
-	// Reference: languages/ang-translations.php:858
+	// Reference: languages/ang-translations.php:857
 	__( 'Small', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:294
-	// Reference: languages/ang-translations.php:862
+	// Reference: languages/ang-translations.php:861
 	__( 'Text Sizes', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:302
-	// Reference: languages/ang-translations.php:866
+	// Reference: languages/ang-translations.php:865
 	__( 'Tweak the size of text elements using these presets.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:345
 	// Reference: inc/elementor/class-typography.php:787
-	// Reference: languages/ang-translations.php:871
+	// Reference: languages/ang-translations.php:870
 	__( 'Normal', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:349
 	// Reference: inc/elementor/class-typography.php:791
-	// Reference: languages/ang-translations.php:876
+	// Reference: languages/ang-translations.php:875
 	__( 'Extra Large', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:355
 	// Reference: inc/elementor/class-typography.php:780
-	// Reference: languages/ang-translations.php:881
+	// Reference: languages/ang-translations.php:880
 	__( 'Outer Section Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:363
-	// Reference: languages/ang-translations.php:885
+	// Reference: languages/ang-translations.php:884
 	__( 'Add padding to the outer sections of your layouts by using these controls.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:405
-	// Reference: languages/ang-translations.php:889
+	// Reference: languages/ang-translations.php:888
 	__( 'Default Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:406
-	// Reference: languages/ang-translations.php:893
+	// Reference: languages/ang-translations.php:892
 	__( 'Narrow Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:407
-	// Reference: languages/ang-translations.php:897
+	// Reference: languages/ang-translations.php:896
 	__( 'Extended Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:408
-	// Reference: languages/ang-translations.php:901
+	// Reference: languages/ang-translations.php:900
 	__( 'Wide Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:409
-	// Reference: languages/ang-translations.php:905
+	// Reference: languages/ang-translations.php:904
 	__( 'Wider Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:415
-	// Reference: languages/ang-translations.php:909
+	// Reference: languages/ang-translations.php:908
 	__( 'Column Gaps', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:423
-	// Reference: languages/ang-translations.php:913
+	// Reference: languages/ang-translations.php:912
 	__( 'Column Gap presets add padding to the columns of a section.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:450
-	// Reference: languages/ang-translations.php:917
+	// Reference: languages/ang-translations.php:916
 	__( 'Space Between Widgets', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:451
-	// Reference: languages/ang-translations.php:921
+	// Reference: languages/ang-translations.php:920
 	__( 'Sets the default space between widgets, overrides the default value set in Elementor > Style > Space Between Widgets.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:477
-	// Reference: languages/ang-translations.php:925
+	// Reference: languages/ang-translations.php:924
 	__( 'Buttons', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:485
-	// Reference: languages/ang-translations.php:929
+	// Reference: languages/ang-translations.php:928
 	__( 'Define the default styles for every button size.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:492
-	// Reference: languages/ang-translations.php:933
+	// Reference: languages/ang-translations.php:932
 	__( 'XS', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:493
-	// Reference: languages/ang-translations.php:937
+	// Reference: languages/ang-translations.php:936
 	__( 'S', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:494
-	// Reference: languages/ang-translations.php:941
+	// Reference: languages/ang-translations.php:940
 	__( 'M', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:495
-	// Reference: languages/ang-translations.php:945
+	// Reference: languages/ang-translations.php:944
 	__( 'L', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:508
-	// Reference: languages/ang-translations.php:949
+	// Reference: languages/ang-translations.php:948
 	__( 'Typography', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:518
-	// Reference: languages/ang-translations.php:953
+	// Reference: languages/ang-translations.php:952
 	__( 'Text Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:530
-	// Reference: languages/ang-translations.php:957
+	// Reference: languages/ang-translations.php:956
 	__( 'Text Hover Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:542
-	// Reference: languages/ang-translations.php:961
+	// Reference: languages/ang-translations.php:960
 	__( 'Background Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:554
-	// Reference: languages/ang-translations.php:965
+	// Reference: languages/ang-translations.php:964
 	__( 'Background Hover Color', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:576
-	// Reference: languages/ang-translations.php:969
+	// Reference: languages/ang-translations.php:968
 	__( 'Border Radius', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:598
-	// Reference: languages/ang-translations.php:973
+	// Reference: languages/ang-translations.php:972
 	__( 'Padding', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:647
-	// Reference: languages/ang-translations.php:977
+	// Reference: languages/ang-translations.php:976
 	__( '<strong>You are editing the style kit that has been set as global.</strong> You can optionally choose a different Style Kit for this page below.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:656
-	// Reference: languages/ang-translations.php:981
+	// Reference: languages/ang-translations.php:980
 	__( 'A style kit is a collection of all the custom styles added at page styling settings. Your Style Kit is updated every time you click the Update Style Kit Button below.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:660
-	// Reference: languages/ang-translations.php:985
+	// Reference: languages/ang-translations.php:984
 	__( 'Page Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:670
-	// Reference: languages/ang-translations.php:989
+	// Reference: languages/ang-translations.php:988
 	__( 'Update Your Style Kit', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:680
-	// Reference: languages/ang-translations.php:993
+	// Reference: languages/ang-translations.php:992
 	__( 'Save all the styles as a Style Kit that you can apply on other pages or globally. Please note that only the custom styles added in the styles page are saved with the stylekit.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:684
-	// Reference: languages/ang-translations.php:997
+	// Reference: languages/ang-translations.php:996
 	__( 'Save Style Kit as...', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:687
-	// Reference: languages/ang-translations.php:1001
+	// Reference: languages/ang-translations.php:1000
 	__( 'Save as...', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:696
-	// Reference: languages/ang-translations.php:1007
+	// Reference: languages/ang-translations.php:1006
 	/* translators: translators: %s: Link to Style Kits
-translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits */
+translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits */
 	__( 'You can set a Global Style Kit <a href="%s" target="_blank">here</a>.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:722
-	// Reference: languages/ang-translations.php:1011
+	// Reference: languages/ang-translations.php:1010
 	__( 'Tools', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:727
-	// Reference: languages/ang-translations.php:1015
+	// Reference: languages/ang-translations.php:1014
 	__( 'This will reset all the custom style values added in the Style tab, and detach this page from any Style kits', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:731
-	// Reference: languages/ang-translations.php:1019
+	// Reference: languages/ang-translations.php:1018
 	__( 'Reset all styling', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:734
-	// Reference: languages/ang-translations.php:1023
+	// Reference: languages/ang-translations.php:1022
 	__( 'Reset all', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:738
-	// Reference: languages/ang-translations.php:1027
+	// Reference: languages/ang-translations.php:1026
 	__( 'Export styles as custom CSS text.', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:742
-	// Reference: languages/ang-translations.php:1031
+	// Reference: languages/ang-translations.php:1030
 	__( 'Export Custom CSS', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:781
-	// Reference: languages/ang-translations.php:1035
+	// Reference: languages/ang-translations.php:1034
 	__( 'A Style Kits control that adds padding to your outer sections. You can edit the values', 'ang' ),
 
 	// Reference: inc/elementor/class-typography.php:786
-	// Reference: languages/ang-translations.php:1039
+	// Reference: languages/ang-translations.php:1038
 	__( 'No Padding', 'ang' ),
 
 	// Reference: inc/register-settings.php:28
-	// Reference: languages/ang-translations.php:1043
+	// Reference: languages/ang-translations.php:1042
 	__( 'Style Kits Library', 'ang' ),
 
 	// Reference: inc/register-settings.php:37
-	// Reference: languages/ang-translations.php:1047
+	// Reference: languages/ang-translations.php:1046
 	__( 'Library', 'ang' ),
 
 	// Reference: inc/register-settings.php:44
-	// Reference: languages/ang-translations.php:1051
+	// Reference: languages/ang-translations.php:1050
 	__( 'Style Kits Settings', 'ang' ),
 
+	// Reference: inc/register-settings.php:56
+	// Reference: languages/ang-translations.php:1054
+	__( 'Manage Style Kits', 'ang' ),
+
 	// Reference: inc/register-settings.php:179
-	// Reference: languages/ang-translations.php:1055
+	// Reference: languages/ang-translations.php:1058
 	__( 'Imported Count', 'ang' ),
 
 	// Reference: inc/register-settings.php:191
-	// Reference: languages/ang-translations.php:1059
+	// Reference: languages/ang-translations.php:1062
 	__( 'Imported templates', 'ang' ),
 
 	// Reference: inc/settings/class-settings-general.php:23
-	// Reference: languages/ang-translations.php:1063
+	// Reference: languages/ang-translations.php:1066
 	__( 'General', 'ang' ),
 
 	// Reference: inc/settings/class-settings-general.php:39
-	// Reference: languages/ang-translations.php:1067
+	// Reference: languages/ang-translations.php:1070
 	__( 'Elementor Settings', 'ang' ),
 
 	// Reference: inc/settings/class-settings-general.php:44
-	// Reference: languages/ang-translations.php:1071
+	// Reference: languages/ang-translations.php:1074
 	__( 'Sync Color Palettes and Style Kit colors by default', 'ang' ),
 
 	// Reference: inc/settings/class-settings-gopro.php:23
-	// Reference: languages/ang-translations.php:1075
+	// Reference: languages/ang-translations.php:1078
 	__( 'Style Kits Pro', 'ang' ),
 
 	// Reference: inc/settings/class-settings-license.php:26
-	// Reference: languages/ang-translations.php:1079
+	// Reference: languages/ang-translations.php:1082
 	__( 'License', 'ang' ),
 
 	// Reference: inc/settings/class-settings-license.php:47
-	// Reference: languages/ang-translations.php:1083
+	// Reference: languages/ang-translations.php:1086
 	__( 'License Status', 'ang' ),
 
 	// Reference: inc/settings/class-settings-license.php:80
-	// Reference: languages/ang-translations.php:1087
+	// Reference: languages/ang-translations.php:1090
 	__( 'Pro license', 'ang' ),
 
 	// Reference: inc/settings/class-settings-license.php:83
-	// Reference: languages/ang-translations.php:1091
+	// Reference: languages/ang-translations.php:1094
 	__( 'If you own an AnalogPro License, then please enter your license key here.', 'ang' ),
 
 	// Reference: inc/settings/class-settings-license.php:86
-	// Reference: languages/ang-translations.php:1095
+	// Reference: languages/ang-translations.php:1098
 	__( 'If you do not have a license key, you can get one from ', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:25
-	// Reference: languages/ang-translations.php:1099
+	// Reference: languages/ang-translations.php:1102
 	__( 'Misc', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:56
-	// Reference: languages/ang-translations.php:1103
+	// Reference: languages/ang-translations.php:1106
 	__( 'Usage Data Tracking', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:61
-	// Reference: languages/ang-translations.php:1107
+	// Reference: languages/ang-translations.php:1110
 	__( 'Opt-in to our anonymous plugin data collection and to updates. We guarantee no sensitive data is collected.', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:66
 	// Reference: inc/settings/class-settings-misc.php:107
-	// Reference: languages/ang-translations.php:1112
+	// Reference: languages/ang-translations.php:1115
 	__( 'More Info', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:73
-	// Reference: languages/ang-translations.php:1116
+	// Reference: languages/ang-translations.php:1119
 	__( 'Rollback Version', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:76
-	// Reference: languages/ang-translations.php:1120
+	// Reference: languages/ang-translations.php:1123
 	__( 'If you are having issues with current version of Style Kits for Elementor, you can rollback to a previous stable version.', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:90
-	// Reference: languages/ang-translations.php:1124
+	// Reference: languages/ang-translations.php:1127
 	__( 'Reinstall this version', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:97
-	// Reference: languages/ang-translations.php:1128
+	// Reference: languages/ang-translations.php:1131
 	__( 'Template Settings', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:102
-	// Reference: languages/ang-translations.php:1132
+	// Reference: languages/ang-translations.php:1135
 	__( 'Remove Styling from typographic elements', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:107
-	// Reference: languages/ang-translations.php:1136
+	// Reference: languages/ang-translations.php:1139
 	__( 'This setting will remove any values that have been manually added in the templates. Existing templates are not affected.', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:114
-	// Reference: languages/ang-translations.php:1140
+	// Reference: languages/ang-translations.php:1143
 	__( 'Remove Data on Uninstall', 'ang' ),
 
 	// Reference: inc/settings/class-settings-misc.php:119
-	// Reference: languages/ang-translations.php:1144
+	// Reference: languages/ang-translations.php:1147
 	__( 'Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed.', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings-gopro.php:14
-	// Reference: languages/ang-translations.php:1148
+	// Reference: languages/ang-translations.php:1151
 	__( 'An inter-connected collection of Template Kits and advanced design control is <u>coming soon</u> with Style Kits Pro.', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings-gopro.php:16
-	// Reference: languages/ang-translations.php:1152
+	// Reference: languages/ang-translations.php:1155
 	__( 'You can <strong>sign up for an exclusive discount</strong> that we will send to your email when we are close to launch. Click the button below to see the Pro features and road map, and sign up for the exclusive discount.', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings-gopro.php:18
-	// Reference: languages/ang-translations.php:1156
+	// Reference: languages/ang-translations.php:1159
 	__( 'More about Style Kits Pro', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:50
-	// Reference: languages/ang-translations.php:1160
+	// Reference: languages/ang-translations.php:1163
 	__( 'Save changes', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:60
-	// Reference: languages/ang-translations.php:1164
+	// Reference: languages/ang-translations.php:1167
 	__( 'Documentation', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:61
-	// Reference: languages/ang-translations.php:1168
+	// Reference: languages/ang-translations.php:1171
 	__( 'Need help setting up? We have a number of handy articles to get you started.', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:62
-	// Reference: languages/ang-translations.php:1172
+	// Reference: languages/ang-translations.php:1175
 	__( 'Read Documentation', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:65
-	// Reference: languages/ang-translations.php:1176
+	// Reference: languages/ang-translations.php:1179
 	__( 'Join our Facebook group', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:66
-	// Reference: languages/ang-translations.php:1180
+	// Reference: languages/ang-translations.php:1183
 	__( 'Get insights, tips and updates in our facebook community. Let\'s take Elementor design to a whole new level.', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:67
-	// Reference: languages/ang-translations.php:1184
+	// Reference: languages/ang-translations.php:1187
 	__( 'Join the AnalogWP community', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:70
-	// Reference: languages/ang-translations.php:1188
+	// Reference: languages/ang-translations.php:1191
 	__( 'Sign up for updates', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:71
-	// Reference: languages/ang-translations.php:1192
+	// Reference: languages/ang-translations.php:1195
 	__( 'Sign up to Analog Newsletter and get notified about product updates, freebies and more.', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:74
-	// Reference: languages/ang-translations.php:1196
+	// Reference: languages/ang-translations.php:1199
 	__( 'Subscribe up to newsletter', 'ang' ),
 
 	// Reference: inc/settings/views/html-admin-settings.php:76
-	// Reference: languages/ang-translations.php:1200
+	// Reference: languages/ang-translations.php:1203
 	__( 'By signing up you agree to our', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1203
-	__( 'Do not apply link color on active titles', 'ang' ),
-
 	// Reference: languages/ang-translations.php:1206
-	__( 'Blimey! Your template has been imported.', 'ang' ),
+	__( 'The Style Kit has been imported to your library.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1209
-	__( 'Premium template kits are coming soon with Style Kits Pro. You can only preview these layouts for now but feel free to sign up to our mailing list if you want to learn when they become available.', 'ang' ),
+	__( '%s has been imported and is now available in the Style Kits dropdown', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1212
-	__( 'View Kit', 'ang' ),
+	__( 'Do not apply link color on active titles', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1215
-	__( 'Choose', 'ang' ),
+	__( 'Blimey! Your template has been imported.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1218
-	__( 'Global: ', 'ang' ),
+	__( 'Premium template kits are coming soon with Style Kits Pro. You can only preview these layouts for now but feel free to sign up to our mailing list if you want to learn when they become available.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1221
-	__( 'Go Pro', 'ang' ),
+	__( 'View Kit', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1224
-	__( 'Access an interconnected library of Template Kits, blocks and additional design control with Style kits Pro.', 'ang' ),
+	__( 'Choose', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1227
-	__( 'Template Kits with theme builder templates.', 'ang' ),
+	__( 'Global: ', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1230
-	__( 'Blocks Library.', 'ang' ),
+	__( 'Go Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1233
-	__( 'Global design control.', 'ang' ),
+	__( 'Access an interconnected library of Template Kits, blocks and additional design control with Style kits Pro.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1236
-	__( 'Advanced Style Kit control.', 'ang' ),
+	__( 'Template Kits with theme builder templates.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1239
-	__( 'Explore Style Kits Pro', 'ang' ),
+	__( 'Blocks Library.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1242
-	__( 'Back to library', 'ang' ),
+	__( 'Global design control.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1245
-	__( 'Elevate your Elementor design with Analog Pro', 'ang' ),
+	__( 'Advanced Style Kit control.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1248
-	__( 'Step up your workflow with unlimited design resources for your Elementor-powered projects.', 'ang' ),
+	__( 'Explore Style Kits Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1251
-	__( 'Why Pro', 'ang' ),
+	__( 'Back to library', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1254
-	__( 'Access to all template library', 'ang' ),
+	__( 'Elevate your Elementor design with Analog Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1257
-	__( 'Templates for singles, archives, popups and more', 'ang' ),
+	__( 'Step up your workflow with unlimited design resources for your Elementor-powered projects.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1260
-	__( 'Multi-niche, human made design that makes sense', 'ang' ),
+	__( 'Why Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1263
-	__( 'Unlimited license for peace of mind', 'ang' ),
+	__( 'Access to all template library', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1266
-	__( '* Requires Elementor Pro', 'ang' ),
+	__( 'Templates for singles, archives, popups and more', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1269
-	__( 'Please update Analog Template plugin to latest version.', 'ang' ),
+	__( 'Multi-niche, human made design that makes sense', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1272
-	__( 'Enter your email', 'ang' ),
+	__( 'Unlimited license for peace of mind', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1275
-	__( 'Sending...', 'ang' ),
+	__( '* Requires Elementor Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1278
-	__( 'Sign up to newsletter', 'ang' ),
+	__( 'Please update Analog Template plugin to latest version.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1281
-	__( 'Docs', 'ang' ),
+	__( 'Enter your email', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1284
-	__( 'Follow on Social', 'ang' ),
+	__( 'Sending...', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1287
-	__( 'Elevate to Analog Pro', 'ang' ),
+	__( 'Sign up to newsletter', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1290
-	__( 'Do more with Analog Pro, the design library for complete Elementor-powered sites.', 'ang' ),
+	__( 'Docs', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1293
-	__( 'Access to all templates', 'ang' ),
+	__( 'Follow on Social', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1296
-	__( 'New designs every week', 'ang' ),
+	__( 'Elevate to Analog Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1299
-	__( 'Flexible Licensing', 'ang' ),
+	__( 'Do more with Analog Pro, the design library for complete Elementor-powered sites.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1302
-	__( 'Pro Elements, theme builder layouts', 'ang' ),
+	__( 'Access to all templates', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1305
-	__( 'Requires Elementor Pro', 'ang' ),
+	__( 'New designs every week', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1308
-	__( 'More Details', 'ang' ),
+	__( 'Flexible Licensing', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1311
-	__( 'An error occured', 'ang' ),
+	__( 'Pro Elements, theme builder layouts', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1314
-	__( 'Imported ', 'ang' ),
+	__( 'Requires Elementor Pro', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1317
-	__( 'Settings updated.', 'ang' ),
+	__( 'More Details', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1320
-	__( 'Deactivate', 'ang' ),
+	__( 'An error occured', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1323
-	__( 'Activate', 'ang' ),
+	__( 'Imported ', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1326
-	__( 'Plugin Settings', 'ang' ),
+	__( 'Settings updated.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1329
-	__( 'Pro License', 'ang' ),
+	__( 'Deactivate', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1332
-	__( 'Connection timeout, please try again.', 'ang' ),
+	__( 'Activate', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1335
-	__( 'Processing...', 'ang' ),
+	__( 'Plugin Settings', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1338
-	__( 'If you do not have a license key, you can get one from', 'ang' ),
+	__( 'Pro License', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1341
-	__( 'The Elementor color palette will be populated with the Style Kit’s global colors', 'ang' ),
+	__( 'Connection timeout, please try again.', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1344
-	__( 'Reinstall version %s', 'ang' ),
+	__( 'Processing...', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1347
-	__( 'Style Kits Settings Page', 'ang' ),
+	__( 'If you do not have a license key, you can get one from', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1350
-	__( 'License keys do not match. <br><br> Enter your theme license key received upon purchase from <a target="_blank" href="https://analogwp.com/account/">AnalogWP</a>.', 'ang' ),
+	__( 'The Elementor color palette will be populated with the Style Kit’s global colors', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1353
-	__( 'filter', 'ang' ),
+	__( 'Reinstall version %s', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1356
-	__( 'sort by', 'ang' ),
+	__( 'Style Kits Settings Page', 'ang' ),
 
 	// Reference: languages/ang-translations.php:1359
+	__( 'License keys do not match. <br><br> Enter your theme license key received upon purchase from <a target="_blank" href="https://analogwp.com/account/">AnalogWP</a>.', 'ang' ),
+
+	// Reference: languages/ang-translations.php:1362
+	__( 'filter', 'ang' ),
+
+	// Reference: languages/ang-translations.php:1365
+	__( 'sort by', 'ang' ),
+
+	// Reference: languages/ang-translations.php:1368
 	__( 'show only free', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1363
-	/* translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: %s: Style kit title. */
+	// Reference: languages/ang-translations.php:1372
+	/* translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: translators: %s: Style kit title. */
 	__( 'Style Kit: %s <span style="color:#3152FF;">&#9679;</span>', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1366
+	// Reference: languages/ang-translations.php:1375
 	__( 'This padding applies <strong>only on the Outer Sections</strong> of your layout, and not on Inner Section widgets.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1369
+	// Reference: languages/ang-translations.php:1378
 	__( 'Set the default values of the column gaps. Based on Elementor&apos;s default sizes.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1372
+	// Reference: languages/ang-translations.php:1381
 	__( 'Create the styles for each button size', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1375
+	// Reference: languages/ang-translations.php:1384
 	__( 'View Library', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1378
+	// Reference: languages/ang-translations.php:1387
 	__( 'Kits', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1381
+	// Reference: languages/ang-translations.php:1390
 	__( 'Below are the available Style Kits. When you choose to import a Style Kit, it will be added to your available', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1384
+	// Reference: languages/ang-translations.php:1393
 	__( 'Importing Style Kit ', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1387
+	// Reference: languages/ang-translations.php:1396
 	__( 'Blimey! Your Style Kit has been imported to library.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1390
+	// Reference: languages/ang-translations.php:1399
 	__( 'Normal Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1393
+	// Reference: languages/ang-translations.php:1402
 	__( 'Small Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1396
+	// Reference: languages/ang-translations.php:1405
 	__( 'Medium Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1399
+	// Reference: languages/ang-translations.php:1408
 	__( 'Large Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1402
+	// Reference: languages/ang-translations.php:1411
 	__( 'Extra Large Padding', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1405
+	// Reference: languages/ang-translations.php:1414
 	__( 'No Gap', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1408
+	// Reference: languages/ang-translations.php:1417
 	__( 'Sets the primary brand color, applies on Links.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1411
+	// Reference: languages/ang-translations.php:1420
 	__( 'Sets the default color for Buttons. You can also apply button colors in the Global buttons tab.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1414
+	// Reference: languages/ang-translations.php:1423
 	__( 'Text over light background', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1417
+	// Reference: languages/ang-translations.php:1426
 	__( 'Applies on the text and titles over a section or column with light bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1420
+	// Reference: languages/ang-translations.php:1429
 	__( 'Applies on the text and titles over a section or column with dark bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1423
+	// Reference: languages/ang-translations.php:1432
 	__( 'Apply the class <strong>sk-light-bg</strong> to a section or column to apply this color as a background. Text will inherit the <strong>Text over Light bg</strong> color.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1426
+	// Reference: languages/ang-translations.php:1435
 	__( 'Apply the class <strong>sk-dark-bg</strong> to a section or column to apply this color as a background. Text will inherit the <strong>Text over Dark bg</strong> color.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1429
+	// Reference: languages/ang-translations.php:1438
 	__( 'Narrow', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1432
+	// Reference: languages/ang-translations.php:1441
 	__( 'Extended', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1435
+	// Reference: languages/ang-translations.php:1444
 	__( 'Wide', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1438
+	// Reference: languages/ang-translations.php:1447
 	__( 'Wider', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1441
+	// Reference: languages/ang-translations.php:1450
 	__( 'Outer Section Gaps', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1444
+	// Reference: languages/ang-translations.php:1453
 	__( 'A handcrafted design library for Elementor templates.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1447
+	// Reference: languages/ang-translations.php:1456
 	__( 'Outer Section Gap', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1450
+	// Reference: languages/ang-translations.php:1459
 	__( 'Set the padding <strong>only for the outer section</strong>, does not apply on inner section widgets, in case you have any. You can tweak the section gap', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1453
+	// Reference: languages/ang-translations.php:1462
 	__( 'Set the padding <strong>only for the outer section</strong>, does not apply on inner section widgets, in case you have any. You can tweak the section gap here.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1456
+	// Reference: languages/ang-translations.php:1465
 	__( 'AnalogWP Templates', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1459
+	// Reference: languages/ang-translations.php:1468
 	__( 'Analog Templates', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1462
+	// Reference: languages/ang-translations.php:1471
 	__( 'AnalogWP Settings', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1465
+	// Reference: languages/ang-translations.php:1474
 	__( 'Meet Style Kits by AnalogWP', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1468
+	// Reference: languages/ang-translations.php:1477
 	__( 'Page Styles', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1471
+	// Reference: languages/ang-translations.php:1480
 	__( 'Font Size', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1474
+	// Reference: languages/ang-translations.php:1483
 	__( 'Line Height', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1477
+	// Reference: languages/ang-translations.php:1486
 	__( 'AnalogWP Shortcuts', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1480
+	// Reference: languages/ang-translations.php:1489
 	__( 'Applies to all links by default', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1483
+	// Reference: languages/ang-translations.php:1492
 	__( 'Adds a background color to all buttons on page.', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1486
+	// Reference: languages/ang-translations.php:1495
 	__( 'Text and Headings (Dark)', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1489
+	// Reference: languages/ang-translations.php:1498
 	__( 'Applies on the text and titles over light bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1492
+	// Reference: languages/ang-translations.php:1501
 	__( 'Text and Headings (Light)', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1495
+	// Reference: languages/ang-translations.php:1504
 	__( 'Applies on the text and titles over dark bg', 'ang' ),
 
-	// Reference: languages/ang-translations.php:1498
+	// Reference: languages/ang-translations.php:1507
 	__( 'If you are having issues with current version of Analog Templates, you can rollback to a previous stable version.', 'ang' ),
 
 	// Reference: inc/elementor/class-colors.php:145
-	// Reference: languages/ang-translations.php:1502
+	// Reference: languages/ang-translations.php:1511
 	_x( 'Global Colors', 'Section Title', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:34
-	// Reference: languages/ang-translations.php:1506
+	// Reference: languages/ang-translations.php:1515
 	_x( 'Style Kits', 'admin menu', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:35
-	// Reference: languages/ang-translations.php:1510
+	// Reference: languages/ang-translations.php:1519
 	_x( 'Style Kit', 'add new on admin bar', 'ang' ),
 
 	// Reference: inc/elementor/class-post-type.php:36
-	// Reference: languages/ang-translations.php:1514
+	// Reference: languages/ang-translations.php:1523
 	_x( 'Add New', 'book', 'ang' )
 );
 /* THIS IS THE END OF THE GENERATED FILE */
