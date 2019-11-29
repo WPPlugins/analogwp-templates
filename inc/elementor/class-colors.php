@@ -176,7 +176,7 @@ class Colors extends Module {
 			'{{WRAPPER}} .comment-form input#submit'      => 'background-color: {{VALUE}};',
 			'.theme-hello-elementor .comment-form input#submit' => 'color: #fff; border: none;',
 
-			'{{WRAPPER}} *:not(.menu-item):not(.elementor-tab-title):not(.elementor-image-box-title):not(.elementor-icon-box-title):not(.elementor-post__title):not(.elementor-heading-title) > a:not(:hover):not(:active):not(.elementor-item-active):not([role="button"]):not(.button):not(.elementor-button):not(.elementor-post__read-more):not(.elementor-post-info__terms-list-item),
+			'{{WRAPPER}} *:not(.menu-item):not(.elementor-tab-title):not(.elementor-image-box-title):not(.elementor-icon-box-title):not(.elementor-post__title):not(.elementor-heading-title) > a:not(:hover):not(:active):not(.elementor-item-active):not([role="button"]):not(.button):not(.elementor-button):not(.elementor-post__read-more):not(.elementor-post-info__terms-list-item):not([role="link"]),
 			{{WRAPPER}} .elementor-tab-title.elementor-active,
 			{{WRAPPER}} .elementor-post-info__terms-list-item,
 			{{WRAPPER}} .elementor-post__title,
@@ -184,6 +184,7 @@ class Colors extends Module {
 			{{WRAPPER}} .elementor-heading-title a,
 			{{WRAPPER}} .elementor-post__read-more,
 			{{WRAPPER}} .elementor-image-box-title a,
+			{{WRAPPER}} a:not([class]),
 			{{WRAPPER}} .elementor-icon-box-title a'      => 'color: {{VALUE}};',
 
 			'{{WRAPPER}} .sk-primary-bg:not(.elementor-column)' => 'background-color: {{VALUE}}',
@@ -248,8 +249,8 @@ class Colors extends Module {
 				'classes'     => 'ang-description-wide',
 				'selectors'   => [
 					'{{WRAPPER}},{{WRAPPER}} h1, {{WRAPPER}} h2, {{WRAPPER}} h3, {{WRAPPER}} h4, {{WRAPPER}} h5, {{WRAPPER}} h6' => 'color: {{VALUE}}',
-					':root, {{WRAPPER}} .sk-text-light' => '--ang_color_text_light: {{VALUE}}',
-					'{{WRAPPER}} .sk-text-light'        => 'color: {{VALUE}}',
+					'{{WRAPPER}}, {{WRAPPER}} .sk-text-light' => '--ang_color_text_light: {{VALUE}}',
+					'{{WRAPPER}} .sk-text-light' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .sk-text-light .elementor-heading-title' => 'color: {{VALUE}}',
 				],
 			]
@@ -313,8 +314,8 @@ class Colors extends Module {
 				'description' => __( 'This color will apply on the text in a section or column with the Dark Background Color, as it has been set above.', 'ang' ),
 				'classes'     => 'ang-description-wide',
 				'selectors'   => [
-					':root, {{WRAPPER}} .sk-text-dark' => '--ang_color_text_dark: {{VALUE}}',
-					'{{WRAPPER}} .sk-text-dark'        => 'color: {{VALUE}}',
+					'{{WRAPPER}}, {{WRAPPER}} .sk-text-dark' => '--ang_color_text_dark: {{VALUE}}',
+					'{{WRAPPER}} .sk-text-dark' => 'color: {{VALUE}}',
 					'{{WRAPPER}} .sk-text-dark .elementor-heading-title' => 'color: {{VALUE}}',
 				],
 			]

@@ -3,7 +3,7 @@
  * Plugin Name: Style Kits for Elementor
  * Plugin URI:  https://analogwp.com/
  * Description: Style Kits adds intuitive styling controls in the Elementor editor that power-up your design workflow.
- * Version:     1.3.14
+ * Version:     1.3.15
  * Author:      AnalogWP
  * Author URI:  https://analogwp.com/
  * License:     GPL2
@@ -40,7 +40,7 @@ final class Analog_Templates {
 	 *
 	 * @var string
 	 */
-	public static $version = '1.3.14';
+	public static $version = '1.3.15';
 
 	/**
 	 * Main Analog_Templates instance.
@@ -130,6 +130,7 @@ final class Analog_Templates {
 		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 
+		require_once ANG_PLUGIN_DIR . 'inc/elementor/Reset_Default_Style_Trait.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/trait-document.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-typography.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/class-colors.php';

@@ -61,6 +61,10 @@ function do_automatic_upgrades() {
 		Utils::clear_elementor_cache();
 	}
 
+	if ( version_compare( $installed_version, '1.3.15', '<' ) ) {
+		version_1_3_15_upgrades();
+	}
+
 	if ( $did_upgrade ) {
 		// Bump version.
 		Options::get_instance()->set( 'version', ANG_VERSION );
@@ -206,7 +210,7 @@ function ang_v13_upgrades() {
 				}
 			}
 
-			update_post_meta( $post->ID, '_tokens_data', wp_json_encode( $tokens ) );
+			update_post_meta( $post->ID, '_tokens_data', wp_slash( wp_json_encode( $tokens ) ) );
 		}
 	}
 
@@ -227,7 +231,7 @@ function ang_v13_upgrades() {
 				}
 			}
 
-			update_post_meta( $post_id, '_elementor_page_settings', $settings );
+			update_post_meta( $post_id, '_elementor_page_settings', wp_slash( $settings ) );
 		}
 	}
 }
@@ -244,4 +248,41 @@ function ang_v138_upgrades() {
 
 	delete_transient( 'analog_stylekits' );
 	delete_transient( 'analogwp_template_info' );
+}
+
+/**
+ * Version 1.3.15 upgrades.
+ *
+ * @since 1.3.15
+ */
+function version_1_3_15_upgrades() {
+	$key = '_tokens_data';
+
+	$query_args = [
+		'post_type'      => 'ang_tokens',
+		'post_status'    => 'any',
+		'fields'         => 'ids',
+		'posts_per_page' => -1,
+	];
+
+	$query = new \WP_Query( $query_args );
+
+	foreach ( $query->posts as $id ) {
+		$settings = get_post_meta( $id, $key, true );
+		$settings = json_decode( $settings, ARRAY_A );
+
+		// Remove "Page Template" setting.
+		if ( isset( $settings['template'] ) ) {
+			unset( $settings['template'] );
+		}
+
+		// Remove "Background Image" setting.
+		if ( isset( $settings['background_image'] ) ) {
+			unset( $settings['background_image'] );
+		}
+
+		update_post_meta( $id, $key, wp_slash( wp_json_encode( $settings ) ) );
+	}
+
+	Utils::clear_elementor_cache();
 }
