@@ -40,7 +40,7 @@ jQuery( window ).on( 'elementor:init', function() {
 	};
 
 	analog.redirectToSection = function redirectToSection( tab = 'style', section = 'ang_style_settings', page = 'page_settings' ) {
-		if ( elementor.helpers.compareVersions( ElementorConfig.document.version, '2.7.0', '<' ) ) {
+		if ( elementor.helpers.compareVersions( ElementorConfig.version, '2.7.0', '<' ) ) {
 			const currentView = elementor.panel.currentView;
 
 			currentView.setPage( page );
@@ -289,7 +289,12 @@ jQuery( window ).on( 'elementor:init', function() {
 	const ControlANGAction = BaseData.extend( {
 		initialize: function( options ) {
 			BaseData.prototype.initialize.apply( this, arguments );
-			this.settingsModel = options.container.model;
+
+			if ( elementor.helpers.compareVersions( ElementorConfig.version, '2.8.0', '<' ) ) {
+				this.settingsModel = options.elementSettingsModel;
+			} else {
+				this.settingsModel = options.container.model;
+			}
 
 			if ( this.model.get( 'action' ) === 'update_token' ) {
 				this.listenTo( this.settingsModel, 'change', this.toggleControlVisibility );
@@ -644,7 +649,9 @@ jQuery( window ).on( 'elementor:init', function() {
 		elementor.on( 'preview:loaded', () => {
 			analog.insertColors();
 
-			jQuery('body').toggleClass( 'dark-mode', elementor.settings.editorPreferences.model.attributes.ui_theme === 'dark' );
+			if ( elementor.helpers.compareVersions( ElementorConfig.version, '2.7.6', '>' ) ) {
+				jQuery('body').toggleClass( 'dark-mode', elementor.settings.editorPreferences.model.attributes.ui_theme === 'dark' );
+			}
 		} );
 
 		elementor.settings.page.addChangeCallback( 'ang_color_accent_primary', analog.updateColorPicker );
