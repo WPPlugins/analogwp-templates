@@ -110,9 +110,7 @@ function save_settings() {
 	// Save settings if data has been posted.
 	if ( '' !== $current_section && apply_filters( "ang_save_settings_{$current_tab}_{$current_section}", ! empty( $_POST['save'] ) ) ) { // WPCS: input var okay, CSRF ok.
 		Admin_Settings::save();
-	} elseif ( '' === $current_section && apply_filters( "ang_save_settings_{$current_tab}", ! empty( $_POST['save'] ) ) ) { // WPCS: input var okay, CSRF ok.
-		Admin_Settings::save();
-	} elseif ( '' === $current_section && apply_filters( "ang_save_settings_{$current_tab}", isset( $_POST['ang-license_activate'] ) || isset( $_POST['ang-license_deactivate'] ) ) ) { // WPCS: input var okay, CSRF ok.
+	} elseif ( '' === $current_section && apply_filters( "ang_save_settings_{$current_tab}", ! empty( $_POST['save'] ) || isset( $_POST['ang-license_activate'] ) ) ) { // WPCS: input var okay, CSRF ok.
 		Admin_Settings::save();
 	}
 }
@@ -149,6 +147,9 @@ function settings_page() {
  * Sets up the default options used on the settings page.
  */
 function create_options() {
+	if ( ! is_admin() ) {
+		return false;
+	}
 	// Include settings so that we can run through defaults.
 	include_once dirname( __FILE__ ) . '/class-admin-settings.php';
 
@@ -170,7 +171,7 @@ function create_options() {
 		}
 	}
 }
-add_action( 'init', 'Analog\Settings\create_options', 20 );
+add_action( 'init', 'Analog\Settings\create_options' );
 
 /**
  * Register plugin settings.
