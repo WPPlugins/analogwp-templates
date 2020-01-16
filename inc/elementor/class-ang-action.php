@@ -7,12 +7,14 @@
 
 namespace Analog\Elementor;
 
+use Elementor\Base_Data_Control;
+
 /**
  * ANG_Action class.
  *
  * @since 1.2
  */
-class ANG_Action extends \Elementor\Base_Data_Control {
+class ANG_Action extends Base_Data_Control {
 	/**
 	 * Get control type.
 	 * Retrieve the control type.
@@ -60,12 +62,12 @@ class ANG_Action extends \Elementor\Base_Data_Control {
 
 		$script_suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
 
-		wp_enqueue_style( 'hint-css', ANG_PLUGIN_URL . 'inc/elementor/css/hint.min.css', [], '2.5.1' );
+		wp_enqueue_style( 'hint-css', ANG_PLUGIN_URL . 'inc/elementor/css/hint.min.css', array(), '2.5.1' );
 
 		wp_enqueue_script(
 			'cssbeautify',
 			ANG_PLUGIN_URL . 'inc/elementor/js/cssbeautify.min.js',
-			[],
+			array(),
 			'0.3.1',
 			false
 		);
@@ -73,15 +75,15 @@ class ANG_Action extends \Elementor\Base_Data_Control {
 		wp_enqueue_script(
 			'ang_action',
 			ANG_PLUGIN_URL . "inc/elementor/js/ang-action{$script_suffix}.js",
-			[
+			array(
 				'jquery',
 				'cssbeautify',
-			],
-			ANG_VERSION,
+			),
+			filemtime( ANG_PLUGIN_DIR . "inc/elementor/js/ang-action{$script_suffix}.js" ),
 			false
 		);
 
-		$central_color_palette = [];
+		$central_color_palette = array();
 		if ( class_exists( 'kt_Central_Palette' ) ) {
 			$central_color_palette = \kt_Central_Palette::instance()->get_colors();
 		}
@@ -94,10 +96,10 @@ class ANG_Action extends \Elementor\Base_Data_Control {
 		wp_localize_script(
 			'ang_action',
 			'ANG_Action',
-			[
-				'saveToken' => rest_url( 'agwp/v1/tokens/save' ),
-				'palette'   => $central_color_palette,
-				'translate' => [
+			array(
+				'saveToken'       => rest_url( 'agwp/v1/tokens/save' ),
+				'palette'         => $central_color_palette,
+				'translate'       => array(
 					'resetMessage'    => __( 'This will reset all the settings you configured previously under Page Style Settings from Analog Templates.', 'ang' ),
 					'resetHeader'     => __( 'Are you sure?', 'ang' ),
 					'saveToken'       => __( 'Save Style Kit as', 'ang' ),
@@ -129,11 +131,12 @@ class ANG_Action extends \Elementor\Base_Data_Control {
 					'got_it'          => __( 'Ok, got it.', 'ang' ),
 					'gotoPageStyle'   => __( 'Go to Page Style', 'ang' ),
 					'pageStyleHeader' => __( 'This template offers global typography and spacing control, through the Page Style tab.', 'ang' ),
-					/* todo: Add the correct link. */
 					'pageStyleDesc'   => __( 'Typography, column gaps and more, are controlled layout-wide at Page Styles Panel, giving you the flexibility you need over the design of this template. You can save the styles and apply them to any other page. <a href="#" target="_blank">Learn More.</a>', 'ang' ),
-				],
+					'cssVariables'    => __( 'CSS Variables', 'ang' ),
+					'cssSelector'     => __( 'Remove Page ID from the CSS', 'ang' ),
+				),
 				'skPanelsAllowed' => $sk_panels_allowed,
-			]
+			)
 		);
 	}
 

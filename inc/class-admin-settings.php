@@ -50,9 +50,9 @@ class Admin_Settings {
 
 			$settings[] = include 'settings/class-settings-general.php';
 			$settings[] = include 'settings/class-settings-misc.php';
-			$settings[] = include 'settings/class-settings-gopro.php';
 			$settings[] = include 'settings/class-settings-extensions.php';
 			$settings[] = include 'settings/class-settings-version-control.php';
+			$settings[] = include 'settings/class-settings-gopro.php';
 
 			self::$settings = apply_filters( 'ang_get_settings_pages', $settings );
 		}
@@ -123,8 +123,7 @@ class Admin_Settings {
 		global $current_section, $current_tab;
 
 		do_action( 'ang_settings_start' );
-		wp_enqueue_style( 'ang-poppins', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600&display=swap', [], '20191009' );
-		wp_enqueue_style( 'ang_settings', ANG_PLUGIN_URL . 'assets/css/admin-settings.css', [ 'ang-poppins', 'dashicons' ], filemtime( ANG_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
+		wp_enqueue_style( 'ang_settings', ANG_PLUGIN_URL . 'assets/css/admin-settings.css', array(), filemtime( ANG_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
 		wp_enqueue_script( 'ang_settings', ANG_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'wp-i18n', 'wp-api-fetch' ), filemtime( ANG_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
 
 		wp_localize_script(
@@ -664,7 +663,7 @@ class Admin_Settings {
 		} elseif ( $description && in_array( $value['type'], array( 'checkbox' ), true ) ) {
 			$description = wp_kses_post( $description );
 		} elseif ( $description ) {
-			$description = '<span class="description">' . wp_kses_post( $description ) . '</span>';
+			$description = '<p class="description">' . wp_kses_post( $description ) . '</p>';
 		}
 
 		if ( $tooltip_html && in_array( $value['type'], array( 'checkbox' ), true ) ) {

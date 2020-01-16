@@ -3,10 +3,40 @@ jQuery( window ).on( 'elementor:init', function() {
 	const analog = window.analog = window.analog || {};
 	const elementorSettings = elementor.settings.page.model.attributes;
 
+	// Holds post_id, if a Style Kit has been updated.
+	analog.style_kit_updated = false;
+	analog.sk_modal_shown = false;
+
 	if ( ! ANG_Action.skPanelsAllowed ) {
 		jQuery('head').append(
 			'<style id="sk-panels-allowed">.elementor-panel [class*="elementor-control-ang_"], .elementor-panel [class*="elementor-control-description_ang_"] {display:none;}</style>'
 		);
+	}
+
+	/**
+	 * Escape charcters in during Regexp.
+	 *
+	 * @param {string} String to replace.
+	 *
+	 * @since 1.5.0
+	 * @returns {void | *}
+	 */
+	function escapeRegExp(string){
+		return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+	}
+
+	/**
+	 * Define functin to find and replace specified term with replacement string.
+	 *
+	 * @param {string} str String to replace.
+	 * @param {string} term Search string.
+	 * @param {string}replacement Replacement string.
+	 *
+	 * @since 1.5.0
+	 * @returns {string}
+	 */
+	function replaceAll(str, term, replacement) {
+		return str.replace(new RegExp(escapeRegExp(term), 'g'), replacement);
 	}
 
 	elementor.channels.editor.on( 'status:change', function(){
@@ -16,10 +46,6 @@ jQuery( window ).on( 'elementor:init', function() {
 			button.attr( 'disabled', false );
 		}
 	});
-
-	// Holds post_id, if a Style Kit has been updated.
-	analog.style_kit_updated = false;
-	analog.sk_modal_shown = false;
 
 	/**
 	 * Determines if given key should be exported/imported into Style Kit.
@@ -263,26 +289,6 @@ jQuery( window ).on( 'elementor:init', function() {
 		if ( settings.ang_action_tokens && settings.ang_action_tokens !== '-1' ) {
 			analog.applyStyleKit( settings.ang_action_tokens );
 		}
-
-
-		// elementor.elementsModel.attributes.elements.models.forEach( ( el ) => {
-		// 	const classes = el.attributes.settings.attributes.css_classes;
-		//
-		// 	if ( classes ) {
-		// 		const ID = el.id;
-		// 		jQuery( elementorFrontend.elements.$body ).find( '[data-id="' + ID + '"]' ).css( 'box-shadow', '0 0 0 1px var(--ang-accent)' );
-		// 	}
-		//
-		// 	if ( el.attributes.elements.models.length ) {
-		// 		el.attributes.elements.models.map( childEl => {
-		// 			const childID = childEl.id;
-		//
-		// 			if ( childEl.attributes.settings.attributes.css_classes ) {
-		// 				jQuery( elementorFrontend.elements.$body ).find( '[data-id="' + childID + '"]' ).css( 'box-shadow', '0 0 0 1px var(--ang-accent)' );
-		// 			}
-		// 		} );
-		// 	}
-		// } );
 	} );
 
 	const BaseData = elementor.modules.controls.BaseData;
@@ -362,6 +368,27 @@ jQuery( window ).on( 'elementor:init', function() {
 				autosemicolon: true,
 			} );
 
+			const replacer = (e) => {
+				const checked = e.target.checked;
+				const elBody = `body.elementor-page-${elementor.config.document.id}`;
+				const elSelector = 'body.elementor-page';
+				const elTextarea = jQuery('#ang-export-css');
+
+				if ( checked ) {
+					let stripped = replaceAll( formattedCSS, elBody + ' ', elSelector + ' ' );
+					stripped = replaceAll( stripped, elBody + ':', elSelector + ':' );
+					stripped = replaceAll( stripped, elBody + ',', elSelector + ',' );
+
+					jQuery(elTextarea).html(stripped);
+				} else {
+					let stripped = replaceAll( formattedCSS, elSelector + ' ', elBody + ' ' );
+					stripped = replaceAll( stripped, elSelector + ':', elBody + ':' );
+					stripped = replaceAll( stripped, elSelector + ',', elBody + ',' );
+
+					jQuery(elTextarea).html(stripped);
+				}
+			};
+
 			const modal = elementorCommon.dialogsManager.createWidget( 'lightbox', {
 				id: 'ang-modal-export-css',
 				headerMessage: ANG_Action.translate.exportCSS,
@@ -392,7 +419,20 @@ jQuery( window ).on( 'elementor:init', function() {
 
 				onShow: function() {
 					const content = modal.getElements( 'content' );
-					content.append( '<textarea rows="10">' + formattedCSS + '</textarea>' );
+					content.append( `
+						<textarea id="ang-export-css" rows="10">${formattedCSS}</textarea>
+						<div style="text-align:left;">
+							<input type="checkbox" id="ang-switch-selector" />
+							<label for="ang-switch-selector">${ANG_Action.translate.cssSelector}</label>
+						</div>
+					` );
+
+					jQuery('#ang-switch-selector').bind('change', replacer);
+				},
+				onHide: function() {
+					setTimeout(function(){
+						modal.destroy();
+					}, 200 );
 				},
 			} );
 
@@ -479,9 +519,7 @@ jQuery( window ).on( 'elementor:init', function() {
 
 				onShow: function() {
 					const content = modal.getElements( 'content' );
-					content.append( `
-						<input id="ang_token_title" type="text" value="" placeholder="${ ANG_Action.translate.enterTitle }" />
-					` );
+					content.append( `<input id="ang_token_title" type="text" value="" placeholder="${ ANG_Action.translate.enterTitle }" />` );
 				},
 			} );
 
@@ -668,4 +706,3 @@ jQuery( window ).on( 'elementor:init', function() {
 		jQuery('body').toggleClass( 'dark-mode', value === 'dark' );
 	});
 } );
-

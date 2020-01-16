@@ -3,7 +3,7 @@ Contributors: analogwp, mauryaratan
 Requires at least: 5.0
 Requires PHP: 5.4
 Tested up to: 5.3
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 Tags: elementor, landing page, design, website builder, templates, page builder
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -94,11 +94,43 @@ Our dedicated support team has your back. Please reach out via our website at ht
 
 == Screenshots ==
 
-1. Style Kits Settings page.
-2. Import screen: import to Elementor library or create a new page.
-3. Access Style Kits templates directly under Elementor.
+1. Main Plugin screen, displaying grouped templates.
+2. Template import modal.
+3. Style Kits tab
+4. Blocks tab, grouped by kind.
+5. Expanded Templates group view.
+6. Expanded Blocks group view.
+7. Analog Modal launcher inside Elementor editor.
+8. Plugin settings page.
+9. Style kit panel inside Elementor style tab.
+10. "Body Typography" panel inside Elementor style tab.
+11. "Headings Typography" panel inside Elementor style tab.
+12. "Headings Sizes" panel inside Elementor style tab.
+13. "Text Sizes" panel inside Elementor style tab.
+14. "Main Colors" panel inside Elementor style tab.
+15. "Background Colors" panel inside Elementor style tab.
+16. "Buttons" panel inside Elementor style tab.
+17. "Outer Section Padding" panel inside Elementor style tab.
+18. "Columns Gaps" panel inside Elementor style tab.
+19. "Tools" panel inside Elementor style tab.
 
 == Changelog ==
+
+= 1.5.0 - January 16, 2020 =
+- New: All new Blocks tab to import blocks
+- New: Save template filter values in local storage to keep them same on refresh
+- New: Separated Text and Heading colors
+- New: Moved background colors to their own tab, now divided by Light/Dark color tabs
+- New: Added option to replace page ID while exporting Style Kit CSS
+- New: Updated settings page design
+- Fix: Added close button on SK import popup
+- Fix: Issue with Heading sizes not respecting inline styles in some cases
+- Fix: Show SK colors as swatches in Color Picker, bugged since Elementor v2.8
+- Tweak: Rename Global Colors section to Main Colors
+- Improve: A more consistent way to show admin notices
+- Improve: Removed redundant setting "Remove Styling from typographic elements"
+- Improve: New library endpoint for cumulative library data
+- Improve: All color controls in Main/Background Color now generate a CSS variable on page
 
 = 1.4.0 - January 06, 2020 =
 * New: Added Version Control tab under Settings
