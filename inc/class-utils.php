@@ -512,8 +512,8 @@ class Utils extends Base {
 		}
 
 		return false;
-  }
-  
+	}
+
 	/**
 	 * Returns a list of all keys for color controls defined by Style Kits.
 	 *
@@ -524,10 +524,14 @@ class Utils extends Base {
 		$keys = array(
 			'ang_color_accent_primary',
 			'ang_color_accent_secondary',
-			'ang_color_text_light',
-			'ang_color_background_light',
-			'ang_color_background_dark',
-			'ang_color_text_dark',
+			'ang_color_text',
+			'ang_color_heading',
+			'ang_background_light_background',
+			'ang_background_light_text',
+			'ang_background_light_heading',
+			'ang_background_dark_background',
+			'ang_background_dark_text',
+			'ang_background_dark_heading',
 		);
 
 		return apply_filters( 'analog_color_scheme_items', $keys );
@@ -542,17 +546,17 @@ class Utils extends Base {
 	 * @return array
 	 */
 	public static function get_color_scheme_items( int $id ) {
-		$page_settings_manager = Manager::get_settings_managers( 'page' );
-		$page_settings_model   = $page_settings_manager->get_model( $id );
+		$settings = get_post_meta( $id, '_elementor_page_settings', true );
 
 		$keys = self::get_keys_for_color_controls();
 
 		$colors = array();
 		foreach ( $keys as $key ) {
-			$color = $page_settings_model->get_settings( $key );
-
-			if ( '' !== $color ) {
-				$colors[] = $color;
+			if ( isset( $settings[ $key ] ) ) {
+				$color = $settings[ $key ];
+				if ( '' !== $color && ! empty( $color ) ) {
+					$colors[] = $color;
+				}
 			}
 		}
 
