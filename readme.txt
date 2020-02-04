@@ -3,7 +3,7 @@ Contributors: analogwp, mauryaratan
 Requires at least: 5.0
 Requires PHP: 5.4
 Tested up to: 5.3.2
-Stable tag: 1.5.3
+Stable tag: 1.5.4
 Tags: elementor, landing page, design, website builder, templates, page builder
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -115,6 +115,10 @@ Our dedicated support team has your back. Please reach out via our website at ht
 19. "Tools" panel inside Elementor style tab.
 
 == Changelog ==
+
+= 1.5.4 - Feb 04, 2020 =
+* Tweak: Adds compatibility for Style Kits Pro
+* Fix: Importing templates back to back in Elementor editor caused them to import more than once
 
 = 1.5.3 - Feb 01, 2020 =
 - New: Added 'My favorites' for Blocks
