@@ -1,5 +1,4 @@
 /* global jQuery, elementor, elementorCommon, ANG_Action, cssbeautify, elementorModules */
-
 ( function( window, $ ) {
 	'use strict';
 
@@ -12,28 +11,45 @@
 
 		function bindEvents() {
 			elementor.once( 'preview:loaded', function() {
-				elementor.settings.page.addChangeCallback( 'ang_action_tokens', refreshKit );
+				elementor.channels.editor.on( 'analog:editKit', () => $e.run( 'panel/global/open' ) );
 
-				if ( elementor.config.initial_document.type !== 'kit' ) {
-					if ( ANG_Action.globalKit && ! ( parseInt( elementor.settings.page.model.attributes.ang_action_tokens ) in elementor.settings.page.model.controls.ang_action_tokens.options ) ) {
-						elementor.settings.page.model.setExternalChange( 'ang_action_tokens', ANG_Action.globalKit );
-					}
-
-					const activeKit = elementor.settings.page.model.attributes.ang_action_tokens;
-
-					if ( undefined !== activeKit ) {
-						elementor.config.kit_id = activeKit;
-						fixKitClasses();
-						analog.setPanelTitle( activeKit );
-					}
-					enqueueFonts();
-					loadDocumentAndEnqueueFonts( elementor.config.kit_id );
-				} else {
-					elementor.$previewContents.find('body').removeClass(`elementor-kit-${elementor.config.kit_id}`).addClass(`elementor-kit-${elementor.config.document.id}`);
-					enqueueFonts();
+				if ( 'undefined' === typeof (elementor.config.initial_document.panel) || ! elementor.config.initial_document.panel.support_kit ) {
+					return;
 				}
 
-				elementor.channels.editor.on( 'analog:editKit', () => $e.run( 'panel/global/open' ) );
+				if ( ! elementor.config.user.can_edit_kit ) {
+					return;
+				}
+
+				if ( elementor.config.initial_document.type === 'kit' ) {
+					elementor.$previewContents.find('body').removeClass(`elementor-kit-${elementor.config.kit_id}`).addClass(`elementor-kit-${elementor.config.document.id}`);
+					enqueueFonts();
+					return;
+				}
+
+				const pageContainer = elementor.documents.documents[elementor.config.initial_document.id].container;
+				const styleKitId = pageContainer.settings.attributes.ang_action_tokens;
+				const options = pageContainer.controls.ang_action_tokens.options;
+
+				if ( '' === styleKitId || ! ( parseInt(styleKitId) in options ) ) {
+					elementor.settings.page.model.setExternalChange( 'ang_action_tokens', AGWP.global_kit );
+				}
+
+				elementor.settings.page.addChangeCallback( 'ang_action_tokens', refreshKit );
+
+				if ( ANG_Action.globalKit && ! ( parseInt( elementor.settings.page.model.attributes.ang_action_tokens ) in elementor.settings.page.model.controls.ang_action_tokens.options ) ) {
+					elementor.settings.page.model.setExternalChange( 'ang_action_tokens', ANG_Action.globalKit );
+				}
+
+				const activeKit = elementor.settings.page.model.attributes.ang_action_tokens;
+
+				if ( undefined !== activeKit ) {
+					elementor.config.kit_id = activeKit;
+					fixKitClasses();
+					analog.setPanelTitle( activeKit );
+				}
+				enqueueFonts();
+				loadDocumentAndEnqueueFonts( elementor.config.kit_id );
 			});
 		}
 

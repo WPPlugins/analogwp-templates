@@ -17,6 +17,7 @@ use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Typography;
 use Elementor\Core\Settings\Manager;
 use Analog\Utils;
+use Elementor\Plugin;
 
 if ( version_compare( ELEMENTOR_VERSION, '2.8.0', '<' ) ) {
 	class_alias( 'Elementor\Scheme_Typography', 'Analog\Elementor\Scheme_Typography' );
@@ -652,6 +653,16 @@ class Typography extends Module {
 			return;
 		}
 
+		$id = get_the_ID();
+		if ( $id ) {
+			$document = Plugin::$instance->documents->get_doc_or_auto_save( $id );
+			$config   = $document::get_editor_panel_config();
+
+			if ( isset( $config['support_kit'] ) && ! $config['support_kit'] ) {
+				return;
+			}
+		}
+
 		$element->start_controls_section(
 			'ang_style_settings',
 			array(
@@ -688,10 +699,13 @@ class Typography extends Module {
 		$element->add_control(
 			'ang_action_tokens',
 			array(
-				'label'   => __( 'Page Style Kit', 'ang' ) . $this->get_tooltip( $label ),
-				'type'    => Controls_Manager::SELECT2,
-				'options' => $this->tokens,
-				'default' => get_option( 'elementor_active_kit' ),
+				'label'          => __( 'Page Style Kit', 'ang' ) . $this->get_tooltip( $label ),
+				'type'           => Controls_Manager::SELECT2,
+				'select2options' => array(
+					'allowClear' => false,
+				),
+				'options'        => $this->tokens,
+				'default'        => get_option( 'elementor_active_kit' ),
 			)
 		);
 
@@ -882,7 +896,7 @@ class Typography extends Module {
 	 * @param string $key Setting ID.
 	 * @param bool   $is_array Whether provided key includes set of array.
 	 *
-	 * @deprecated n.e.x.t
+	 * @deprecated 1.6.0
 	 *
 	 * @return array|string
 	 */
@@ -907,7 +921,7 @@ class Typography extends Module {
 	 *
 	 * @param string $key Setting ID.
 	 *
-	 * @deprecated n.e.x.t
+	 * @deprecated 1.6.0
 	 *
 	 * @return array
 	 */
