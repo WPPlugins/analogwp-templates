@@ -9,6 +9,7 @@ namespace Analog\Elementor\Sections;
 
 defined( 'ABSPATH' ) || exit;
 
+use Analog\Utils;
 use Elementor\Controls_Manager;
 use Elementor\Controls_Stack;
 use Elementor\Core\Base\Module;
@@ -26,7 +27,7 @@ final class BackgroundColorClasses extends Module {
 	 * BackgroundColorClasses constructor.
 	 */
 	public function __construct() {
-		add_action( 'elementor/element/kit/section_body/after_section_end', array( $this, 'register_section' ), 20, 2 );
+		add_action( 'elementor/element/kit/section_buttons/after_section_end', array( $this, 'register_section' ), 10, 2 );
 	}
 
 	/**
@@ -49,7 +50,7 @@ final class BackgroundColorClasses extends Module {
 			'ang_background_color_classes',
 			array(
 				'label' => _x( 'Background Color Classes', 'Section Title', 'ang' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'tab'   => Utils::get_kit_settings_tab(),
 			)
 		);
 

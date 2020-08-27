@@ -9,6 +9,7 @@ namespace Analog\Elementor;
 
 defined( 'ABSPATH' ) || exit;
 
+use Analog\Utils;
 use Elementor\Controls_Manager;
 use Elementor\Controls_Stack;
 use Elementor\Core\Settings\Manager;
@@ -27,7 +28,7 @@ class Colors extends Module {
 	 * Colors constructor.
 	 */
 	public function __construct() {
-		add_action( 'elementor/element/kit/section_body/after_section_end', array( $this, 'register_color_settings' ), 40, 2 );
+		add_action( 'elementor/element/kit/section_buttons/after_section_end', array( $this, 'register_color_settings' ), 20, 2 );
 		add_action( 'elementor/element/divider/section_divider_style/before_section_end', array( $this, 'tweak_divider_style' ) );
 		add_action( 'elementor/element/icon-box/section_style_content/before_section_end', array( $this, 'tweak_icon_box' ) );
 		add_action( 'elementor/element/image-box/section_style_content/before_section_end', array( $this, 'tweak_image_box' ) );
@@ -151,7 +152,7 @@ class Colors extends Module {
 			'ang_colors',
 			array(
 				'label' => _x( 'Accent Colors', 'Section Title', 'ang' ),
-				'tab'   => Controls_Manager::TAB_STYLE,
+				'tab'   => Utils::get_kit_settings_tab(),
 			)
 		);
 
@@ -179,7 +180,7 @@ class Colors extends Module {
 			'{{WRAPPER}} .sk-primary-accent.sk-primary-accent h4',
 			'{{WRAPPER}} .sk-primary-accent.sk-primary-accent h5',
 			'{{WRAPPER}} .sk-primary-accent.sk-primary-accent h6',
-			'{{WRAPPER}} *:not(.menu-item):not(.elementor-tab-title):not(.elementor-image-box-title):not(.elementor-icon-box-title):not(.elementor-icon-box-icon):not(.elementor-post__title):not(.elementor-heading-title) > a:not(:hover):not(:active):not(.elementor-item-active):not([role="button"]):not(.button):not(.elementor-button):not(.elementor-post__read-more):not(.elementor-post-info__terms-list-item):not([role="link"])',
+			'{{WRAPPER}} *:not(.menu-item):not(.elementor-tab-title):not(.elementor-image-box-title):not(.elementor-icon-box-title):not(.elementor-icon-box-icon):not(.elementor-post__title):not(.elementor-heading-title) > a:not(:hover):not(:active):not(.elementor-item-active):not([role="button"]):not(.button):not(.elementor-button):not(.elementor-post__read-more):not(.elementor-post-info__terms-list-item):not([role="link"]):not(.elementor-icon [href=""])',
 			'{{WRAPPER}} a:not([class])',
 			'{{WRAPPER}} .elementor-tab-title.elementor-active',
 			'{{WRAPPER}} .elementor-post-info__terms-list-item',
