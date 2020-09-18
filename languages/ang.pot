@@ -2,16 +2,16 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: Style Kits for Elementor 1.7.0\n"
+"Project-Id-Version: Style Kits for Elementor 1.7.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/analogwp-templates\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-08-28T07:36:54+00:00\n"
+"POT-Creation-Date: 2020-09-18T13:31:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.5.0-alpha\n"
+"X-Generator: WP-CLI 2.4.0\n"
 "X-Domain: ang\n"
 
 #: client/Modal.js:82
@@ -41,7 +41,7 @@ msgstr ""
 #: inc/elementor/class-post-type.php:32
 #: inc/elementor/class-post-type.php:41
 #: inc/elementor/class-typography.php:683
-#: inc/elementor/kit/Kits_List_Table.php:309
+#: inc/elementor/kit/Kits_List_Table.php:316
 #: inc/elementor/kit/tabs/Theme_Style_Kits.php:46
 #: inc/register-settings.php:27
 #: inc/register-settings.php:56
@@ -119,16 +119,16 @@ msgid "New"
 msgstr ""
 
 #: client/Template.js:25
-#: client/stylekits/stylekits.js:239
+#: client/stylekits/stylekits.js:225
 #: languages/ang-translations.php:97
 msgid "Preview"
 msgstr ""
 
 #. translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text.
-#. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text.
+#. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. translators: translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text.
 #: client/Template.js:29
 #: client/blocks/BlockList.js:338
-#: client/stylekits/stylekits.js:245
+#: client/stylekits/stylekits.js:231
 #: inc/elementor/Promotions.php:137
 #: inc/Plugin.php:202
 #: inc/register-settings.php:76
@@ -138,7 +138,7 @@ msgstr ""
 
 #: client/Template.js:34
 #: client/blocks/BlockList.js:345
-#: client/stylekits/stylekits.js:312
+#: client/stylekits/stylekits.js:298
 #: languages/ang-translations.php:114
 msgid "Import"
 msgstr ""
@@ -146,7 +146,7 @@ msgstr ""
 #: client/Template.js:62
 #: client/blocks/BlockList.js:364
 #: client/filters.js:38
-#: client/stylekits/stylekits.js:265
+#: client/stylekits/stylekits.js:251
 #: languages/ang-translations.php:121
 msgid "Pro"
 msgstr ""
@@ -161,17 +161,17 @@ msgstr ""
 msgid "templates"
 msgstr ""
 
-#: client/api.js:205
+#: client/api.js:207
 #: languages/ang-translations.php:133
 msgid "Template"
 msgstr ""
 
-#: client/api.js:208
+#: client/api.js:210
 #: languages/ang-translations.php:137
 msgid "Block"
 msgstr ""
 
-#: client/api.js:216
+#: client/api.js:218
 #: languages/ang-translations.php:141
 msgid "Add Style Kits"
 msgstr ""
@@ -187,7 +187,7 @@ msgid "Elementor section library"
 msgstr ""
 
 #: client/blocks/BlockList.js:284
-#: client/stylekits/stylekits.js:339
+#: client/stylekits/stylekits.js:325
 #: languages/ang-translations.php:154
 msgid "Ok, thanks"
 msgstr ""
@@ -302,178 +302,176 @@ msgstr ""
 msgid "Back to Library"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:104
-#: languages/ang-translations.php:246
-msgid "Global"
-msgstr ""
-
-#: client/popups/ImportTemplate.js:108
+#: client/popups/ImportTemplate.js:103
 #: inc/elementor/class-typography.php:354
 #: inc/elementor/class-typography.php:842
 #: languages/ang-translations.php:252
 msgid "Default"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:112
+#: client/popups/ImportTemplate.js:107
 #: languages/ang-translations.php:256
 msgid "Installed"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:138
+#: client/popups/ImportTemplate.js:133
 #: languages/ang-translations.php:260
 msgid "Learn more about this in %s."
 msgstr ""
 
-#: client/popups/ImportTemplate.js:141
+#: client/popups/ImportTemplate.js:136
 #: languages/ang-translations.php:264
 msgid "Style Kits Docs"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:153
-#: languages/ang-translations.php:268
-msgid "Choose a Theme Style Kit to apply on the page."
-msgstr ""
-
 #: client/popups/ImportTemplate.js:154
-#: languages/ang-translations.php:272
-msgid "The original Style Kit is pre-selected for you."
+msgid "Choose a Theme Style Kit"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:160
+#: client/popups/ImportTemplate.js:155
+msgid "When you import a template, you need to select which Theme Style Kit will be applied on the page. The original Style Kit is already pre-selected for you below. "
+msgstr ""
+
+#: client/popups/ImportTemplate.js:156
+msgid "How this works"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:164
 #: languages/ang-translations.php:276
 msgid "Choose a Style Kit..."
 msgstr ""
 
-#: client/popups/ImportTemplate.js:168
-#: languages/ang-translations.php:280
-msgid "You can manage and set a Global Style Kit at the "
+#: client/popups/ImportTemplate.js:181
+msgid "Import the template in the current page."
 msgstr ""
 
-#: client/popups/ImportTemplate.js:169
-#: languages/ang-translations.php:284
-msgid "Settings Page"
+#: client/popups/ImportTemplate.js:201
+msgid "Import to current page"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:179
+#: client/popups/ImportTemplate.js:212
 #: languages/ang-translations.php:288
 msgid "Import this template to your library to make it available in your Elementor "
 msgstr ""
 
-#: client/popups/ImportTemplate.js:180
+#: client/popups/ImportTemplate.js:213
 #: languages/ang-translations.php:292
 msgid "Saved Templates"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:181
+#: client/popups/ImportTemplate.js:214
 #: languages/ang-translations.php:296
 msgid " list for future use."
 msgstr ""
 
-#: client/popups/ImportTemplate.js:201
+#: client/popups/ImportTemplate.js:234
 #: languages/ang-translations.php:300
 msgid "Import to Library"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:206
-#: languages/ang-translations.php:304
-msgid "or import to a new page"
+#: client/popups/ImportTemplate.js:243
+msgid "Import to a new page"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:207
+#: client/popups/ImportTemplate.js:244
 #: languages/ang-translations.php:308
 msgid "Create a new page from this template to make it available as a draft page in your Pages list."
 msgstr ""
 
-#: client/popups/ImportTemplate.js:211
+#: client/popups/ImportTemplate.js:248
 #: languages/ang-translations.php:312
 msgid "Enter a Page Name"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:229
+#: client/popups/ImportTemplate.js:263
 #: languages/ang-translations.php:316
 msgid "Import to page"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:241
+#: client/popups/ImportTemplate.js:276
 #: languages/ang-translations.php:320
 msgid "All done! The template has been imported."
 msgstr ""
 
-#: client/popups/ImportTemplate.js:247
+#: client/popups/ImportTemplate.js:282
 #: languages/ang-translations.php:324
 msgid "Edit Template"
 msgstr ""
 
-#: client/popups/ImportTemplate.js:80
+#: client/popups/ImportTemplate.js:75
 #: languages/ang-translations.php:328
 msgid "Import template"
 msgstr ""
 
-#: client/stylekits/stylekits.js:106
-#: languages/ang-translations.php:332
-msgid "%s in WordPress dashboard."
+#: client/popups/ImportTemplate.js:99
+#: languages/ang-translations.php:246
+msgid "Global"
 msgstr ""
 
-#: client/stylekits/stylekits.js:109
-#: languages/ang-translations.php:336
-msgid "Manage your Style Kits"
-msgstr ""
-
-#: client/stylekits/stylekits.js:199
+#: client/stylekits/stylekits.js:185
 #: languages/ang-translations.php:340
 msgid "These are some Style Kit presets that you can use as a starting point. Once you import a Style Kit, it will be added to your"
 msgstr ""
 
-#: client/stylekits/stylekits.js:199
+#: client/stylekits/stylekits.js:185
 #: languages/ang-translations.php:344
 msgid "Style Kits list"
 msgstr ""
 
-#: client/stylekits/stylekits.js:200
+#: client/stylekits/stylekits.js:186
 #: languages/ang-translations.php:348
 msgid "You will then be able to apply it on any Elementor page."
 msgstr ""
 
 #. translators: %s: Link text
-#. translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text
-#: client/stylekits/stylekits.js:201
+#. translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text translators: translators: %s: Link text
+#: client/stylekits/stylekits.js:187
 #: inc/elementor/class-ang-action.php:118
 #: languages/ang-translations.php:355
 msgid "Learn more"
 msgstr ""
 
-#: client/stylekits/stylekits.js:211
+#: client/stylekits/stylekits.js:197
 #: languages/ang-translations.php:359
 msgid "Import Style Kit"
 msgstr ""
 
-#: client/stylekits/stylekits.js:283
+#: client/stylekits/stylekits.js:269
 #: languages/ang-translations.php:363
 msgid "A Style Kit already exists with the same name. To import it again please enter a new name below:"
 msgstr ""
 
-#: client/stylekits/stylekits.js:287
+#: client/stylekits/stylekits.js:273
 #: languages/ang-translations.php:367
 msgid "Please try a different as a Style Kit with same name already exists."
 msgstr ""
 
-#: client/stylekits/stylekits.js:291
+#: client/stylekits/stylekits.js:277
 #: languages/ang-translations.php:371
 msgid "Enter a Style Kit Name"
 msgstr ""
 
-#: client/stylekits/stylekits.js:324
+#: client/stylekits/stylekits.js:310
 #: languages/ang-translations.php:375
 msgid "The Style Kit has been imported and is now available in the list of the available Style Kits."
 msgstr ""
 
-#: client/stylekits/stylekits.js:349
+#: client/stylekits/stylekits.js:335
 #: languages/ang-translations.php:379
 msgid "Importing "
 msgstr ""
 
+#: client/stylekits/stylekits.js:92
+msgid "%s <span class=\"footer-text\">in WordPress dashboard.</span>"
+msgstr ""
+
+#: client/stylekits/stylekits.js:95
+#: languages/ang-translations.php:336
+msgid "Manage your Style Kits"
+msgstr ""
+
 #. Plugin Name of the plugin
-#. translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin
+#. translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin translators: Plugin Name of the plugin
 #: inc/admin/class-admin.php:44
 #: inc/class-tracker.php:131
 #: inc/register-settings.php:26
@@ -483,25 +481,25 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #. Author URI of the plugin
-#. translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin
+#. translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin translators: Plugin URI of the plugin Author URI of the plugin
 #: languages/ang-translations.php:393
 msgid "https://analogwp.com/"
 msgstr ""
 
 #. Description of the plugin
-#. translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin
+#. translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin translators: Description of the plugin
 #: languages/ang-translations.php:398
 msgid "Style Kits extends the Elementor theme styles editor with more global styling options. Boost your design workflow in Elementor with intuitive global controls and theme style presets."
 msgstr ""
 
 #. Author of the plugin
-#. translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin
+#. translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin translators: Author of the plugin
 #: languages/ang-translations.php:403
 msgid "AnalogWP"
 msgstr ""
 
 #. translators: %s: version number
-#. translators: translators: %s: version number translators: translators: %s: version number translators: translators: %s: version number translators: translators: %s: version number
+#. translators: translators: %s: version number translators: translators: %s: version number translators: translators: %s: version number translators: translators: %s: version number translators: translators: %s: version number
 #: analogwp-templates.php:45
 #: analogwp-templates.php:207
 #: languages/ang-translations.php:410
@@ -515,28 +513,28 @@ msgid "Error Activating"
 msgstr ""
 
 #. translators: %s: WordPress version
-#. translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version
+#. translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version translators: translators: %s: WordPress version
 #: analogwp-templates.php:80
 #: languages/ang-translations.php:421
 msgid "Style Kits requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING."
 msgstr ""
 
 #. translators: %s: Minimum required Elementor version.
-#. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version.
+#. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version. translators: translators: %s: Minimum required Elementor version.
 #: analogwp-templates.php:103
 #: languages/ang-translations.php:427
 msgid "Style Kits requires Elementor v%s or newer in order to work. Please update Elementor to the latest version."
 msgstr ""
 
 #. translators: %s: Link to update Elementor.
-#. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor.
+#. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor. translators: translators: %s: Link to update Elementor.
 #: analogwp-templates.php:109
 #: languages/ang-translations.php:433
 msgid "Update Elementor Now"
 msgstr ""
 
 #. translators: %s: Version number.
-#. translators: translators: %s: Version number. translators: translators: %s: Version number. translators: translators: %s: Version number. translators: translators: %s: Version number.
+#. translators: translators: %s: Version number. translators: translators: %s: Version number. translators: translators: %s: Version number. translators: translators: %s: Version number. translators: translators: %s: Version number.
 #: analogwp-templates.php:115
 #: languages/ang-translations.php:439
 msgid "Rollback to v%s"
@@ -568,7 +566,7 @@ msgid "Install Elementor Now"
 msgstr ""
 
 #. translators: 1: Style Kits for Elementor, 2: Link to plugin review
-#. translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review
+#. translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review translators: translators: 1: Style Kits for Elementor, 2: Link to plugin review
 #: inc/admin/class-admin.php:43
 #: languages/ang-translations.php:465
 msgid "Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!"
@@ -702,7 +700,7 @@ msgid "Style Kit"
 msgstr ""
 
 #. translators: %2$s Plugin Name %3%s Review text
-#. translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text
+#. translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text translators: translators: %2$s Plugin Name %3%s Review text
 #: inc/class-tracker.php:130
 #: languages/ang-translations.php:574
 msgid "Hey! You have been using %1$s for over 2 weeks, we hope you enjoy it! If so, please leave a positive %2$s."
@@ -780,7 +778,7 @@ msgid "Meet Style Kits for Elementor"
 msgstr ""
 
 #. translators: %s: Link to Style Kits documentation.
-#. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation.
+#. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation. translators: translators: %s: Link to Style Kits documentation.
 #: inc/elementor/class-ang-action.php:116
 #: languages/ang-translations.php:637
 msgid "Take control of your design in the macro level, with local or global settings for typography and spacing. %s."
@@ -858,14 +856,14 @@ msgid "Accent Colors"
 msgstr ""
 
 #. translators: %1$s: Link to documentation, %2$s: Link text.
-#. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text.
+#. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text.
 #: inc/elementor/class-colors.php:163
 #: languages/ang-translations.php:695
 msgid "Set the accent colors of your layout."
 msgstr ""
 
 #. translators: %1$s: Link to documentation, %2$s: Link text.
-#. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text.
+#. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text. translators: translators: %1$s: Link to documentation, %2$s: Link text.
 #: inc/elementor/class-colors.php:163
 #: inc/elementor/class-typography.php:263
 #: inc/elementor/class-typography.php:312
@@ -989,7 +987,7 @@ msgid "Rollback to Previous Version"
 msgstr ""
 
 #. translators: %s: Style kit title.
-#. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title.
+#. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title. translators: translators: %s: Style kit title.
 #: inc/elementor/class-tools.php:227
 #: languages/ang-translations.php:788
 msgid "Style Kit: %s <span style=\"color:#5C32B6;\">&#9679;</span>"
@@ -1016,7 +1014,7 @@ msgid "These settings apply to all Headings in your layout. You can still overri
 msgstr ""
 
 #. translators: %s: Heading 1-6 type
-#. translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type
+#. translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type translators: translators: %s: Heading 1-6 type
 #: inc/elementor/class-typography.php:174
 #: languages/ang-translations.php:810
 msgid "Heading %s"
@@ -1267,7 +1265,7 @@ msgid "Edit Theme Style Kit"
 msgstr ""
 
 #. translators: %s: Link to Style Kits
-#. translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits
+#. translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits translators: translators: %s: Link to Style Kits
 #: inc/elementor/class-typography.php:743
 #: languages/ang-translations.php:1016
 msgid "You can set a Global Style Kit <a href=\"%s\" target=\"_blank\">here</a>."
@@ -1356,7 +1354,7 @@ msgid "No Kits found."
 msgstr ""
 
 #. translators: %s: Human-readable time difference.
-#. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference.
+#. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference. translators: translators: %s: Human-readable time difference.
 #: inc/elementor/kit/Kits_List_Table.php:83
 #: languages/ang-translations.php:1088
 msgid "%s ago"
@@ -1398,40 +1396,44 @@ msgid "Date"
 msgstr ""
 
 #. translators: %s: Kit Title
-#. translators: translators: %s: Kit Title translators: translators: %s: Kit Title translators: translators: %s: Kit Title translators: translators: %s: Kit Title
+#. translators: translators: %s: Kit Title translators: translators: %s: Kit Title translators: translators: %s: Kit Title translators: translators: %s: Kit Title translators: translators: %s: Kit Title
 #: inc/elementor/kit/Kits_List_Table.php:138
 #: languages/ang-translations.php:1122
 msgid "%s (Edit)"
 msgstr ""
 
-#: inc/elementor/kit/Kits_List_Table.php:140
+#: inc/elementor/kit/Kits_List_Table.php:142
+msgid "Draft"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:147
 #: languages/ang-translations.php:1126
 msgid "Global Style Kit"
 msgstr ""
 
-#: inc/elementor/kit/Kits_List_Table.php:147
+#: inc/elementor/kit/Kits_List_Table.php:154
 #: languages/ang-translations.php:1130
 msgid "Edit"
 msgstr ""
 
-#: inc/elementor/kit/Kits_List_Table.php:148
+#: inc/elementor/kit/Kits_List_Table.php:155
 #: languages/ang-translations.php:1134
 msgid "Trash"
 msgstr ""
 
-#: inc/elementor/kit/Kits_List_Table.php:149
+#: inc/elementor/kit/Kits_List_Table.php:156
 #: languages/ang-translations.php:1138
 msgid "Export Theme Style Kit"
 msgstr ""
 
-#: inc/elementor/kit/Kits_List_Table.php:247
+#: inc/elementor/kit/Kits_List_Table.php:254
 #: languages/ang-translations.php:1142
 msgid "Move to Trash"
 msgstr ""
 
 #. translators: %s: Number of posts.
-#. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts.
-#: inc/elementor/kit/Kits_List_Table.php:265
+#. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts. translators: translators: %s: Number of posts.
+#: inc/elementor/kit/Kits_List_Table.php:272
 #: languages/ang-translations.php:1496
 msgctxt "posts"
 msgid "All <span class=\"count\">(%s)</span>"
@@ -1440,7 +1442,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %1$s: Settings library link. %2$s: Settings page link.
-#. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link.
+#. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link. translators: translators: %1$s: Settings library link. %2$s: Settings page link.
 #: inc/elementor/kit/Manager.php:305
 #: languages/ang-translations.php:1148
 msgid "Here is a quick overview of your available Theme Style Kits. They are also available in the %1$s. You can define a Global Theme Style Kit in %2$s."
@@ -1604,7 +1606,7 @@ msgid "Global Style Kit"
 msgstr ""
 
 #. translators: %s: Style Kit Documentation link
-#. translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link
+#. translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link translators: translators: %s: Style Kit Documentation link
 #: inc/settings/class-settings-general.php:69
 #: languages/ang-translations.php:1261
 msgid "Choosing a Style Kit will make it global and apply site-wide. Learn more about %s."
@@ -1791,7 +1793,7 @@ msgid "Send me the coupon"
 msgstr ""
 
 #. translators: %s: Link to AnalogWP privacy policy.
-#. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy.
+#. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy. translators: translators: %s: Link to AnalogWP privacy policy.
 #: inc/settings/views/html-admin-settings.php:87
 #: languages/ang-translations.php:1411
 msgid "By submitting your details, you agree to our %s."
@@ -1853,9 +1855,33 @@ msgid "privacy and terms"
 msgstr ""
 
 #. translators: Global Style Kit post title.
-#. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title.
+#. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title. translators: translators: Global Style Kit post title.
 #: inc/Utils.php:135
 #: inc/Utils.php:652
 #: languages/ang-translations.php:1462
 msgid "Global: %s"
+msgstr ""
+
+#: languages/ang-translations.php:268
+msgid "Choose a Theme Style Kit to apply on the page."
+msgstr ""
+
+#: languages/ang-translations.php:272
+msgid "The original Style Kit is pre-selected for you."
+msgstr ""
+
+#: languages/ang-translations.php:280
+msgid "You can manage and set a Global Style Kit at the "
+msgstr ""
+
+#: languages/ang-translations.php:284
+msgid "Settings Page"
+msgstr ""
+
+#: languages/ang-translations.php:304
+msgid "or import to a new page"
+msgstr ""
+
+#: languages/ang-translations.php:332
+msgid "%s in WordPress dashboard."
 msgstr ""
