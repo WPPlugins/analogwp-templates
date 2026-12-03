@@ -7,7 +7,6 @@
 
 namespace Analog\Settings;
 
-use Analog\Utils;
 use Analog\Options;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -46,15 +45,15 @@ class Admin_Settings {
 		if ( empty( self::$settings ) ) {
 			$settings = array();
 
-			include_once dirname( __FILE__ ) . '/settings/class-settings-page.php';
+			include_once __DIR__ . '/settings/class-settings-page.php';
 
 			$settings[] = include 'settings/class-settings-general.php';
+			$settings[] = include 'settings/class-settings-experiments.php';
 			$settings[] = include 'settings/class-settings-misc.php';
 			$settings[] = include 'settings/class-settings-extensions.php';
 			$settings[] = include 'settings/class-settings-version-control.php';
-			$settings[] = include 'settings/class-settings-gopro.php';
 
-			self::$settings = apply_filters( 'ang_get_settings_pages', $settings );
+			self::$settings = apply_filters( 'ang_get_settings_pages', $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		}
 
 		return self::$settings;
@@ -64,21 +63,25 @@ class Admin_Settings {
 	 * Save the settings.
 	 */
 	public static function save() {
-		global $current_tab;
+		global $ang_current_tab;
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
 
 		check_admin_referer( 'ang-settings' );
 
 		// Trigger actions.
-		do_action( 'ang_settings_save_' . $current_tab );
-		do_action( 'ang_update_options_' . $current_tab );
-		do_action( 'ang_update_options' );
+		do_action( 'ang_settings_save_' . $ang_current_tab ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		do_action( 'ang_update_options_' . $ang_current_tab ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		do_action( 'ang_update_options' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
-		self::add_message( __( 'Your settings have been saved.', 'ang' ) );
+		self::add_message( __( 'Your settings have been saved.', 'analogwp-templates' ) );
 
 		// Clear any unwanted data and flush rules.
 		update_option( 'ang_queue_flush_rewrite_rules', 'yes' );
 
-		do_action( 'ang_settings_saved' );
+		do_action( 'ang_settings_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	}
 
 	/**
@@ -120,26 +123,55 @@ class Admin_Settings {
 	 * Handles the display of the main Analog settings page in admin.
 	 */
 	public static function output() {
-		global $current_section, $current_tab;
+		global $ang_current_section, $ang_current_tab;
 
-		do_action( 'ang_settings_start' );
+		do_action( 'ang_settings_start' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+		self::enqueue_assets();
+
+		// Get tabs for the settings page.
+		$tabs = apply_filters( 'ang_settings_tabs_array', array() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+
+		include __DIR__ . '/settings/views/html-admin-settings.php';
+	}
+
+	/**
+	 * Enqueue the settings screen styles.
+	 *
+	 * @since 2.7.0
+	 */
+	public static function enqueue_styles() {
 		wp_enqueue_style( 'ang_settings', ANG_PLUGIN_URL . 'assets/css/admin-settings.css', array(), filemtime( ANG_PLUGIN_DIR . 'assets/css/admin-settings.css' ) );
+	}
+
+	/**
+	 * Enqueue the settings screen styles and scripts.
+	 *
+	 * @since 2.7.0
+	 */
+	public static function enqueue_assets() {
+		self::enqueue_styles();
+
 		wp_enqueue_script( 'ang_settings', ANG_PLUGIN_URL . 'assets/js/admin-settings.js', array( 'jquery', 'wp-util', 'jquery-ui-datepicker', 'jquery-ui-sortable', 'iris', 'wp-i18n', 'wp-api-fetch' ), filemtime( ANG_PLUGIN_DIR . 'assets/js/admin-settings.js' ), true );
 
 		wp_localize_script(
 			'ang_settings',
 			'ang_settings_data',
-			array(
-				'i18n_nav_warning'  => __( 'The changes you made will be lost if you navigate away from this page.', 'ang' ),
-				'rollback_url'      => wp_nonce_url( admin_url( 'admin-post.php?action=ang_rollback&version=VERSION' ), 'ang_rollback' ),
-				'rollback_versions' => Utils::get_rollback_versions(),
+			apply_filters(
+				'ang_settings_data', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
+				array(
+					'i18n_nav_warning'          => __( 'The changes you made will be lost if you navigate away from this page.', 'analogwp-templates' ),
+				)
 			)
 		);
+	}
 
-		// Get tabs for the settings page.
-		$tabs = apply_filters( 'ang_settings_tabs_array', array() );
-
-		include dirname( __FILE__ ) . '/settings/views/html-admin-settings.php';
+	/**
+	 * Output the sidebar shared by the Settings and Local Style Kits screens.
+	 *
+	 * @since 2.7.0
+	 */
+	public static function output_sidebar() {
+		include __DIR__ . '/settings/views/html-admin-sidebar.php';
 	}
 
 	/**
@@ -179,10 +211,10 @@ class Admin_Settings {
 			}
 		} else {
 			// Single value.
-			if ( empty( $options[ $option_name ] ) ) {
+			if ( ! isset( $options[ $option_name ] ) ) {
 				$options[ $option_name ] = null;
 			}
-			$option_value = $options[ $option_name ];
+			$option_value = $options[ $option_name ] ?? null;
 		}
 
 		if ( is_array( $option_value ) ) {
@@ -252,10 +284,15 @@ class Admin_Settings {
 				}
 			}
 
+			$custom_attributes_html = implode( ' ', $custom_attributes );
+
 			// Description handling.
 			$field_description = self::get_field_description( $value );
 			$description       = $field_description['description'];
 			$tooltip_html      = $field_description['tooltip_html'];
+
+			// Disabled flag.
+			$disabled = isset( $value['disabled'] ) ? absint( $value['disabled'] ) : false;
 
 			// Switch based on type.
 			switch ( $value['type'] ) {
@@ -272,7 +309,7 @@ class Admin_Settings {
 					}
 					echo '<table class="form-table">' . "\n\n";
 					if ( ! empty( $value['id'] ) ) {
-						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) );
+						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 					}
 					break;
 
@@ -293,11 +330,11 @@ class Admin_Settings {
 				// Section Ends.
 				case 'sectionend':
 					if ( ! empty( $value['id'] ) ) {
-						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) . '_end' );
+						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) . '_end' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 					}
 					echo '</table>';
 					if ( ! empty( $value['id'] ) ) {
-						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) . '_after' );
+						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) . '_after' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 					}
 					break;
 
@@ -332,7 +369,7 @@ class Admin_Settings {
 
 					?><tr valign="top">
 						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
 							<input
@@ -343,8 +380,8 @@ class Admin_Settings {
 								value="<?php echo esc_attr( $option_value ); ?>"
 								class="<?php echo esc_attr( $value['class'] ); ?>"
 								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-								/><?php echo esc_html( $value['suffix'] ); ?> <?php echo $description; // WPCS: XSS ok. ?>
+								<?php echo wp_kses_post( $custom_attributes_html ); ?>
+								/><?php echo esc_html( $value['suffix'] ); ?> <?php echo wp_kses_post( $description ); ?>
 						</td>
 					</tr>
 					<?php
@@ -353,13 +390,22 @@ class Admin_Settings {
 					$option_value = $value['value'];
 					?>
 					<tr valign="top">
+						<?php if ( isset( $value['title'] ) && ! empty( $value['title'] ) ) : ?>
+							<th scope="row" class="titledesc">
+								<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
+							</th>
+						<?php endif; ?>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<a  href="<?php echo esc_attr( $value['to'] ); ?>"
+							<?php if ( ! $disabled ) : ?>
+							<a  href="<?php echo esc_url( $value['to'] ); ?>"
 								id="<?php echo esc_attr( $value['id'] ); ?>"
 								style="<?php echo esc_attr( $value['css'] ); ?>"
 								class="<?php echo esc_attr( $value['class'] ); ?>"
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-								><?php echo esc_html( $option_value ); ?></a><?php echo esc_html( $value['suffix'] ); ?> <?php echo $description; // WPCS: XSS ok. ?>
+								<?php echo wp_kses_post( $custom_attributes_html ); ?>
+								><?php echo esc_html( $option_value ); ?></a>
+							<?php endif; ?>
+
+							<?php echo esc_html( $value['suffix'] ); ?> <?php echo wp_kses_post( $description ); ?>
 						</td>
 					</tr>
 					<?php
@@ -368,7 +414,7 @@ class Admin_Settings {
 					$option_value = $value['value'];
 					echo '<table class="form-table ang-action">' . "\n\n";
 					if ( ! empty( $value['id'] ) ) {
-						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) );
+						do_action( 'ang_settings_' . sanitize_title( $value['id'] ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 					}
 					?>
 					<tr valign="top" id="<?php echo esc_attr( $value['id'] ); ?>">
@@ -385,41 +431,6 @@ class Admin_Settings {
 					</tr>
 					<?php
 					break;
-				case 'license_text':
-					$option_value = $value['value'];
-
-					?>
-					<tr valign="top">
-						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
-						</th>
-						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<?php if ( ! empty( $option_value ) ) : ?>
-								<input
-								name="<?php echo esc_attr( $value['id'] ); ?>"
-								id="<?php echo esc_attr( $value['id'] ); ?>"
-								type="password"
-								value="<?php echo esc_attr( str_repeat( '*', strlen( $option_value ) ) ); ?>"
-								readonly="readonly"
-								disabled
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-								/><?php echo esc_html( $value['suffix'] ); ?>
-							<?php else : ?>
-							<input
-								name="<?php echo esc_attr( $value['id'] ); ?>"
-								id="<?php echo esc_attr( $value['id'] ); ?>"
-								type="text"
-								style="<?php echo esc_attr( $value['css'] ); ?>"
-								value="<?php echo esc_attr( $option_value ); ?>"
-								class="<?php echo esc_attr( $value['class'] ); ?>"
-								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-								/><?php echo esc_html( $value['suffix'] ); ?> <?php echo $description; // WPCS: XSS ok. ?>
-							<?php endif; ?>
-						</td>
-					</tr>
-					<?php
-					break;
 
 				// Textarea.
 				case 'textarea':
@@ -428,10 +439,10 @@ class Admin_Settings {
 					?>
 					<tr valign="top">
 						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
-							<?php echo $description; // WPCS: XSS ok. ?>
+							<?php echo wp_kses_post( $description ); ?>
 
 							<textarea
 								name="<?php echo esc_attr( $value['id'] ); ?>"
@@ -439,7 +450,7 @@ class Admin_Settings {
 								style="<?php echo esc_attr( $value['css'] ); ?>"
 								class="<?php echo esc_attr( $value['class'] ); ?>"
 								placeholder="<?php echo esc_attr( $value['placeholder'] ); ?>"
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+								<?php echo wp_kses_post( $custom_attributes_html ); ?>
 								><?php echo esc_textarea( $option_value ); // WPCS: XSS ok. ?></textarea>
 						</td>
 					</tr>
@@ -455,7 +466,10 @@ class Admin_Settings {
 					<tr valign="top">
 						<?php if ( ! empty( $value['title'] ) ) { ?>
 						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+							<?php if ( false !== strpos( $value['id'], '_experiment' ) ) : ?>
+							<span class="experiment-indicator <?php echo ( false === $value['value'] || 'default' === $value['value'] || 'active' === $value['value'] ) ? 'active' : 'inactive'; ?>"></span>
+							<?php endif; ?>
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
 						</th>
 						<?php } ?>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
@@ -464,8 +478,9 @@ class Admin_Settings {
 								id="<?php echo esc_attr( $value['id'] ); ?>"
 								style="<?php echo esc_attr( $value['css'] ); ?>"
 								class="<?php echo esc_attr( $value['class'] ); ?>"
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-								<?php echo 'multiselect' === $value['type'] ? 'multiple="multiple"' : ''; ?>
+								<?php echo wp_kses_post( $custom_attributes_html ); ?>
+								<?php echo 'multiselect' === $value['type'] ? esc_html( 'multiple="multiple"' ) : esc_html( '' ); ?>
+								<?php echo $disabled ? esc_html( ' disabled="true"' ) : esc_html( '' ); ?>
 								>
 								<?php
 								foreach ( $value['options'] as $key => $val ) {
@@ -484,7 +499,7 @@ class Admin_Settings {
 									<?php
 								}
 								?>
-							</select> <?php echo $description; // WPCS: XSS ok. ?>
+							</select>
 						</td>
 					</tr>
 					<?php
@@ -497,11 +512,11 @@ class Admin_Settings {
 					?>
 					<tr valign="top">
 						<th scope="row" class="titledesc">
-							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo $tooltip_html; // WPCS: XSS ok. ?></label>
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
 						</th>
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
 							<fieldset>
-								<?php echo $description; // WPCS: XSS ok. ?>
+								<?php echo wp_kses_post( $description ); ?>
 								<ul>
 								<?php
 								foreach ( $value['options'] as $key => $val ) {
@@ -513,7 +528,7 @@ class Admin_Settings {
 											type="radio"
 											style="<?php echo esc_attr( $value['css'] ); ?>"
 											class="<?php echo esc_attr( $value['class'] ); ?>"
-											<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
+											<?php echo wp_kses_post( $custom_attributes_html ); ?>
 											<?php checked( $key, $option_value ); ?>
 											/> <?php echo esc_html( $val ); ?></label>
 									</li>
@@ -533,7 +548,7 @@ class Admin_Settings {
 						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
 							<fieldset>
 								<?php
-								echo $description; // phpcs:ignore
+									echo wp_kses_post( $description );
 								?>
 								<ul>
 									<?php foreach ( $value['options'] as $key => $val ) : ?>
@@ -547,7 +562,7 @@ class Admin_Settings {
 												<?php checked( isset( $option_value[ $key ] ) ? $option_value[ $key ] : 0, true ); ?>
 											/>
 											<span>
-												<span><?php esc_html_e( 'Toggle', 'ang' ); ?></span>
+												<span><?php esc_html_e( 'Toggle', 'analogwp-templates' ); ?></span>
 											</span>
 											<p><?php echo esc_html( $val ); ?></p>
 										</label>
@@ -609,12 +624,12 @@ class Admin_Settings {
 								class="<?php echo esc_attr( isset( $value['class'] ) ? $value['class'] : '' ); ?>"
 								value="1"
 								<?php checked( $option_value, true ); ?>
-								<?php echo implode( ' ', $custom_attributes ); // WPCS: XSS ok. ?>
-							/> <?php echo $description; // WPCS: XSS ok. ?>
+								<?php echo wp_kses_post( $custom_attributes_html ); ?>
+							/> <?php echo wp_kses_post( $description ); ?>
 							<?php if ( $value['switch'] ) { ?>
-								<span><?php esc_html_e( 'Toggle', 'ang' ); ?></span>
+								<span><?php esc_html_e( 'Toggle', 'analogwp-templates' ); ?></span>
 							<?php } ?>
-						</label> <?php echo $tooltip_html; // WPCS: XSS ok. ?>
+						</label> <?php echo wp_kses_post( $tooltip_html ); ?>
 					<?php
 
 					if ( ! isset( $value['checkboxgroup'] ) || 'end' === $value['checkboxgroup'] ) {
@@ -630,9 +645,27 @@ class Admin_Settings {
 					}
 					break;
 
+				case 'deprecated-notice':
+					?>
+					<tr valign="top">
+						<?php if ( ! empty( $value['title'] ) ) { ?>
+						<th scope="row" class="titledesc">
+							<?php if ( false !== strpos( $value['id'], '_experiment' ) ) : ?>
+							<span class="experiment-indicator <?php echo ( $value['value'] === 'active' ) ? 'active' : 'inactive'; ?>"></span>
+							<?php endif; ?>
+							<label for="<?php echo esc_attr( $value['id'] ); ?>"><?php echo esc_html( $value['title'] ); ?> <?php echo wp_kses_post( $tooltip_html ); ?></label>
+						</th>
+						<?php } ?>
+						<td class="forminp forminp-<?php echo esc_attr( sanitize_title( $value['type'] ) ); ?>">
+							<?php echo wp_kses_post( $description ); ?>
+						</td>
+					</tr>
+					<?php
+					break;
+
 				// Default: run an action.
 				default:
-					do_action( 'ang_admin_field_' . $value['type'], $value );
+					do_action( 'ang_admin_field_' . $value['type'], $value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 					break;
 			}
 		}
@@ -749,14 +782,14 @@ class Admin_Settings {
 			 *
 			 * @since 2.4.0
 			 */
-			$value = apply_filters( 'ang_admin_settings_sanitize_option', $value, $option, $raw_value );
+			$value = apply_filters( 'ang_admin_settings_sanitize_option', $value, $option, $raw_value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 			/**
 			 * Sanitize the value of an option by option name.
 			 *
 			 * @since 2.4.0
 			 */
-			$value = apply_filters( "ang_admin_settings_sanitize_option_$option_name", $value, $option, $raw_value );
+			$value = apply_filters( "ang_admin_settings_sanitize_option_$option_name", $value, $option, $raw_value ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 			if ( is_null( $value ) ) {
 				continue;
@@ -780,7 +813,7 @@ class Admin_Settings {
 			/**
 			 * Fire an action before saved.
 			 */
-			do_action( 'ang_update_option', $option );
+			do_action( 'ang_update_option', $option ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		}
 
 		// Save all options in our array.

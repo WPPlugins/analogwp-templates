@@ -9,6 +9,10 @@ namespace Analog;
 
 use Elementor\User;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Class Quick_Edit
  *
@@ -54,11 +58,25 @@ class Quick_Edit extends Base {
 	 * @return void
 	 */
 	protected function update_posts_stylekit( $post_id, $kit_id ) {
-		if ( ! $kit_id || '-1' === $kit_id ) {
+
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			return;
+		}
+
+		if ( ! check_admin_referer( plugin_basename( __FILE__ ), 'ang_sk_update_nonce' ) ) {
+			return;
+		}
+
+		if ( ! $kit_id || '-1' === $kit_id || ! Plugin::elementor()->kits_manager->is_kit( $kit_id ) ) {
 			return;
 		}
 
 		$token = get_post_meta( $kit_id, '_elementor_page_settings', true );
+
+		if ( ! is_array( $token ) ) {
+			$token = array();
+		}
+
 		$token = array_merge( $token, array( 'ang_action_tokens' => (string) $kit_id ) );
 
 		$settings = get_post_meta( $post_id, '_elementor_page_settings', true );
@@ -80,7 +98,7 @@ class Quick_Edit extends Base {
 	 * @return mixed Modified columns.
 	 */
 	public function add_sk_column( $columns ) {
-		$columns[ self::FIELD_SLUG ] = __( 'Style Kit', 'ang' );
+		$columns[ self::FIELD_SLUG ] = __( 'Style Kit', 'analogwp-templates' );
 
 		return $columns;
 	}
@@ -102,10 +120,10 @@ class Quick_Edit extends Base {
 				if ( 'builder' === $is_elementor ) {
 					$value = Options::get_instance()->get( 'global_kit' );
 					if ( is_array( $settings ) && isset( $settings['ang_action_tokens'] ) ) {
-						$value = esc_html( $settings['ang_action_tokens'] );
+						$value = $settings['ang_action_tokens'];
 					}
 
-					echo $value; // phpcs:ignore
+					echo esc_html( (string) $value );
 				}
 				break;
 		endswitch;  // phpcs:ignore
@@ -134,7 +152,7 @@ class Quick_Edit extends Base {
 				<div class="inline-edit-col">
 					<div class="inline-edit-group wp-clearfix">
 						<label class="inline-edit-group">
-							<span class="title"><?php esc_html_e( 'Style Kit', 'ang' ); ?></span>
+							<span class="title"><?php esc_html_e( 'Style Kit', 'analogwp-templates' ); ?></span>
 							<select name="ang_stylekit">
 								<?php foreach ( self::$kits as $id => $title ) : ?>
 									<option value="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></option>
@@ -156,16 +174,10 @@ class Quick_Edit extends Base {
 	 * @return void
 	 */
 	public function quick_edit_save( $post_id ) {
-		if ( ! current_user_can( 'edit_post', $post_id ) ) {
-			return;
-		}
+		$stylekit_id = filter_input( INPUT_POST, 'ang_stylekit', FILTER_SANITIZE_NUMBER_INT );
 
-		if ( isset( $_POST['ang_sk_update_nonce'] ) && ! wp_verify_nonce( $_POST['ang_sk_update_nonce'], plugin_basename( __FILE__ ) ) ) { // phpcs:ignore
-			return;
-		}
-
-		if ( isset( $_POST['ang_stylekit'] ) && '-1' !== $_POST['ang_stylekit'] ) {
-			$this->update_posts_stylekit( $post_id, $_POST['ang_stylekit'] ); // phpcs:ignore
+		if ( null !== $stylekit_id && '-1' !== $stylekit_id ) {
+			$this->update_posts_stylekit( $post_id, absint( $stylekit_id ) );
 		}
 	}
 
@@ -199,8 +211,16 @@ class Quick_Edit extends Base {
 		$kit_id   = ( isset( $_POST['kit_id'] ) && ! empty( $_POST['kit_id'] ) ) ? $_POST['kit_id'] : false; // phpcs:ignore
 
 		if ( ! empty( $post_ids ) && is_array( $post_ids ) && $kit_id ) {
+			// Exit early in case the kit_id provided is not a valid kit.
+			if ( ! Plugin::elementor()->kits_manager->is_kit( $kit_id ) ) {
+				return;
+			}
+
+			// Loop through each post and save updated kit.
 			foreach ( $post_ids as $post_id ) {
-				if ( User::is_current_user_can_edit( $post_id ) && Plugin::elementor()->db->is_built_with_elementor( $post_id ) ) {
+				$document = Plugin::elementor()->documents->get( $post_id );
+
+				if ( $document && User::is_current_user_can_edit( $post_id ) && $document->is_built_with_elementor() ) {
 					$this->update_posts_stylekit( $post_id, $kit_id );
 				}
 			}

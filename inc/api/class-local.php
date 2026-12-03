@@ -9,10 +9,10 @@ namespace Analog\API;
 
 use Analog\Plugin;
 use Analog\Base;
-use Analog\Classes\Import_Image;
 use Analog\Elementor\Kit\Manager;
 use Analog\Options;
 use Analog\Utils;
+use Elementor\TemplateLibrary\Source_Local;
 use Elementor\TemplateLibrary\Analog_Importer;
 use WP_Error;
 use WP_Query;
@@ -43,52 +43,82 @@ class Local extends Base {
 	public function register_endpoints() {
 		$endpoints = array(
 			'/import/elementor'        => array(
-				WP_REST_Server::CREATABLE => 'handle_import',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'handle_import',
+					'permission' => 'rest_permission_check',
+				),
 			),
 			'/import/elementor/direct' => array(
-				WP_REST_Server::CREATABLE => 'handle_direct_import',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'handle_direct_import',
+					'permission' => 'create_kits_permission_check',
+				),
 			),
 			'/templates'               => array(
-				WP_REST_Server::READABLE => 'templates_list',
+				WP_REST_Server::READABLE => array(
+					'callback'   => 'templates_list',
+					'permission' => 'rest_permission_check',
+				),
 			),
 			'/mark_favorite/'          => array(
-				WP_REST_Server::CREATABLE => 'mark_as_favorite',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'mark_as_favorite',
+					'permission' => 'rest_permission_check',
+				),
 			),
 			'/get/settings/'           => array(
-				WP_REST_Server::READABLE => 'get_settings',
+				WP_REST_Server::READABLE => array(
+					'callback'   => 'get_settings',
+					'permission' => 'rest_permission_check',
+				),
 			),
 			'/update/settings/'        => array(
-				WP_REST_Server::CREATABLE => 'update_setting',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'update_setting',
+					'permission' => 'update_setting_permission_check',
+				),
 			),
 			'/tokens'                  => array(
-				WP_REST_Server::READABLE => 'get_tokens',
+				WP_REST_Server::READABLE => array(
+					'callback'   => 'get_tokens',
+					'permission' => 'rest_permission_check',
+				),
 			),
 			'/tokens/save'             => array(
-				WP_REST_Server::CREATABLE => 'save_tokens',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'save_tokens',
+					'permission' => 'create_kits_permission_check',
+				),
 			),
 			'/tokens/get'              => array(
-				WP_REST_Server::CREATABLE => 'get_token',
-			),
-			'/tokens/update'           => array(
-				WP_REST_Server::CREATABLE => 'update_token',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'get_token',
+					'permission' => 'rest_permission_check',
+				),
 			),
 			'/import/kit'              => array(
-				WP_REST_Server::CREATABLE => 'handle_kit_import',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'handle_kit_import',
+					'permission' => 'create_kits_permission_check',
+				),
 			),
 			'/blocks/insert'           => array(
-				WP_REST_Server::CREATABLE => 'get_blocks_content',
+				WP_REST_Server::CREATABLE => array(
+					'callback'   => 'get_blocks_content',
+					'permission' => 'rest_permission_check',
+				),
 			),
 		);
 
 		foreach ( $endpoints as $endpoint => $details ) {
-			foreach ( $details as $method => $callback ) {
+			foreach ( $details as $method => $handler ) {
 				register_rest_route(
 					'agwp/v1',
 					$endpoint,
 					array(
 						'methods'             => $method,
-						'callback'            => array( $this, $callback ),
-						'permission_callback' => array( $this, 'rest_permission_check' ),
+						'callback'            => array( $this, $handler['callback'] ),
+						'permission_callback' => array( $this, $handler['permission'] ),
 						'args'                => array(),
 					)
 				);
@@ -97,12 +127,63 @@ class Local extends Base {
 	}
 
 	/**
-	 * Check if a given request has access to update a setting
+	 * Check if a given request has access to editor-level Style Kits actions.
 	 *
-	 * @return WP_Error|bool
+	 * @return bool
 	 */
 	public function rest_permission_check() {
 		return current_user_can( 'edit_posts' );
+	}
+
+	/**
+	 * Check if the current user can create or import Style Kits.
+	 *
+	 * @since 2.6.6
+	 * @return bool
+	 */
+	public function create_kits_permission_check() {
+		return Utils::current_user_can_create_kits();
+	}
+
+	/**
+	 * Check if the current user can manage plugin settings and kits in wp-admin.
+	 *
+	 * @since 2.6.6
+	 * @return bool
+	 */
+	public function manage_kits_permission_check() {
+		return Utils::current_user_can_manage_kits();
+	}
+
+	/**
+	 * Permission check for updating plugin settings.
+	 *
+	 * Most option keys require manage_options. `install_count` is incremented
+	 * from the template library in the editor, so editors may update that key.
+	 *
+	 * @since 2.6.6
+	 *
+	 * @param WP_REST_Request $request Request object.
+	 * @return bool
+	 */
+	public function update_setting_permission_check( WP_REST_Request $request ) {
+		$key = sanitize_key( (string) $request->get_param( 'key' ) );
+
+		if ( 'install_count' === $key ) {
+			return current_user_can( 'edit_posts' );
+		}
+
+		return Utils::current_user_can_manage_kits();
+	}
+
+	/**
+	 * Check if the current user can create or edit Style Kits.
+	 *
+	 * @deprecated 2.6.6 Use create_kits_permission_check().
+	 * @return bool
+	 */
+	public function save_tokens_permission_check() {
+		return $this->create_kits_permission_check();
 	}
 
 	/**
@@ -114,8 +195,7 @@ class Local extends Base {
 	 */
 	public function handle_import( WP_REST_Request $request ) {
 		$template_id = $request->get_param( 'template_id' );
-		$editor_id   = $request->get_param( 'editor_post_id' );
-		$is_pro      = (bool) $request->get_param( 'is_pro' );
+		$editor_id   = absint( $request->get_param( 'editor_post_id' ) );
 		$site_id     = $request->get_param( 'site_id' );
 		$kit_info    = $request->get_param( 'kit' );
 
@@ -123,22 +203,27 @@ class Local extends Base {
 			return new WP_REST_Response( array( 'error' => 'Invalid Template ID.' ), 500 );
 		}
 
-		if ( $is_pro && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'license_error', __( 'Invalid or expired license provided.', 'ang' ) );
+		if ( $editor_id && ! current_user_can( 'edit_post', $editor_id ) ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'Sorry, you are not allowed to import into this post.', 'analogwp-templates' ),
+				array( 'status' => 403 )
+			);
 		}
 
-		\update_post_meta( $editor_id, '_ang_import_type', 'elementor' );
-		\update_post_meta( $editor_id, '_ang_template_id', $template_id );
+		if ( $editor_id ) {
+			\update_post_meta( $editor_id, '_ang_import_type', 'elementor' );
+			\update_post_meta( $editor_id, '_ang_template_id', $template_id );
 
-		// Add import history.
-		Utils::add_import_log( $template_id, $editor_id, 'elementor' );
+			// Add import history.
+			Utils::add_import_log( $template_id, $editor_id, 'elementor' );
+		}
 
 		$obj  = new Analog_Importer();
 		$data = $obj->get_data(
 			array(
 				'template_id'    => $template_id,
-				'editor_post_id' => $editor_id,
-				'license'        => Options::get_instance()->get( 'ang_license_key' ),
+				'editor_post_id' => $editor_id ? $editor_id : false,
 				'method'         => 'elementor',
 				'site_id'        => $site_id,
 			)
@@ -147,10 +232,12 @@ class Local extends Base {
 		if ( $kit_info && isset( $kit_info['data'] ) ) {
 			$tokens = $this->fetch_kit_content( $kit_info['data'] );
 
-			$data['tokens'] = $tokens;
+			if ( ! is_wp_error( $tokens ) ) {
+				$data['tokens'] = $tokens;
+			}
 		}
 
-		return new WP_REST_Response( wp_json_encode( maybe_unserialize( $data ) ), 200 );
+		return new WP_REST_Response( wp_json_encode( Utils::safe_unserialize( $data ) ), 200 );
 	}
 
 	/**
@@ -185,6 +272,10 @@ class Local extends Base {
 		$id        = $request->get_param( 'id' );
 		$favorite  = $request->get_param( 'favorite' );
 		$favorites = get_user_meta( get_current_user_id(), $type, true );
+
+		if ( ! is_scalar( $id ) ) {
+			return new WP_Error( 'favorite_error', __( 'Invalid ID.', 'analogwp-templates' ), array( 'status' => 400 ) );
+		}
 
 		if ( ! $favorites ) {
 			$favorites = array();
@@ -241,10 +332,10 @@ class Local extends Base {
 		if ( $new_post_id && ! is_wp_error( $new_post_id ) ) {
 			\update_post_meta( $new_post_id, '_ang_import_type', $with_page ? 'page' : 'library' );
 			\update_post_meta( $new_post_id, '_ang_template_id', $template['id'] );
-			\update_post_meta( $new_post_id, '_wp_page_template', ! empty( $template['page_template'] ) ? $template['page_template'] : 'elementor_canvas' );
+			\update_post_meta( $new_post_id, '_wp_page_template', ! empty( $template['page_template'] ) ? sanitize_text_field( $template['page_template'] ) : 'elementor_canvas' );
 
 			if ( ! $with_page ) {
-				wp_set_object_terms( $new_post_id, ! empty( $template['elementor_library_type'] ) ? $template['elementor_library_type'] : 'page', 'elementor_library_type' );
+				wp_set_object_terms( $new_post_id, ! empty( $template['elementor_library_type'] ) ? sanitize_key( $template['elementor_library_type'] ) : 'page', 'elementor_library_type' );
 			}
 
 			return $new_post_id;
@@ -274,12 +365,14 @@ class Local extends Base {
 			'post_content' => '',
 		);
 
+		$type = Utils::is_container() ? 'container' : 'section';
+
 		$post_id = wp_insert_post( $args );
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
 			\update_post_meta( $post_id, '_elementor_data', wp_slash( wp_json_encode( $data['content'] ) ) );
 			\update_post_meta( $post_id, '_elementor_edit_mode', 'builder' );
-			\update_post_meta( $post_id, '_elementor_template_type', 'section' );
+			\update_post_meta( $post_id, '_elementor_template_type', $type );
 			\update_post_meta( $post_id, '_wp_page_template', 'default' );
 
 			\update_post_meta( $post_id, '_ang_import_type', $method );
@@ -292,7 +385,7 @@ class Local extends Base {
 				)
 			);
 
-			\wp_set_object_terms( $post_id, 'section', 'elementor_library_type' );
+			\wp_set_object_terms( $post_id, $type, 'elementor_library_type' );
 		}
 
 		return (int) $post_id;
@@ -309,16 +402,20 @@ class Local extends Base {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function handle_direct_import( WP_REST_Request $request ) {
+		if ( ! Utils::current_user_can_create_kits() ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'Sorry, you are not allowed to import templates.', 'analogwp-templates' ),
+				array( 'status' => 403 )
+			);
+		}
+
 		$template  = $request->get_param( 'template' );
 		$with_page = $request->get_param( 'with_page' );
 		$site_id   = $request->get_param( 'site_id' );
 		$kit_info  = $request->get_param( 'kit' );
 
 		$method = $with_page ? 'page' : 'library';
-
-		if ( isset( $template['is_pro'] ) && $template['is_pro'] && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'license_error', __( 'Invalid or expired license provided.', 'ang' ) );
-		}
 
 		// Initiate template import.
 		$obj = new Analog_Importer();
@@ -327,7 +424,6 @@ class Local extends Base {
 			array(
 				'template_id'    => $template['id'],
 				'editor_post_id' => false,
-				'license'        => Options::get_instance()->get( 'ang_license_key' ),
 				'method'         => $method,
 				'site_id'        => $site_id,
 			)
@@ -369,6 +465,9 @@ class Local extends Base {
 	public function get_settings() {
 		$options = Options::get_instance()->get();
 
+		// Old Pro licence data stays stored until the 2.8.0 upgrade runs; never expose it.
+		unset( $options['ang_license_key'], $options['ang_license_key_status'] );
+
 		return new WP_REST_Response( $options, 200 );
 	}
 
@@ -380,17 +479,37 @@ class Local extends Base {
 	 * @return WP_Error|WP_REST_Response
 	 */
 	public function update_setting( WP_REST_Request $request ) {
-		$key   = $request->get_param( 'key' );
+		$key   = sanitize_key( (string) $request->get_param( 'key' ) );
 		$value = $request->get_param( 'value' );
 
 		if ( ! $key ) {
-			return new WP_Error( 'settings_error', 'No options key provided.' );
+			return new WP_Error( 'settings_error', __( 'No options key provided.', 'analogwp-templates' ) );
+		}
+
+		$allowed_for_editors = array( 'install_count' );
+
+		if ( in_array( $key, $allowed_for_editors, true ) ) {
+			if ( ! current_user_can( 'edit_posts' ) ) {
+				return new WP_Error(
+					'rest_forbidden',
+					__( 'Sorry, you are not allowed to update settings.', 'analogwp-templates' ),
+					array( 'status' => 403 )
+				);
+			}
+
+			$value = absint( $value );
+		} elseif ( ! Utils::current_user_can_manage_kits() ) {
+			return new WP_Error(
+				'rest_forbidden',
+				__( 'Sorry, you are not allowed to update settings.', 'analogwp-templates' ),
+				array( 'status' => 403 )
+			);
 		}
 
 		Options::get_instance()->set( $key, $value );
 
 		return new WP_REST_Response(
-			array( 'message' => __( 'Setting updated.', 'ang' ) ),
+			array( 'message' => __( 'Setting updated.', 'analogwp-templates' ) ),
 			200
 		);
 	}
@@ -444,39 +563,51 @@ class Local extends Base {
 	 * @since 1.2.0
 	 */
 	public function save_tokens( WP_REST_Request $request ) {
-		$belongs_to = $request->get_param( 'id' );
-		$title      = $request->get_param( 'title' );
+		$belongs_to = absint( $request->get_param( 'id' ) );
+		$title      = sanitize_text_field( $request->get_param( 'title' ) );
 		$settings   = $request->get_param( 'settings' );
 
 		if ( ! isset( $belongs_to, $title, $settings ) ) {
-			return new WP_Error( 'kit_params_error', __( 'Invalid param(s).', 'ang' ) );
+			return new WP_Error( 'kit_params_error', __( 'Invalid param(s).', 'analogwp-templates' ) );
 		}
 
 		if ( ! $title ) {
-			return new WP_Error( 'kit_title_error', __( 'Please provide a title.', 'ang' ) );
+			return new WP_Error( 'kit_title_error', __( 'Please provide a title.', 'analogwp-templates' ) );
 		}
 
-		$tokens = json_decode( $settings, true );
-		$kit    = new Manager();
+		if ( Source_Local::CPT !== get_post_type( $belongs_to ) || ! current_user_can( 'edit_post', $belongs_to ) || ! Utils::current_user_can_create_kits() ) {
+			return new WP_Error( 'kit_permission_error', __( 'You are not allowed to save this Style Kit.', 'analogwp-templates' ) );
+		}
 
-		$post_id = $kit->create_kit(
+		$elementor_controls = \get_post_meta( $belongs_to, '_elementor_controls_usage', true );
+
+		$tokens = json_decode( $settings, true );
+
+		if ( JSON_ERROR_NONE !== json_last_error() || ! is_array( $tokens ) ) {
+			return new WP_Error( 'kit_settings_error', __( 'Invalid kit settings provided.', 'analogwp-templates' ) );
+		}
+
+		$kit_manager = new Manager();
+
+		$post_id = $kit_manager->create_kit(
 			$title,
 			array(
-				'_elementor_data'          => $kit->get_kit_content(),
-				'_elementor_page_settings' => $tokens,
-				'_duplicate_of'            => $belongs_to,
-				'_is_analog_user_kit'      => true,
+				'_elementor_data'           => $kit_manager->get_kit_content(),
+				'_elementor_page_settings'  => $kit_manager->sanitize_kit_settings( $tokens ),
+				'_duplicate_of'             => $belongs_to,
+				'_is_analog_user_kit'       => true,
+				'_elementor_controls_usage' => $elementor_controls,
 			)
 		);
 
 		if ( is_wp_error( $post_id ) ) {
-			return new WP_Error( 'tokens_error', __( 'Unable to create a Kit', 'ang' ) );
+			return new WP_Error( 'tokens_error', __( 'Unable to create a Kit', 'analogwp-templates' ) );
 		}
 
 		return new WP_REST_Response(
 			array(
 				'id'      => $post_id,
-				'message' => __( 'The new Theme Style Kit has been saved and applied on this page.', 'ang' ),
+				'message' => __( 'The new Theme Style Kit has been saved and applied on this page.', 'analogwp-templates' ),
 			),
 			200
 		);
@@ -490,14 +621,14 @@ class Local extends Base {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function get_token( WP_REST_Request $request ) {
-		$id = $request->get_param( 'id' );
+		$id = absint( $request->get_param( 'id' ) );
 
 		if ( ! $id ) {
-			return new WP_Error( 'tokens_error', __( 'Please provide a valid post ID.', 'ang' ) );
+			return new WP_Error( 'tokens_error', __( 'Please provide a valid post ID.', 'analogwp-templates' ) );
 		}
 
-		if ( ! get_post( $id ) ) {
-			return new WP_Error( 'tokens_error', __( 'Invalid Post ID', 'ang' ) );
+		if ( ! get_post( $id ) || ! current_user_can( 'read_post', $id ) ) {
+			return new WP_Error( 'tokens_error', __( 'Invalid Post ID', 'analogwp-templates' ) );
 		}
 
 		$tokens_data = get_post_meta( $id, '_tokens_data', true );
@@ -511,35 +642,6 @@ class Local extends Base {
 	}
 
 	/**
-	 * Update a token.
-	 *
-	 * @param WP_REST_Request $request Request object.
-	 *
-	 * @return WP_REST_Response|WP_Error
-	 */
-	public function update_token( WP_REST_Request $request ) {
-		$id         = $request->get_param( 'id' );
-		$tokens     = $request->get_param( 'tokens' );
-		$current_id = $request->get_param( 'current_id' );
-
-		if ( ! $id ) {
-			return new WP_Error( 'tokens_error', __( 'Please provide a valid post ID.', 'ang' ) );
-		}
-
-		$data = \update_post_meta( $id, '_tokens_data', wp_slash( $tokens ) );
-
-		do_action( 'analog/token/update', $id, $data );
-
-		// Update other posts using Style kit. Avoid updating Style kit itself when being edited.
-		if ( $id !== $current_id ) {
-			Utils::refresh_posts_using_stylekit( $tokens, $id, $current_id );
-			Utils::clear_elementor_cache();
-		}
-
-		return new WP_REST_Response( $data, 200 );
-	}
-
-	/**
 	 * Handle remote Style Kit import.
 	 *
 	 * @since 1.3.4
@@ -547,72 +649,24 @@ class Local extends Base {
 	 * @return WP_REST_Response|WP_Error
 	 */
 	public function handle_kit_import( WP_REST_Request $request ) {
+		if ( ! Utils::current_user_can_create_kits() ) {
+			return new WP_Error(
+				'kit_permission_error',
+				__( 'You are not allowed to import Style Kits.', 'analogwp-templates' ),
+				array( 'status' => 403 )
+			);
+		}
+
 		$kit = $request->get_param( 'kit' );
 
 		if ( ! $kit ) {
-			return new WP_Error( 'kit_import_error', __( 'Invalid Style Kit ID.', 'ang' ) );
+			return new WP_Error( 'kit_import_error', __( 'Invalid Style Kit ID.', 'analogwp-templates' ) );
 		}
 
-		$data = $this->process_kit_import( $kit );
+		$kit_manager = new Manager();
+		$data        = $kit_manager->import_kit( $kit );
 
 		return new WP_REST_Response( $data, 200 );
-	}
-
-	/**
-	 * Process a Style Kit import.
-	 *
-	 * @since 1.3.8
-	 *
-	 * @uses \Analog\Elementor\Kit\Manager
-	 *
-	 * @param array $kit Array containing Style Kit info to import.
-	 * @return WP_Error|array
-	 */
-	protected function process_kit_import( $kit ) {
-		if ( isset( $kit['is_pro'] ) && $kit['is_pro'] && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'import_error', 'Invalid license provided.' );
-		}
-
-		$remote_kit = Remote::get_instance()->get_stylekit_data( $kit );
-
-		if ( isset( $remote_kit['message'], $remote_kit['code'] ) ) {
-			return new WP_Error( $remote_kit['code'], $remote_kit['message'] );
-		}
-
-		if ( is_wp_error( $remote_kit ) ) {
-			return new WP_Error( 'kit_import_request_error', __( 'Error occured while requesting Style Kit data.', 'ang' ) );
-		}
-
-		$kit_data     = $remote_kit['data'];
-		$kit_manager  = new Manager();
-		$kit_settings = maybe_unserialize( $kit_data );
-
-		$kit_id = $kit_manager->create_kit(
-			$kit['title'],
-			array(
-				'_elementor_data'          => $kit_manager->get_kit_content(),
-				'_elementor_page_settings' => $kit_settings,
-				'_is_analog_kit'           => true,
-			)
-		);
-
-		if ( is_wp_error( $kit_id ) ) {
-			return new WP_Error( 'kit_post_error', $kit_id->get_error_message() );
-		}
-
-		$attachment = Import_Image::get_instance()->import(
-			array(
-				'id'  => wp_rand( 000, 999 ),
-				'url' => $kit['image'],
-			)
-		);
-
-		update_post_meta( $kit_id, '_thumbnail_id', $attachment['id'] );
-
-		return array(
-			'message' => __( 'Style Kit imported', 'ang' ),
-			'id'      => $kit_id,
-		);
 	}
 
 	/**
@@ -627,11 +681,12 @@ class Local extends Base {
 		$post_id = false;
 
 		if ( is_array( $kit ) && isset( $kit['id'] ) ) {
-			if ( isset( $kit['is_pro'] ) && $kit['is_pro'] && ! Utils::has_valid_license() ) {
-				return new WP_Error( 'kit_import_error', 'Invalid license provided.' );
+			if ( ! Utils::current_user_can_create_kits() ) {
+				return new WP_Error( 'kit_permission_error', __( 'You are not allowed to import Style Kits.', 'analogwp-templates' ) );
 			}
 
-			$import = $this->process_kit_import( $kit );
+			$kit_manager = new Manager();
+			$import      = $kit_manager->import_kit( $kit );
 
 			if ( ! is_wp_error( $import ) ) {
 				$post_id = $import['id'];
@@ -645,7 +700,7 @@ class Local extends Base {
 		}
 
 		if ( ! $post_id ) {
-			return new WP_Error( 'invalid_token_data', __( 'Invalid token data returned', 'ang' ) );
+			return new WP_Error( 'invalid_token_data', __( 'Invalid token data returned', 'analogwp-templates' ) );
 		}
 
 		return array( 'ang_action_tokens' => $post_id );
@@ -663,7 +718,7 @@ class Local extends Base {
 		$method = $request->get_param( 'method' );
 
 		if ( ! $block ) {
-			return new WP_Error( 'block_import_error', __( 'Invalid Block ID.', 'ang' ) );
+			return new WP_Error( 'block_import_error', __( 'Invalid Block ID.', 'analogwp-templates' ) );
 		}
 
 		$data = $this->process_block_import( $block, $method );
@@ -691,13 +746,14 @@ class Local extends Base {
 	 * @return array|WP_Error
 	 */
 	protected function process_block_import( $block, $method = 'library' ) {
-		$license = Options::get_instance()->get( 'ang_license_key' );
-
-		if ( isset( $block['is_pro'] ) && $block['is_pro'] && ! Utils::has_valid_license() ) {
-			return new WP_Error( 'block_import_error', 'Invalid license provided.' );
+		if ( 'library' === $method && ! Utils::current_user_can_create_kits() ) {
+			return new WP_Error(
+				'block_import_error',
+				__( 'You are not allowed to save blocks to the library.', 'analogwp-templates' )
+			);
 		}
 
-		$raw_data = Remote::get_instance()->get_block_content( $block['id'], $license, $method, $block['siteID'] );
+		$raw_data = Remote::get_instance()->get_block_content( $block['id'], '', $method, $block['siteID'] );
 		$importer = new Analog_Importer();
 
 		$data = $importer->get_data(

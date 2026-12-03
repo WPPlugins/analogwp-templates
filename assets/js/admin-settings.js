@@ -4,42 +4,6 @@
 		const { __ } = wp.i18n;
 		const { addQueryArgs } = wp.url;
 
-		// Process Newsletter.
-		function processNewsletter( e ) {
-			if ( e.preventDefault ) {
-				e.preventDefault();
-			}
-			const elSubmitBtn = $( '#ang-newsletter-submit' );
-			let status = __( 'Subscribing', 'ang' );
-			const angEmail = $( '#ang-newsletter-email' ).val();
-			elSubmitBtn.text( status );
-
-			$.ajax( {
-				url: 'https://analogwp.com/?ang-api=asdf&request=subscribe_newsletter',
-				cache: ! 1,
-				type: 'POST',
-				dataType: 'JSON',
-				data: {
-					email: angEmail,
-				},
-				error: function() {
-					status = __( 'Failed', 'ang' );
-					elSubmitBtn.text( status );
-					setTimeout( function() {
-						elSubmitBtn.text( __( 'Subscribe up to newsletter', 'ang' ) );
-					}, 2000 );
-				},
-				success: function() {
-					status = __( 'Subscribed', 'ang' );
-					elSubmitBtn.text( status );
-					elSubmitBtn.attr( 'disabled', 'disabled' );
-				},
-			} );
-
-			return false;
-		}
-		$( '#ang-newsletter' ).submit( processNewsletter );
-
 		// Process Plugin Rollback.
 		function processPluginRollback( e ) {
 			if ( e.preventDefault ) {
@@ -120,37 +84,5 @@
 				$( collBtn[ i ] ).trigger( 'click' );
 			}
 		}
-
-		function submitDiscountRequest(e) {
-			e.preventDefault();
-
-			const email = $(this).find('input[name="email"]').val();
-			const fname = $(this).find('input[name="first_name"]').val();
-			const lname = $(this).find('input[name="last_name"]').val();
-
-			const elSubmitBtn = $(this).find('input[type=submit]');
-			elSubmitBtn.val('Sending...');
-
-			$.post(
-				'https://analogwp.com/?ang-api=analogwp-templates&request=discount_code',
-				{
-					email: email,
-					first_name: fname,
-					last_name: lname,
-				}
-			).done(function(){
-				status = 'Coupon sent!';
-				elSubmitBtn.val( status );
-				elSubmitBtn.attr( 'disabled', 'disabled' );
-			}).fail(function(){
-				status = 'Failed to send, please contact support.';
-				elSubmitBtn.val( status );
-				setTimeout( function() {
-					elSubmitBtn.val( 'Send me the coupon' );
-				}, 2000 );
-			})
-		}
-
-		$('#js-ang-request-discount').on( 'submit', submitDiscountRequest);
 	} );
 }( jQuery, ang_settings_data, wp ) );

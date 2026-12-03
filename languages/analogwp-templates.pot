@@ -1,0 +1,2481 @@
+# Copyright (C) 2026 AnalogWP
+# This file is distributed under the GPL2.
+msgid ""
+msgstr ""
+"Project-Id-Version: Style Kits for Elementor 2.8.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/analogwp-templates\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T14:41:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.10.0\n"
+"X-Domain: analogwp-templates\n"
+
+#. Plugin Name of the plugin
+#: analogwp-templates.php
+#: inc/register-settings.php:29
+#: inc/settings/views/html-admin-sidebar.php:25
+msgid "Style Kits for Elementor"
+msgstr ""
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: analogwp-templates.php
+msgid "https://analogwp.com/"
+msgstr ""
+
+#. Description of the plugin
+#: analogwp-templates.php
+msgid "Style Kits extends the Elementor theme styles editor with more global styling options. Boost your design workflow in Elementor with intuitive global controls and theme style presets."
+msgstr ""
+
+#. Author of the plugin
+#: analogwp-templates.php
+msgid "AnalogWP"
+msgstr ""
+
+#. translators: %s: version number
+#: analogwp-templates.php:90
+#: analogwp-templates.php:335
+msgid "Style Kit for Elementor requires PHP version %s"
+msgstr ""
+
+#: analogwp-templates.php:91
+#: analogwp-templates.php:336
+msgid "Error Activating"
+msgstr ""
+
+#. translators: %s: WordPress version
+#: analogwp-templates.php:127
+msgid "Style Kits requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING."
+msgstr ""
+
+#. translators: %s: Minimum required Elementor version.
+#: analogwp-templates.php:163
+msgid "Style Kits requires Elementor v%s or newer in order to work. Please update Elementor to the latest version."
+msgstr ""
+
+#. translators: %s: Version number.
+#: analogwp-templates.php:172
+msgid "Rollback to v%s"
+msgstr ""
+
+#. translators: %s: Link to update Elementor.
+#: analogwp-templates.php:176
+msgid "Update Elementor Now"
+msgstr ""
+
+#: analogwp-templates.php:240
+msgid "Style Kits is not working because you need to activate the Elementor plugin."
+msgstr ""
+
+#: analogwp-templates.php:241
+msgid "Activate Elementor Now"
+msgstr ""
+
+#: analogwp-templates.php:248
+msgid "Style Kits is not working because you need to install the Elementor plugin."
+msgstr ""
+
+#: analogwp-templates.php:249
+msgid "Install Elementor Now"
+msgstr ""
+
+#: inc/admin/class-admin.php:43
+msgid "View Documentation"
+msgstr ""
+
+#: inc/admin/class-admin.php:43
+#: inc/settings/views/html-admin-sidebar.php:30
+msgid "Documentation"
+msgstr ""
+
+#: inc/admin/class-admin.php:44
+msgid "Get Support"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:87
+#: client/Template.js:18
+msgid "New"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:88
+msgid "Our latest and greatest"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:90
+msgid "Delta logo"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:91
+msgid "Meet Delta: build WordPress sites with AI"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:94
+msgid "From the Style Kits team, seven months in the making and now out. Describe the site you want and your AI agent builds it in clean HTML and CSS, without the headache and learning curve of page builders."
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:97
+msgid "Works with Claude, ChatGPT, Cursor and any MCP client"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:98
+msgid "Clean HTML and CSS output, no builder markup"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:99
+msgid "Templates for every part of the site"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:100
+msgid "Sketchbook boards to try ideas safely"
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:101
+msgid "Bring your own AI, no AI fee from Delta"
+msgstr ""
+
+#. translators: 1: single site price, 2: unlimited sites price.
+#: inc/admin/Delta_Promo.php:108
+msgid "Founder’s Lifetime License: %1$s single site · %2$s unlimited sites. One payment, lifetime updates, 30-day refund guarantee."
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:115
+msgid "Every Founder’s License helps us build Delta, the next big thing for AI in WordPress."
+msgstr ""
+
+#: inc/admin/Delta_Promo.php:118
+msgid "Explore Delta"
+msgstr ""
+
+#: inc/admin/Notice.php:189
+msgid "Style Kits for Elementor Logo"
+msgstr ""
+
+#: inc/api/class-local.php:209
+msgid "Sorry, you are not allowed to import into this post."
+msgstr ""
+
+#: inc/api/class-local.php:277
+msgid "Invalid ID."
+msgstr ""
+
+#: inc/api/class-local.php:408
+msgid "Sorry, you are not allowed to import templates."
+msgstr ""
+
+#: inc/api/class-local.php:486
+msgid "No options key provided."
+msgstr ""
+
+#: inc/api/class-local.php:495
+#: inc/api/class-local.php:504
+msgid "Sorry, you are not allowed to update settings."
+msgstr ""
+
+#: inc/api/class-local.php:512
+msgid "Setting updated."
+msgstr ""
+
+#: inc/api/class-local.php:571
+msgid "Invalid param(s)."
+msgstr ""
+
+#: inc/api/class-local.php:575
+msgid "Please provide a title."
+msgstr ""
+
+#: inc/api/class-local.php:579
+msgid "You are not allowed to save this Style Kit."
+msgstr ""
+
+#: inc/api/class-local.php:587
+msgid "Invalid kit settings provided."
+msgstr ""
+
+#: inc/api/class-local.php:604
+msgid "Unable to create a Kit"
+msgstr ""
+
+#: inc/api/class-local.php:610
+msgid "The new Theme Style Kit has been saved and applied on this page."
+msgstr ""
+
+#: inc/api/class-local.php:627
+msgid "Please provide a valid post ID."
+msgstr ""
+
+#: inc/api/class-local.php:631
+msgid "Invalid Post ID"
+msgstr ""
+
+#: inc/api/class-local.php:655
+#: inc/api/class-local.php:685
+msgid "You are not allowed to import Style Kits."
+msgstr ""
+
+#: inc/api/class-local.php:663
+msgid "Invalid Style Kit ID."
+msgstr ""
+
+#: inc/api/class-local.php:703
+msgid "Invalid token data returned"
+msgstr ""
+
+#: inc/api/class-local.php:721
+msgid "Invalid Block ID."
+msgstr ""
+
+#: inc/api/class-local.php:752
+msgid "You are not allowed to save blocks to the library."
+msgstr ""
+
+#: inc/class-admin-settings.php:79
+msgid "Your settings have been saved."
+msgstr ""
+
+#: inc/class-admin-settings.php:162
+msgid "The changes you made will be lost if you navigate away from this page."
+msgstr ""
+
+#: inc/class-admin-settings.php:565
+#: inc/class-admin-settings.php:630
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:231
+msgid "Toggle"
+msgstr ""
+
+#: inc/class-base.php:39
+#: inc/class-base.php:49
+msgid "Something went wrong."
+msgstr ""
+
+#: inc/class-elementor.php:53
+msgid "AnalogWP Classes"
+msgstr ""
+
+#: inc/class-onboarding.php:64
+#: inc/class-onboarding.php:65
+msgid "Welcome to Style Kits"
+msgstr ""
+
+#: inc/class-onboarding.php:100
+#: inc/elementor/kit/Kits_List_Table.php:360
+msgid "Working..."
+msgstr ""
+
+#: inc/class-onboarding.php:114
+msgid "Install and Activate Elementor"
+msgstr ""
+
+#: inc/class-onboarding.php:115
+msgid "This will install and activate Elementor from the WordPress repository"
+msgstr ""
+
+#: inc/class-onboarding.php:116
+msgid "Elementor is installed and activated"
+msgstr ""
+
+#: inc/class-onboarding.php:117
+msgid "Failed to install and activate Elementor"
+msgstr ""
+
+#: inc/class-onboarding.php:123
+msgid "Enable Elementor container feature"
+msgstr ""
+
+#: inc/class-onboarding.php:124
+msgid "The latest Style Kits version works best with flexbox containers. We will enable the Containers feature in Elementor."
+msgstr ""
+
+#: inc/class-onboarding.php:125
+msgid "Elementor Container feature is active"
+msgstr ""
+
+#: inc/class-onboarding.php:126
+msgid "Failed to activate Elementor container experiment"
+msgstr ""
+
+#: inc/class-onboarding.php:132
+msgid "Disable Elementor default colors and fonts"
+msgstr ""
+
+#: inc/class-onboarding.php:133
+msgid "For Global Styles to work properly, Elementor default fonts and colors need to be disabled"
+msgstr ""
+
+#: inc/class-onboarding.php:134
+msgid "Elementor default colors and fonts are disabled"
+msgstr ""
+
+#: inc/class-onboarding.php:135
+msgid "Failed to disable Elementor default colors and fonts"
+msgstr ""
+
+#: inc/class-onboarding.php:149
+msgid "Install and activate Hello Elementor Theme"
+msgstr ""
+
+#: inc/class-onboarding.php:150
+msgid "Style Kits works best with Elementor Hello theme. This will replace your currently active theme"
+msgstr ""
+
+#: inc/class-onboarding.php:151
+msgid "Hello Elementor theme is installed and activated"
+msgstr ""
+
+#: inc/class-onboarding.php:152
+msgid "Failed to install and activate Hello Elementor"
+msgstr ""
+
+#: inc/class-onboarding.php:169
+msgid "Import a starter theme style preset"
+msgstr ""
+
+#: inc/class-onboarding.php:170
+msgid "Use a basic Style Kit as your starting point. This will replace your site’s default kit but you can always revert back to it later."
+msgstr ""
+
+#: inc/class-onboarding.php:171
+msgid "A theme style preset \"Style Kit: Base\" has been imported"
+msgstr ""
+
+#: inc/class-onboarding.php:172
+msgid "Failed to import a kit"
+msgstr ""
+
+#: inc/class-onboarding.php:230
+msgid "Docs"
+msgstr ""
+
+#: inc/class-onboarding.php:234
+msgid "Setup Elementor properly for a seamless Style Kits Experience."
+msgstr ""
+
+#. translators: %s: Link text
+#: inc/class-onboarding.php:234
+#: inc/elementor/class-ang-action.php:121
+#: inc/elementor/class-typography.php:1042
+#: inc/elementor/class-typography.php:1924
+#: inc/elementor/kit/Kits_List_Table.php:384
+#: inc/elementor/sections/background-color-classes.php:71
+#: inc/elementor/sections/background-color-classes.php:162
+#: inc/pro/elementor/sections/global-form.php:75
+#: inc/pro/elementor/sections/global-form.php:140
+#: inc/pro/elementor/sections/global-form.php:199
+#: inc/pro/settings/manage-sk-panels.php:57
+#: inc/pro/settings/role-manager.php:52
+#: inc/settings/class-settings-experiments.php:48
+#: inc/upgrade-functions.php:119
+#: client/stylekits/stylekits.js:224
+msgid "Learn more"
+msgstr ""
+
+#: inc/class-onboarding.php:235
+msgid "Looks like you have everything in place."
+msgstr ""
+
+#: inc/class-onboarding.php:236
+msgid "Some steps couldn’t be completed. You can try them again later with Restart wizard in Style Kits > Settings."
+msgstr ""
+
+#: inc/class-onboarding.php:295
+msgid "Skip wizard"
+msgstr ""
+
+#: inc/class-onboarding.php:298
+#: inc/elementor/kit/Kits_List_Table.php:361
+#: inc/elementor/kit/Kits_List_Table.php:398
+msgid "Apply"
+msgstr ""
+
+#: inc/class-onboarding.php:303
+msgid "Go to Library"
+msgstr ""
+
+#: inc/class-onboarding.php:304
+msgid "Open a new template"
+msgstr ""
+
+#: inc/class-onboarding.php:574
+msgid "Style Kit: Test Page"
+msgstr ""
+
+#: inc/class-onboarding.php:598
+msgid "Permission denied."
+msgstr ""
+
+#: inc/class-onboarding.php:610
+msgid "Oops, something went wrong at action: "
+msgstr ""
+
+#: inc/class-quick-edit.php:101
+#: inc/class-quick-edit.php:155
+#: inc/elementor/class-post-type.php:37
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:314
+msgid "Style Kit"
+msgstr ""
+
+#. translators: %s: date the cloud library was retired.
+#: inc/class-sunset.php:103
+#: inc/pro/class-legacy-pro.php:160
+msgid "The Style Kits cloud library was retired on %s."
+msgstr ""
+
+#. translators: %s: date the cloud library is retired.
+#: inc/class-sunset.php:110
+#: inc/pro/class-legacy-pro.php:164
+msgid "The Style Kits cloud library will be retired on %s."
+msgstr ""
+
+#: inc/class-sunset.php:122
+#: inc/pro/class-legacy-pro.php:174
+msgid "Your imported templates, blocks, patterns and Style Kits keep working."
+msgstr ""
+
+#: inc/class-sunset.php:125
+#: inc/pro/class-legacy-pro.php:177
+msgid "Until then you can keep importing templates, blocks, patterns and Style Kits. Anything you've already imported stays on your site and keeps working after that date."
+msgstr ""
+
+#: inc/Core/SVGs/Allow.php:95
+msgid "Unable to sanitize this file hence it wasn't uploaded!"
+msgstr ""
+
+#: inc/Core/SVGs/Allow.php:177
+msgid "Full Size"
+msgstr ""
+
+#: inc/Core/SVGs/Allow.php:178
+msgid "Thumbnail"
+msgstr ""
+
+#: inc/Core/SVGs/Allow.php:179
+#: inc/elementor/class-typography.php:309
+#: inc/elementor/class-typography.php:360
+#: inc/elementor/class-typography.php:697
+#: inc/elementor/class-typography.php:1180
+msgid "Medium"
+msgstr ""
+
+#: inc/Core/SVGs/Allow.php:180
+#: inc/elementor/class-typography.php:308
+#: inc/elementor/class-typography.php:359
+#: inc/elementor/class-typography.php:698
+#: inc/elementor/class-typography.php:1181
+msgid "Large"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:103
+msgid "This will clean-up all the values from the current Theme Style kit. If you need to revert, you can do so at the Revisions tab."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:104
+msgid "Are you sure?"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:105
+#: inc/elementor/class-typography.php:1119
+msgid "Clone Style Kit"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:106
+msgid "Save"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:107
+#: inc/elementor/kit/views/trash-kit-confirmation.php:23
+msgid "Cancel"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:108
+msgid "Style Kit name"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:109
+msgid "Insert Style Kit"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:110
+#: inc/elementor/class-ang-action.php:113
+msgid "Please select a Style Kit first."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:111
+msgid "— Select a Style Kit —"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:112
+msgid "Style Kit Updated."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:114
+msgid "Update Style Kit"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:115
+msgid "This action will update the Style Kit with the latest changes, and will affect all the pages that the style kit is used on. Do you wish to proceed?"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:116
+msgid "Meet Style Kits for Elementor"
+msgstr ""
+
+#. translators: %s: Link to Style Kits documentation.
+#: inc/elementor/class-ang-action.php:119
+msgid "Take control of your design in the macro level, with local or global settings for typography and spacing. %s."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:123
+msgid "View Styles"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:124
+#: inc/elementor/class-post-type.php:36
+#: inc/elementor/class-post-type.php:45
+#: inc/elementor/class-typography.php:667
+#: inc/elementor/class-typography.php:1030
+#: inc/elementor/kit/tabs/Theme_Style_Kits.php:46
+#: inc/pro/elementor/Elementor.php:54
+#: inc/register-settings.php:30
+msgid "Style Kits"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:125
+msgid "Export CSS"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:126
+msgid "Copy CSS"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:127
+msgid "CSS copied"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:128
+msgid "Style Kit Update Detected"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:129
+msgid "<p>The Style kit used by this page has been updated, click ‘Apply Changes’ to apply the latest changes.</p><p>Click Discard to keep your current page styles and detach the page from the Style Kit</p>"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:130
+msgid "Discard"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:131
+msgid "Apply Changes"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:132
+msgid "Ok, got it."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:133
+msgid "Go to Page Style"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:134
+msgid "This template offers global typography and spacing control, through the Page Style tab."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:135
+msgid "Typography, column gaps and more, are controlled layout-wide at Page Styles Panel, giving you the flexibility you need over the design of this template. You can save the styles and apply them to any other page. <a href=\"#\" target=\"_blank\">Learn More.</a>"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:136
+msgid "CSS Variables"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:137
+msgid "Remove Page ID from the CSS"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:138
+msgid "This will revert the color palette and the color labels to their defaults. You can undo this action from the revisions tab."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:139
+msgid "This will revert the global font labels & values to their defaults. You can undo this action from the revisions tab."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:140
+msgid "This will revert the container preset labels & values to their defaults. You can undo this action from the revisions tab."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:141
+msgid "This will revert the box shadow presets to their defaults. You can undo this action from the revisions tab."
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:142
+msgid "All good. The new Style Kit has been applied on this page!"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:143
+msgid "Switch Style Kit"
+msgstr ""
+
+#: inc/elementor/class-ang-action.php:144
+msgid "Back to Editor"
+msgstr ""
+
+#: inc/elementor/class-colors.php:243
+msgctxt "Section Title"
+msgid "Accent Colors"
+msgstr ""
+
+#. translators: %1$s: Link to documentation, %2$s: Link text.
+#: inc/elementor/class-colors.php:252
+msgid "Set the accent colors of your layout."
+msgstr ""
+
+#. translators: %1$s: Link to documentation, %2$s: Link text.
+#: inc/elementor/class-colors.php:252
+#: inc/elementor/class-typography.php:299
+#: inc/elementor/class-typography.php:350
+#: inc/elementor/class-typography.php:713
+#: inc/elementor/class-typography.php:766
+#: inc/elementor/class-typography.php:827
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:228
+msgid "Learn more."
+msgstr ""
+
+#: inc/elementor/class-colors.php:318
+msgid "The primary accent color applies on links, icons, and other elements. You can also define the text link color in the Typography panel."
+msgstr ""
+
+#: inc/elementor/class-colors.php:322
+msgid "Primary Accent"
+msgstr ""
+
+#: inc/elementor/class-colors.php:341
+msgid "The default button color. You can also define button colors under the Buttons panel, and individually for each button size under Buttons Sizes panel."
+msgstr ""
+
+#: inc/elementor/class-colors.php:345
+msgid "Secondary Accent"
+msgstr ""
+
+#: inc/elementor/class-colors.php:385
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:52
+#: inc/pro/settings/manage-sk-panels.php:73
+msgid "Style Kit Colors"
+msgstr ""
+
+#: inc/elementor/class-colors.php:395
+msgid "The Style Kit's color palette."
+msgstr ""
+
+#: inc/elementor/class-colors.php:396
+#: inc/elementor/class-typography.php:425
+#: inc/elementor/class-typography.php:1621
+#: inc/settings/class-settings-general.php:68
+#: inc/settings/class-settings-general.php:97
+#: inc/settings/class-settings-general.php:108
+msgid "Read more"
+msgstr ""
+
+#: inc/elementor/class-colors.php:412
+#: inc/elementor/class-typography.php:1637
+msgid "1-16"
+msgstr ""
+
+#: inc/elementor/class-colors.php:446
+msgid "Site background"
+msgstr ""
+
+#: inc/elementor/class-colors.php:451
+msgid "Light background"
+msgstr ""
+
+#: inc/elementor/class-colors.php:456
+#: inc/elementor/class-typography.php:1324
+msgid "Dark background"
+msgstr ""
+
+#: inc/elementor/class-colors.php:461
+msgid "Background 4"
+msgstr ""
+
+#: inc/elementor/class-colors.php:486
+msgid "Accent 1"
+msgstr ""
+
+#: inc/elementor/class-colors.php:491
+msgid "Accent 2"
+msgstr ""
+
+#: inc/elementor/class-colors.php:496
+msgid "Accent 3"
+msgstr ""
+
+#: inc/elementor/class-colors.php:501
+msgid "Accent 4"
+msgstr ""
+
+#: inc/elementor/class-colors.php:525
+msgid "Titles"
+msgstr ""
+
+#: inc/elementor/class-colors.php:530
+#: inc/elementor/class-typography.php:1819
+msgid "Normal text"
+msgstr ""
+
+#: inc/elementor/class-colors.php:535
+msgid "Secondary text"
+msgstr ""
+
+#: inc/elementor/class-colors.php:540
+msgid "Inverted text"
+msgstr ""
+
+#: inc/elementor/class-colors.php:564
+msgid "Border"
+msgstr ""
+
+#: inc/elementor/class-colors.php:569
+msgid "Color Style 14"
+msgstr ""
+
+#: inc/elementor/class-colors.php:574
+msgid "Color Style 15"
+msgstr ""
+
+#: inc/elementor/class-colors.php:579
+msgid "Color Style 16"
+msgstr ""
+
+#: inc/elementor/class-colors.php:608
+msgid "Reset labels & colors"
+msgstr ""
+
+#: inc/elementor/class-colors.php:610
+#: inc/elementor/class-typography.php:638
+#: inc/elementor/class-typography.php:1110
+#: inc/elementor/class-typography.php:1895
+#: inc/elementor/class-typography.php:2064
+#: inc/pro/elementor/sections/page-tools.php:33
+#: inc/pro/elementor/sections/page-tools.php:44
+msgid "Reset"
+msgstr ""
+
+#: inc/elementor/class-finder-shortcuts.php:34
+msgid "Style Kits for Elementor Shortcuts"
+msgstr ""
+
+#: inc/elementor/class-finder-shortcuts.php:47
+msgid "Templates Library"
+msgstr ""
+
+#: inc/elementor/class-finder-shortcuts.php:53
+#: inc/Plugin.php:222
+#: inc/register-settings.php:49
+msgid "Settings"
+msgstr ""
+
+#: inc/elementor/class-finder-shortcuts.php:59
+msgid "Theme Style Kits"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:38
+msgctxt "admin menu"
+msgid "Style Kits"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:39
+msgctxt "add new on admin bar"
+msgid "Style Kit"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:40
+msgctxt "book"
+msgid "Add New"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:41
+msgid "Add New Style Kit"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:42
+msgid "New Style Kit"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:43
+msgid "Edit Style Kit"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:44
+msgid "View Style Kit"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:46
+msgid "Search Style Kits"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:47
+msgid "Parent Style Kits:"
+msgstr ""
+
+#: inc/elementor/class-post-type.php:48
+msgid "No Style Kit found."
+msgstr ""
+
+#: inc/elementor/class-post-type.php:49
+msgid "No Style Kit found in Trash."
+msgstr ""
+
+#. translators: %s: Style kit title.
+#: inc/elementor/class-tools.php:172
+msgid "Style Kit: %s <span style=\"color:#5C32B6;\">&#9679;</span>"
+msgstr ""
+
+#: inc/elementor/class-tools.php:208
+msgid "Apply Global Style Kit"
+msgstr ""
+
+#: inc/elementor/class-typography.php:172
+msgid "Headings Typography"
+msgstr ""
+
+#: inc/elementor/class-typography.php:180
+msgid "These settings apply to all Headings in your layout. You can still override individual values at each element."
+msgstr ""
+
+#. translators: %s: Heading 1-6 type
+#: inc/elementor/class-typography.php:204
+msgid "Heading %s"
+msgstr ""
+
+#: inc/elementor/class-typography.php:232
+#: inc/elementor/class-typography.php:254
+msgid "Body Typography"
+msgstr ""
+
+#: inc/elementor/class-typography.php:240
+msgid "Recently Imported"
+msgstr ""
+
+#: inc/elementor/class-typography.php:275
+#: inc/pro/settings/manage-sk-panels.php:77
+msgid "Typographic Sizes"
+msgstr ""
+
+#: inc/elementor/class-typography.php:292
+msgid "Heading Sizes"
+msgstr ""
+
+#: inc/elementor/class-typography.php:299
+msgid "Edit the available sizes for the Heading Element."
+msgstr ""
+
+#: inc/elementor/class-typography.php:306
+#: inc/elementor/class-typography.php:357
+msgid "XXL"
+msgstr ""
+
+#: inc/elementor/class-typography.php:307
+#: inc/elementor/class-typography.php:358
+#: inc/elementor/class-typography.php:839
+#: inc/pro/elementor/sections/global-form.php:291
+msgid "XL"
+msgstr ""
+
+#: inc/elementor/class-typography.php:310
+#: inc/elementor/class-typography.php:361
+#: inc/elementor/class-typography.php:696
+#: inc/elementor/class-typography.php:1179
+msgid "Small"
+msgstr ""
+
+#: inc/elementor/class-typography.php:328
+msgid "Heading"
+msgstr ""
+
+#: inc/elementor/class-typography.php:343
+msgid "Text Sizes"
+msgstr ""
+
+#: inc/elementor/class-typography.php:350
+msgid "Edit the available sizes for the p, span, and div tags of the Heading Element."
+msgstr ""
+
+#: inc/elementor/class-typography.php:369
+msgid "Text"
+msgstr ""
+
+#: inc/elementor/class-typography.php:400
+#: inc/pro/settings/manage-sk-panels.php:80
+msgid "Container Spacing"
+msgstr ""
+
+#: inc/elementor/class-typography.php:410
+msgid "The default container padding is set in Elementor Theme Styles > Layout Settings > "
+msgstr ""
+
+#: inc/elementor/class-typography.php:412
+msgid "Container padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:424
+msgid "Create additional spacing presets."
+msgstr ""
+
+#: inc/elementor/class-typography.php:445
+msgid "No Padding Styles"
+msgstr ""
+
+#: inc/elementor/class-typography.php:462
+#: inc/elementor/class-typography.php:1936
+msgid "1-8"
+msgstr ""
+
+#: inc/elementor/class-typography.php:469
+msgid "XXL - Hero Section"
+msgstr ""
+
+#: inc/elementor/class-typography.php:497
+msgid "XL - Primary Section"
+msgstr ""
+
+#: inc/elementor/class-typography.php:525
+msgid "Large - Box"
+msgstr ""
+
+#: inc/elementor/class-typography.php:545
+msgid "Medium - Box"
+msgstr ""
+
+#: inc/elementor/class-typography.php:557
+msgid "Small - Box"
+msgstr ""
+
+#: inc/elementor/class-typography.php:569
+msgid "Padding 6"
+msgstr ""
+
+#: inc/elementor/class-typography.php:573
+msgid "Padding 7"
+msgstr ""
+
+#: inc/elementor/class-typography.php:577
+msgid "Padding 8"
+msgstr ""
+
+#: inc/elementor/class-typography.php:636
+msgid "Reset labels and values to default"
+msgstr ""
+
+#: inc/elementor/class-typography.php:665
+msgid "Create additional spacing presets in "
+msgstr ""
+
+#: inc/elementor/class-typography.php:694
+#: inc/elementor/class-typography.php:1176
+#: inc/elementor/class-typography.php:1247
+#: inc/settings/class-settings-experiments.php:35
+#: client/popups/ImportTemplate.js:102
+msgid "Default"
+msgstr ""
+
+#: inc/elementor/class-typography.php:695
+#: inc/elementor/class-typography.php:1178
+#: inc/pro/elementor/sections/global-form.php:355
+msgid "Normal"
+msgstr ""
+
+#: inc/elementor/class-typography.php:699
+#: inc/elementor/class-typography.php:1182
+msgid "Extra Large"
+msgstr ""
+
+#: inc/elementor/class-typography.php:705
+#: inc/elementor/class-typography.php:1170
+msgid "Outer Section Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:713
+msgid "Add padding to the outer sections of your layouts by using these controls."
+msgstr ""
+
+#: inc/elementor/class-typography.php:748
+msgid "Default Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:749
+msgid "Narrow Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:750
+msgid "Extended Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:751
+msgid "Wide Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:752
+msgid "Wider Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:758
+msgid "Column Gaps"
+msgstr ""
+
+#: inc/elementor/class-typography.php:766
+msgid "Column Gap presets add padding to the columns of a section."
+msgstr ""
+
+#: inc/elementor/class-typography.php:792
+msgid "Space Between Widgets"
+msgstr ""
+
+#: inc/elementor/class-typography.php:793
+msgid "Sets the default space between widgets, overrides the default value set in Elementor > Style > Space Between Widgets."
+msgstr ""
+
+#: inc/elementor/class-typography.php:815
+#: inc/pro/settings/manage-sk-panels.php:76
+msgid "Button Sizes"
+msgstr ""
+
+#: inc/elementor/class-typography.php:825
+msgid "Define the default styles for every button size."
+msgstr ""
+
+#: inc/elementor/class-typography.php:835
+#: inc/pro/elementor/sections/global-form.php:287
+msgid "XS"
+msgstr ""
+
+#: inc/elementor/class-typography.php:836
+#: inc/pro/elementor/sections/global-form.php:288
+msgid "S"
+msgstr ""
+
+#: inc/elementor/class-typography.php:837
+#: inc/pro/elementor/sections/global-form.php:289
+msgid "M"
+msgstr ""
+
+#: inc/elementor/class-typography.php:838
+#: inc/pro/elementor/sections/global-form.php:290
+msgid "L"
+msgstr ""
+
+#: inc/elementor/class-typography.php:851
+#: inc/pro/elementor/sections/global-form.php:345
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:583
+msgid "Typography"
+msgstr ""
+
+#: inc/elementor/class-typography.php:868
+msgid "Normal Styling"
+msgstr ""
+
+#: inc/elementor/class-typography.php:876
+#: inc/elementor/class-typography.php:935
+#: inc/elementor/sections/background-color-classes.php:95
+#: inc/elementor/sections/background-color-classes.php:186
+#: inc/pro/elementor/sections/background-color-classes.php:70
+#: inc/pro/elementor/sections/global-form.php:409
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:649
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:849
+msgid "Text Color"
+msgstr ""
+
+#: inc/elementor/class-typography.php:887
+#: inc/elementor/class-typography.php:946
+#: inc/elementor/sections/background-color-classes.php:80
+#: inc/elementor/sections/background-color-classes.php:171
+#: inc/pro/elementor/sections/background-color-classes.php:56
+#: inc/pro/elementor/sections/global-form.php:420
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:487
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:535
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:661
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:861
+msgid "Background Color"
+msgstr ""
+
+#: inc/elementor/class-typography.php:914
+#: inc/elementor/class-typography.php:973
+#: inc/pro/elementor/sections/global-form.php:447
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:455
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:718
+msgid "Border Radius"
+msgstr ""
+
+#: inc/elementor/class-typography.php:927
+msgid "Hover Styling"
+msgstr ""
+
+#: inc/elementor/class-typography.php:986
+#: inc/pro/elementor/sections/global-form.php:324
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:363
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:673
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:873
+msgid "Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1041
+msgid "Select a different Style Kit to be applied on this page. The page will reload after your selection."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1052
+msgid "Select Style Kit"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1052
+msgid "This will override your site's Global Style Kit for this page."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1065
+msgid "Page Style Kit"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1078
+msgid "Set your Global Style Kit here"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1099
+#: inc/pro/settings/manage-sk-panels.php:81
+msgid "Manage Style Kit"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1104
+msgid "This will reset the Theme Style Kit and clean up any values."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1108
+msgid "Reset Theme Style Kit"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1115
+msgid "Save the current styles as a different Theme Style Kit. You can then apply it on other pages, or globally."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1121
+msgid "Clone"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1129
+msgid "Export Theme Style Kit CSS"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1131
+msgid "Export"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1177
+#: inc/elementor/class-typography.php:1248
+msgid "No Padding"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1290
+msgid "Spacing Preset"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1291
+#: inc/elementor/class-typography.php:2164
+#: inc/elementor/class-typography.php:2205
+#: inc/elementor/class-typography.php:2291
+#: inc/elementor/class-typography.php:2332
+#: inc/elementor/class-typography.php:2380
+#: inc/elementor/class-typography.php:2448
+#: inc/elementor/class-typography.php:2488
+msgid "Edit in Style Kits"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1322
+#: inc/elementor/class-typography.php:2078
+#: inc/elementor/kit/Kits_List_Table.php:106
+msgid "None"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1323
+#: inc/elementor/tags/class-light-background.php:14
+msgid "Light Background"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1325
+msgid "Accent Background"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1331
+msgid "Background presets"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1558
+msgid "Headings"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1567
+#: inc/elementor/sections/background-color-classes.php:138
+#: inc/elementor/sections/background-color-classes.php:230
+#: inc/pro/elementor/sections/background-color-classes.php:85
+msgid "Headings Color"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1580
+msgid "Headings Font"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1591
+msgid "You can set individual heading font and colors below."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1610
+#: inc/pro/settings/manage-sk-panels.php:74
+msgid "Style Kit Fonts"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1620
+msgid "The Style Kit's typographic styles."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1712
+msgid "Display title"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1721
+msgid "Title 1"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1730
+msgid "Title 2"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1739
+msgid "Title 3"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1748
+msgid "Title 4"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1757
+msgid "Title 5"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1766
+msgid "Title 6"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1775
+msgid "Overline / Subheader"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1801
+msgid "Display text"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1810
+msgid "Large text"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1828
+msgid "Small text"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1837
+msgid "Caption"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1846
+msgid "Button text"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1855
+msgid "Form label"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1864
+msgid "Font Style 16"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1893
+msgid "Reset labels & fonts"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1913
+#: inc/pro/settings/manage-sk-panels.php:79
+msgid "Shadows"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1923
+msgid "Add global shadow presets by using these controls."
+msgstr ""
+
+#: inc/elementor/class-typography.php:1943
+msgid "Shadow 1"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1947
+msgid "Shadow 2"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1959
+msgid "Shadow 3"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1971
+msgid "Shadow 4"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1983
+msgid "Shadow 5"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1995
+msgid "Shadow 6"
+msgstr ""
+
+#: inc/elementor/class-typography.php:1999
+msgid "Shadow 7"
+msgstr ""
+
+#: inc/elementor/class-typography.php:2003
+msgid "Shadow 8"
+msgstr ""
+
+#: inc/elementor/class-typography.php:2062
+msgid "Reset to default"
+msgstr ""
+
+#: inc/elementor/class-typography.php:2149
+#: inc/elementor/class-typography.php:2190
+#: inc/elementor/class-typography.php:2240
+#: inc/elementor/class-typography.php:2276
+#: inc/elementor/class-typography.php:2317
+#: inc/elementor/class-typography.php:2365
+#: inc/elementor/class-typography.php:2406
+msgid "Box Shadow Preset"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:68
+msgid "No Kits found."
+msgstr ""
+
+#. translators: %s: Human-readable time difference.
+#: inc/elementor/kit/Kits_List_Table.php:88
+msgid "%s ago"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:93
+msgid "Published"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:104
+msgid "Entire Site"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:123
+msgid "Title"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:124
+msgid "Instances"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:125
+msgid "Author"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:126
+msgid "Date"
+msgstr ""
+
+#. translators: %s: Kit Title
+#: inc/elementor/kit/Kits_List_Table.php:140
+msgid "%s (Edit)"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:148
+msgid "Draft"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:153
+#: inc/elementor/kit/Kits_List_Table.php:387
+msgid "Global Style Kit"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:164
+msgid "Edit"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:170
+msgid "Trash"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:171
+msgid "Export Theme Style Kit"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:268
+msgid "Move to Trash"
+msgstr ""
+
+#. translators: %s: Number of posts.
+#: inc/elementor/kit/Kits_List_Table.php:286
+msgctxt "posts"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/elementor/kit/Kits_List_Table.php:367
+#: inc/register-settings.php:57
+#: inc/register-settings.php:58
+#: inc/settings/class-settings-general.php:85
+#: client/stylekits/stylekits.js:222
+msgid "Local Style Kits"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:373
+msgid "Choose an Elementor template JSON file or a .zip archive of Elementor templates, and add them to the list of templates available in your library."
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:380
+msgid "Import Now"
+msgstr ""
+
+#: inc/elementor/kit/Kits_List_Table.php:384
+msgid "A list of all the imported and custom Style Kits. A global Style Kit is the one that applies globally on your site. You can set a Global Style Kit below."
+msgstr ""
+
+#: inc/elementor/kit/Manager.php:707
+#: inc/elementor/kit/Manager.php:715
+msgid "Error occured while requesting Style Kit data."
+msgstr ""
+
+#: inc/elementor/kit/Manager.php:747
+msgid "Style Kit imported"
+msgstr ""
+
+#: inc/elementor/kit/Manager.php:819
+msgid "All good! The Style Kit has been set as Global."
+msgstr ""
+
+#: inc/elementor/kit/Manager.php:821
+msgid "View site"
+msgstr ""
+
+#: inc/elementor/kit/views/trash-kit-confirmation.php:12
+msgid "Are you sure you want to delete this Style Kit?"
+msgstr ""
+
+#: inc/elementor/kit/views/trash-kit-confirmation.php:16
+msgid "By removing this template you will delete the entire Style Kit, and all the related global style settings."
+msgstr ""
+
+#: inc/elementor/kit/views/trash-kit-confirmation.php:41
+msgid "Delete Style Kit"
+msgstr ""
+
+#: inc/elementor/sections/background-color-classes.php:52
+msgctxt "Section Title"
+msgid "Background Color Classes"
+msgstr ""
+
+#: inc/elementor/sections/background-color-classes.php:61
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:96
+msgid "Light"
+msgstr ""
+
+#: inc/elementor/sections/background-color-classes.php:70
+msgid "Add the class <strong>sk-light-bg</strong> to a section or column to apply these colors."
+msgstr ""
+
+#: inc/elementor/sections/background-color-classes.php:152
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:97
+msgid "Dark"
+msgstr ""
+
+#: inc/elementor/sections/background-color-classes.php:161
+msgid "Add the class <strong>sk-dark-bg</strong> to a section or column to apply these colors."
+msgstr ""
+
+#: inc/elementor/tags/class-dark-background.php:14
+msgid "Dark Background"
+msgstr ""
+
+#: inc/Featuresets/rollback/class-init.php:66
+msgid "Sorry, you are not allowed to rollback Style Kits plugin for this site."
+msgstr ""
+
+#: inc/Featuresets/rollback/class-init.php:74
+msgid "Error occurred, the version selected is invalid. Try selecting different version."
+msgstr ""
+
+#: inc/Featuresets/rollback/class-init.php:93
+#: inc/Featuresets/rollback/class-rollbacker.php:151
+msgid "Rollback to Previous Version"
+msgstr ""
+
+#: inc/Featuresets/rollback/class-rollback-downgrader-skin.php:31
+msgid "Rolling back plugin…"
+msgstr ""
+
+#: inc/Featuresets/rollback/class-rollback-downgrader-skin.php:73
+msgid "Rollback failed during installation."
+msgstr ""
+
+#: inc/Featuresets/rollback/class-rollback-downgrader-skin.php:84
+msgid "Rollback complete. The plugin files have been restored."
+msgstr ""
+
+#: inc/Featuresets/rollback/class-rollback-downgrader-skin.php:89
+msgid "Go to Plugins page"
+msgstr ""
+
+#: inc/pro/class-legacy-pro.php:145
+msgid "Style Kits Pro has been deactivated."
+msgstr ""
+
+#: inc/pro/class-legacy-pro.php:146
+msgid "All of its features are now part of Style Kits, so you can safely delete the Pro plugin."
+msgstr ""
+
+#: inc/pro/elementor/Elementor.php:78
+msgid "This action will reset inline styles on all elements, including widgets, sections, and columns."
+msgstr ""
+
+#: inc/pro/elementor/Elementor.php:79
+msgid "This action will reset colors and typography customizations on all elements."
+msgstr ""
+
+#: inc/pro/elementor/Elementor.php:80
+msgid "Reset Colors and Typography"
+msgstr ""
+
+#: inc/pro/elementor/sections/background-color-classes.php:41
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:98
+msgid "Accent"
+msgstr ""
+
+#: inc/pro/elementor/sections/background-color-classes.php:48
+msgid "Add the class <strong>sk-accent-bg</strong> to a section or column to apply these colors."
+msgstr ""
+
+#: inc/pro/elementor/sections/custom-container-spacing.php:93
+msgid "Custom Presets (Deprecated)"
+msgstr ""
+
+#: inc/pro/elementor/sections/custom-container-spacing.php:125
+#: inc/pro/elementor/sections/global-shadows.php:63
+msgid "9-16"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/custom-container-spacing.php:134
+#: inc/pro/elementor/sections/custom-container-spacing.php:169
+msgid "Padding %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/custom-container-spacing.php:160
+#: inc/pro/elementor/sections/global-shadows.php:101
+msgid "17-24"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-colors.php:45
+#: inc/pro/elementor/sections/global-fonts.php:45
+msgid "17-32"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/global-colors.php:55
+#: inc/pro/elementor/sections/global-colors.php:85
+#: inc/pro/elementor/sections/global-colors.php:122
+#: inc/pro/elementor/sections/global-colors.php:152
+msgid "Color Style %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-colors.php:112
+#: inc/pro/elementor/sections/global-fonts.php:109
+msgid "33-48"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/global-fonts.php:55
+#: inc/pro/elementor/sections/global-fonts.php:83
+#: inc/pro/elementor/sections/global-fonts.php:119
+#: inc/pro/elementor/sections/global-fonts.php:147
+msgid "Font Style %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:54
+#: inc/pro/settings/manage-sk-panels.php:78
+msgid "Elementor Forms"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:64
+msgid "Gaps"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:74
+#: inc/pro/elementor/sections/global-form.php:139
+#: inc/pro/elementor/sections/global-form.php:198
+msgid "These controls apply globally, and are not specific to input sizes."
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:84
+msgid "Columns Gap"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:105
+msgid "Rows Gap"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:129
+msgid "Labels"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:149
+msgid "Spacing"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:174
+msgid "Mark Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:188
+msgid "Messages"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:219
+msgid "Success Message Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:230
+msgid "Error Message Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:241
+msgid "Inline Message Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:271
+msgid "Field Sizes"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:282
+msgid "Customize the styling of each of the five form field size presets."
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:338
+msgid "Fields"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:366
+msgid "Focus"
+msgstr ""
+
+#: inc/pro/elementor/sections/global-form.php:376
+msgid "Transition Duration"
+msgstr ""
+
+#. translators: %d: style key.
+#: inc/pro/elementor/sections/global-shadows.php:74
+#: inc/pro/elementor/sections/global-shadows.php:112
+msgid "Shadow %d"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:23
+msgid "Layout Tools"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:31
+msgid "Reset All Styles"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:34
+msgid "This will reset customs styles from each element on the page."
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:42
+msgid "Reset Color And Typography"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:46
+msgid "All elements styles with Color and Typography will be removed."
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:54
+msgid "Highlight Elements with Classes"
+msgstr ""
+
+#: inc/pro/elementor/sections/page-tools.php:62
+msgid "Highlight Elements with Custom CSS"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:51
+msgctxt "Section Title"
+msgid "Shortcuts"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:59
+msgid "Keyboard shortcuts for helper functions."
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:68
+msgid "Custom Classes"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:76
+msgid "CMD/CTRL + SHIFT + 2"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:85
+#: inc/pro/elementor/sections/shortcuts.php:126
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:511
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:559
+msgid "Border Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:97
+msgid "Class Labels Color"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:109
+msgid "Custom CSS"
+msgstr ""
+
+#: inc/pro/elementor/sections/shortcuts.php:117
+msgid "CMD/CTRL + SHIFT + 1"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:87
+msgid "Accent Colors"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:89
+msgid "Primary"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:90
+msgid "Secondary"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:94
+msgid "Background Colors"
+msgstr ""
+
+#: inc/pro/elementor/tags/Kit_Colors_Tag.php:106
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:750
+msgid "Color"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:181
+msgid "SK - Style Switcher"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:219
+msgid "Switcher"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:226
+msgid "Switcher Style"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:228
+msgid "The Toggle switcher would allow you to switch between two Style Kits. Useful for Dark / Night mode."
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:232
+msgid "Dropdown"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:240
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:267
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:301
+msgid "Icon"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:257
+msgid "Toggle A - Default"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:280
+msgid "Please note!"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:280
+msgid "Toggle A uses active Style Kit by default. You may choose a different Kit in Toggle B."
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:291
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:524
+msgid "Toggle B"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:326
+msgid "Style Kits Dropdown"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:336
+msgid "Select Style Kits to display in dropdown"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:352
+msgid "Toggle Container"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:382
+msgid "Icon Size"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:420
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:783
+msgid "Alignment"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:424
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:896
+msgid "Left"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:428
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:900
+msgid "Center"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:432
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:904
+msgid "Right"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:476
+msgid "Toggle A"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:499
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:547
+msgid "Icon Color"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:572
+msgid "Dropdown Style"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:592
+msgid "Width"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:596
+msgid "Full Width"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:597
+msgid "Inline"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:598
+msgid "Custom"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:612
+msgid "Custom Width"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:739
+msgid "Dropdown Icon"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:766
+msgid "Size"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:787
+msgid "Top"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:791
+msgid "Middle"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:795
+msgid "Bottom"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:814
+msgid "Rotate"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:838
+msgid "Dropdown List"
+msgstr ""
+
+#: inc/pro/elementor/widgets/kit-switcher/kit-switcher.php:892
+msgid "Position"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:37
+msgid "Deactivate SK Panels"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:53
+msgid "Deactivate Style Kits panels"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:56
+msgid "Below you can manage the visibility of each Style Kits panel individually. Any existing values in a disabled Style Kit panel will lose its values."
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:75
+msgid "Background Color Classes"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:83
+msgid "Column Gaps (Legacy)"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:84
+msgid "Outer Section Padding (Legacy)"
+msgstr ""
+
+#: inc/pro/settings/manage-sk-panels.php:85
+msgid "Accent Colors (Legacy)"
+msgstr ""
+
+#. translators: 1: opening link tag to the User Roles tab, 2: closing link tag.
+#: inc/pro/settings/manage-sk-panels.php:95
+msgid "If you are looking to hide Style Kits for your clients, you can also make use of the %1$sUser Roles Management%2$s."
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:29
+#: inc/pro/settings/role-manager.php:72
+#: inc/pro/settings/role-manager.php:100
+msgid "User Roles"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:48
+msgid "User Roles Management"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:51
+msgid "Disable Style Kits  functionality for specific user roles."
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:59
+msgid "WordPress Admin Dashboard"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:66
+msgid "Selected user roles will not be able to import templates from the wp-admin Dashboard, or find any reference to Style Kits."
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:87
+msgid "Elementor Editor"
+msgstr ""
+
+#: inc/pro/settings/role-manager.php:94
+msgid "Selected user roles will not be able to import templates from Elementor editor or have access to Style Kits settings and controls."
+msgstr ""
+
+#: inc/pro/settings/role-rest-access.php:77
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: inc/register-settings.php:40
+msgid "Style Kits Library"
+msgstr ""
+
+#: inc/register-settings.php:41
+msgid "Library"
+msgstr ""
+
+#: inc/register-settings.php:48
+#: inc/settings/views/html-admin-settings.php:21
+msgid "Style Kits Settings"
+msgstr ""
+
+#: inc/settings/class-settings-experiments.php:23
+msgid "Experiments"
+msgstr ""
+
+#: inc/settings/class-settings-experiments.php:36
+msgid "Active"
+msgstr ""
+
+#: inc/settings/class-settings-experiments.php:37
+msgid "Inactive"
+msgstr ""
+
+#: inc/settings/class-settings-experiments.php:44
+msgid "Style Kits Experiments"
+msgstr ""
+
+#. translators: %s: Style Kits Experiments Documentation link
+#: inc/settings/class-settings-experiments.php:47
+msgid "Below you can activate experimental features for Style Kits and Style Kits Pro. We suggest you to turn on backups while using these experiments. %s about how this works."
+msgstr ""
+
+#: inc/settings/class-settings-experiments.php:54
+msgid "Container-based Library"
+msgstr ""
+
+#: inc/settings/class-settings-experiments.php:55
+msgid "Get access to the container-based library of Patterns. You need to have the Containers Feature activated in Elementor, to test the new library."
+msgstr ""
+
+#: inc/settings/class-settings-extensions.php:25
+msgid "Extensions"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:25
+#: inc/settings/class-settings-general.php:37
+msgid "General"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:64
+msgctxt "settings title"
+msgid "Template import method"
+msgstr ""
+
+#. translators: %s: Global Style Kit Documentation link
+#: inc/settings/class-settings-general.php:67
+msgid "Always import templates using the Global Style Kit. %s"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:81
+msgctxt "settings title"
+msgid "Global Style Kit"
+msgstr ""
+
+#. translators: %s: Local Style Kits page link
+#: inc/settings/class-settings-general.php:84
+msgid "This option is now in %s page."
+msgstr ""
+
+#: inc/settings/class-settings-general.php:93
+msgctxt "settings title"
+msgid "Enable SVG Uploads"
+msgstr ""
+
+#. translators: %s: Global Style Kit Documentation link
+#: inc/settings/class-settings-general.php:96
+msgid "Helps importing SVGs in templates. %s"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:104
+msgctxt "settings title"
+msgid "Hide legacy features"
+msgstr ""
+
+#. translators: %s: Legacy features Documentation link
+#: inc/settings/class-settings-general.php:107
+msgid "Hide legacy features from the Style Kit panel. %s"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:115
+msgctxt "settings title"
+msgid "Setup"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:116
+msgid "Trigger the setup wizard manually"
+msgstr ""
+
+#: inc/settings/class-settings-general.php:120
+msgid "Restart wizard"
+msgstr ""
+
+#: inc/settings/class-settings-misc.php:23
+msgid "Misc"
+msgstr ""
+
+#: inc/settings/class-settings-misc.php:42
+msgid "Show Global Kit Data"
+msgstr ""
+
+#: inc/settings/class-settings-misc.php:45
+msgid "Global Colors and Fonts that belong to the Global Style Kit will still be available when working with other Style Kits."
+msgstr ""
+
+#: inc/settings/class-settings-misc.php:46
+msgid "More Info"
+msgstr ""
+
+#: inc/settings/class-settings-misc.php:54
+msgid "Remove Data on Uninstall"
+msgstr ""
+
+#: inc/settings/class-settings-misc.php:55
+msgid "Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed."
+msgstr ""
+
+#: inc/settings/class-settings-version-control.php:25
+msgid "Version Control"
+msgstr ""
+
+#: inc/settings/class-settings-version-control.php:42
+msgid "Rollback Versions"
+msgstr ""
+
+#: inc/settings/class-settings-version-control.php:43
+msgid "If you are having issues with current version of Style Kits for Elementor, you can rollback to a previous stable version."
+msgstr ""
+
+#: inc/settings/class-settings-version-control.php:48
+msgid "Rollback Style Kits"
+msgstr ""
+
+#: inc/settings/class-settings-version-control.php:60
+msgid "Reinstall this version"
+msgstr ""
+
+#: inc/settings/views/html-admin-settings.php:50
+msgid "Save changes"
+msgstr ""
+
+#: inc/settings/views/html-admin-sidebar.php:36
+msgid "Looking for help or have a feature request?"
+msgstr ""
+
+#: inc/settings/views/html-admin-sidebar.php:39
+msgid "Create a Support Request"
+msgstr ""
+
+#: inc/settings/views/html-admin-sidebar.php:40
+msgid "Visit Documentation"
+msgstr ""
+
+#: inc/upgrade-functions.php:90
+msgid "Welcome to Style Kits 1.9.5. This version includes a brand new container-based pattern library, and a lot of other improvements."
+msgstr ""
+
+#: inc/upgrade-functions.php:92
+msgid "See what’s new."
+msgstr ""
+
+#: inc/upgrade-functions.php:117
+msgid "The New version of Style Kits introduces a setup wizard. You can trigger it at any time under Style Kits Settings."
+msgstr ""
+
+#. translators: Global Style Kit post title.
+#: inc/Utils.php:138
+msgid "Global: %s"
+msgstr ""
+
+#: assets/js/app/index.js:1
+#: client/api.js:196
+msgid "Template"
+msgstr ""
+
+#: assets/js/app/index.js:1
+#: client/api.js:199
+msgid "Block"
+msgstr ""
+
+#: assets/js/app/index.js:1
+#: client/api.js:207
+msgid "Add Style Kits"
+msgstr ""
+
+#: client/blocks/BlockList.js:283
+msgid "The %s has been imported and is now available in the"
+msgstr ""
+
+#: client/blocks/BlockList.js:294
+msgid "Elementor %s library"
+msgstr ""
+
+#: client/blocks/BlockList.js:308
+msgid "Ok, thanks"
+msgstr ""
+
+#: client/blocks/BlockList.js:320
+msgid "No patterns found"
+msgstr ""
+
+#: client/blocks/BlockList.js:320
+msgid "No blocks found"
+msgstr ""
+
+#: client/blocks/BlockList.js:324
+msgid "Loading Patterns..."
+msgstr ""
+
+#: client/blocks/BlockList.js:324
+msgid "Loading Blocks..."
+msgstr ""
+
+#: client/blocks/BlockList.js:369
+#: client/stylekits/stylekits.js:270
+#: client/stylekits/stylekits.js:325
+#: client/Template.js:28
+msgid "Import"
+msgstr ""
+
+#: client/blocks/Sidebar.js:208
+msgid "Search Patterns"
+msgstr ""
+
+#: client/blocks/Sidebar.js:208
+msgid "Search Blocks"
+msgstr ""
+
+#: client/collection/Collection.js:112
+msgid "View Templates"
+msgstr ""
+
+#: client/filters.js:27
+msgid "All template types"
+msgstr ""
+
+#: client/filters.js:32
+msgid "Newest first"
+msgstr ""
+
+#: client/filters.js:33
+msgid "Popular"
+msgstr ""
+
+#: client/filters.js:44
+msgid "Template Kit"
+msgstr ""
+
+#: client/filters.js:54
+msgid "Back to all Kits"
+msgstr ""
+
+#: client/filters.js:68
+msgid "Back to all"
+msgstr ""
+
+#: client/filters.js:69
+msgid "Favorites"
+msgstr ""
+
+#: client/filters.js:111
+msgid "Search templates..."
+msgstr ""
+
+#: client/Modal.js:83
+msgid "Exit preview"
+msgstr ""
+
+#: client/Modal.js:88
+#: client/modal/Preview.js:92
+msgid "Open in new tab"
+msgstr ""
+
+#: client/Modal.js:93
+#: client/modal/Preview.js:97
+msgid "Import Template"
+msgstr ""
+
+#: client/modal/Preview.js:87
+msgid "Back to Library"
+msgstr ""
+
+#: client/modal/Preview.js:103
+msgid "Loading icon"
+msgstr ""
+
+#: client/Nav.js:6
+msgid "Patterns"
+msgstr ""
+
+#: client/Nav.js:6
+msgid "Blocks"
+msgstr ""
+
+#: client/Nav.js:7
+msgid "Templates"
+msgstr ""
+
+#: client/Nav.js:9
+msgid "Styles"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:74
+msgid "Import template"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:98
+msgid "Global"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:106
+msgid "Installed"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:133
+msgid "Learn more about this in %s."
+msgstr ""
+
+#: client/popups/ImportTemplate.js:136
+msgid "Style Kits Docs"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:154
+msgid "The Global Style Kit will be applied on this template"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:155
+msgid "Choose a Theme Style Kit to apply on the page."
+msgstr ""
+
+#. translators: 1: Global Style Kit label
+#: client/popups/ImportTemplate.js:160
+msgid "%1$s"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:163
+msgid "The original Style Kit is pre-selected for you."
+msgstr ""
+
+#: client/popups/ImportTemplate.js:171
+msgid "Choose a Style Kit..."
+msgstr ""
+
+#: client/popups/ImportTemplate.js:182
+msgid "You can change the default import method at the "
+msgstr ""
+
+#: client/popups/ImportTemplate.js:183
+#: client/popups/ImportTemplate.js:189
+msgid "Settings Page"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:188
+msgid "You can manage and set a Global Style Kit at the "
+msgstr ""
+
+#: client/popups/ImportTemplate.js:203
+msgid "Import the template in the current page."
+msgstr ""
+
+#: client/popups/ImportTemplate.js:221
+msgid "Import to current page"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:232
+msgid "Import this template to your library to make it available in your Elementor "
+msgstr ""
+
+#: client/popups/ImportTemplate.js:233
+msgid "Saved Templates"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:234
+msgid " list for future use."
+msgstr ""
+
+#: client/popups/ImportTemplate.js:254
+msgid "Import to Library"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:263
+msgid "Import to a new page"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:264
+msgid "Create a new page from this template to make it available as a draft page in your Pages list."
+msgstr ""
+
+#: client/popups/ImportTemplate.js:268
+msgid "Enter a Page Name"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:283
+msgid "Import to page"
+msgstr ""
+
+#: client/popups/ImportTemplate.js:296
+msgid "All done! The template has been imported."
+msgstr ""
+
+#: client/stylekits/stylekits.js:126
+msgid "%s <span class=\"footer-text\">in WordPress dashboard.</span>"
+msgstr ""
+
+#: client/stylekits/stylekits.js:129
+msgid "Manage your Style Kits"
+msgstr ""
+
+#: client/stylekits/stylekits.js:205
+msgid " Imported!"
+msgstr ""
+
+#: client/stylekits/stylekits.js:222
+msgid "Style Kits are ready-made configurations of theme styles. When you import a Style Kit, it will be available in the"
+msgstr ""
+
+#: client/stylekits/stylekits.js:222
+msgid "page"
+msgstr ""
+
+#: client/stylekits/stylekits.js:223
+msgid "You will then be able apply it globally, or on any page."
+msgstr ""
+
+#: client/stylekits/stylekits.js:234
+msgid "Import Style Kit"
+msgstr ""
+
+#: client/stylekits/stylekits.js:262
+#: client/Template.js:25
+msgid "Preview"
+msgstr ""
+
+#: client/stylekits/stylekits.js:295
+msgid "A Style Kit named "
+msgstr ""
+
+#: client/stylekits/stylekits.js:295
+msgid " already exists in your website. To import it again please use a different name."
+msgstr ""
+
+#: client/stylekits/stylekits.js:299
+msgid "Please try a different as a Style Kit with same name already exists."
+msgstr ""
+
+#: client/stylekits/stylekits.js:303
+msgid "Enter a Style Kit Name"
+msgstr ""
+
+#: client/stylekits/stylekits.js:337
+msgid " has been successfully imported. You can now find it in the "
+msgstr ""
+
+#: client/stylekits/stylekits.js:351
+msgid "Stay on this page"
+msgstr ""
+
+#: client/stylekits/stylekits.js:367
+msgid "View local Style Kits"
+msgstr ""
+
+#: client/stylekits/stylekits.js:377
+msgid "Importing "
+msgstr ""
+
+#: client/Synchronization.js:23
+msgid "Library is now synced"
+msgstr ""
+
+#: client/Synchronization.js:24
+msgid "Something is not right, please try again."
+msgstr ""
+
+#: client/Synchronization.js:28
+msgid "Syncing..."
+msgstr ""
+
+#: client/Synchronization.js:29
+msgid "Sync Library"
+msgstr ""
+
+#: client/Synchronization.js:38
+msgid "Close"
+msgstr ""
+
+#: client/Templates.js:268
+msgid "This template requires an updated version, please update your plugin to latest version."
+msgstr ""

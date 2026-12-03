@@ -10,7 +10,6 @@ namespace Elementor\TemplateLibrary;
 use Analog\API\Remote;
 use Analog\Formatter;
 use Analog\Plugin;
-use Elementor\TemplateLibrary\Classes\Images;
 use Analog\Utils;
 
 /**
@@ -43,7 +42,7 @@ class Analog_Importer extends Source_Remote {
 	 */
 	public function get_data( array $args, $context = 'display', $data = false ) {
 		if ( ! $data ) {
-			$data = Remote::get_instance()->get_template_content( $args['template_id'], $args['license'], $args['method'], $args['site_id'] );
+			$data = Remote::get_instance()->get_template_content( $args['template_id'], '', $args['method'], $args['site_id'] );
 		}
 
 		if ( is_wp_error( $data ) ) {

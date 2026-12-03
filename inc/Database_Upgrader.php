@@ -7,6 +7,11 @@
 
 namespace Analog;
 
+use Analog\API\Remote;
+use Analog\Elementor\Kit\Manager;
+use Elementor\Core\Base\Document;
+use Elementor\TemplateLibrary\Source_Local;
+
 /**
  * Class Database_Upgrader
  */
@@ -35,6 +40,14 @@ class Database_Upgrader {
 		$routines = array(
 			'1.7.0' => 'upgrade_1_7',
 			'1.7.2' => 'upgrade_1_7_2',
+			'2.0.0' => 'upgrade_2_0',
+			'2.0.5' => 'upgrade_2_0_5',
+			'2.0.6' => 'upgrade_2_0_6',
+			'2.1.0' => 'upgrade_2_1',
+			'2.2.1' => 'upgrade_2_2_1',
+			'2.3.2' => 'upgrade_2_3_2',
+			'2.7.0' => 'upgrade_2_7',
+			'2.8.0' => 'upgrade_2_8',
 		);
 
 		$version = get_option( self::OPTION, '0.0.0' );
@@ -103,5 +116,153 @@ class Database_Upgrader {
 	 */
 	protected function upgrade_1_7_2() {
 		delete_transient( 'analog_get_kits' );
+	}
+
+	/**
+	 * Set hidden legacy features to false.
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_0() {
+		$options = Options::get_instance();
+
+		if ( ! $options->has( 'hide_legacy_features' ) ) {
+			$options->set( 'hide_legacy_features', true );
+		}
+	}
+
+	/**
+	 * Set `active_breakpoints` if not set already in kits.
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_0_5() {
+		// Settings to migrate.
+		$migration_keys = array(
+			'active_breakpoints',
+		);
+
+		$all_kits = \Analog\Utils::get_kits();
+
+		foreach ( $all_kits as $id => $title ) {
+			// Check if this is a valid kit or not.
+			if ( ! Plugin::elementor()->kits_manager->is_kit( $id ) ) {
+				continue;
+			}
+
+			$kit = Plugin::elementor()->documents->get_doc_for_frontend( $id );
+
+			// Use raw settings that doesn't have default values.
+			$kit_raw_settings = $kit->get_data( 'settings' );
+			$ex_raw_settings  = $kit_raw_settings;
+
+			foreach ( $migration_keys as $control_key ) {
+				if ( isset( $kit_raw_settings[ $control_key ] ) ) {
+					continue;
+				}
+
+				$control = $kit->get_controls( $control_key );
+
+				$default_controls = $control['default'];
+				$updated_settings = $default_controls;
+
+				$kit_raw_settings[ $control_key ] = $updated_settings;
+			}
+
+			if ( $ex_raw_settings === $kit_raw_settings ) {
+				continue;
+			}
+
+			$data = array(
+				'settings' => $kit_raw_settings,
+			);
+
+			$kit->save( $data );
+		}
+		// Regenerate Elementor CSS.
+		Utils::clear_elementor_cache();
+	}
+
+	/**
+	 * Regenerate CSS for migrated container spacing styles.
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_0_6() {
+		// Regenerate Elementor CSS.
+		Utils::clear_elementor_cache();
+	}
+
+	/**
+	 * Refresh the templates library.
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_1() {
+		// Refresh templates library.
+		Remote::get_instance()->get_templates_info( true );
+	}
+
+	/**
+	 * Migration for v2.2.1
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_2_1() {
+		// Refresh templates library.
+		Remote::get_instance()->get_templates_info( true );
+	}
+
+	/**
+	 * Migrations for v2.3.2.
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_3_2() {
+		// Regenerate Elementor CSS.
+		Utils::clear_elementor_cache();
+	}
+
+	/**
+	 * Remove site identity settings from existing Style Kits.
+	 *
+	 * @since 2.7.0
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_7() {
+		$kits = get_posts(
+			array(
+				'fields'         => 'ids',
+				'post_type'      => Source_Local::CPT,
+				'post_status'    => 'any',
+				'posts_per_page' => -1,
+				'meta_key'       => Document::TYPE_META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				'meta_value'     => 'kit', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			)
+		);
+
+		foreach ( $kits as $kit_id ) {
+			Manager::remove_site_settings( $kit_id );
+		}
+	}
+
+	/**
+	 * Migrations for v2.8.0.
+	 *
+	 * @since 2.8.0
+	 *
+	 * @return void
+	 */
+	protected function upgrade_2_8() {
+		// Usage tracking was removed.
+		wp_clear_scheduled_hook( 'analog/tracker/send_event' );
+		delete_option( 'ang_data_collection' );
+		Options::get_instance()->delete( 'ang_data_collection' );
+
+		// Licensing was removed; every feature and library item is now free.
+		Options::get_instance()->delete( 'ang_license_key' );
+		Options::get_instance()->delete( 'ang_license_key_status' );
+		delete_transient( 'ang_license_message' );
 	}
 }

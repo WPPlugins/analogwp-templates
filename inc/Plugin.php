@@ -2,13 +2,20 @@
 /**
  * Class Analog\Plugin.
  *
- * @copyright 2020 Dashwork Studio Pvt. Ltd.
+ * @copyright SmallTownDev
  * @package Analog
  */
 
 namespace Analog;
 
+use Analog\Featuresets\Register_Featuresets as Featuresets;
 use Analog\Admin\Notices;
+use Analog\Admin\Delta_Promo;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+use Analog\Elementor\Google_Fonts;
 
 /**
  * Main class for the plugin.
@@ -63,15 +70,21 @@ final class Plugin {
 	 * @since 1.6.0
 	 */
 	public function register() {
-		add_action( 'plugins_loaded', array( self::$instance, 'load_textdomain' ) );
+		add_action( 'init', array( self::$instance, 'load_textdomain' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( ANG_PLUGIN_FILE ), array( self::$instance, 'plugin_action_links' ) );
 		add_action( 'admin_enqueue_scripts', array( self::$instance, 'scripts' ) );
 		add_filter( 'analog/app/strings', array( self::$instance, 'send_strings_to_app' ) );
 
 		add_action( 'admin_bar_menu', array( self::$instance, 'add_kit_to_menu_bar' ), 400 );
 
+		// Register Featuresets.
+		Featuresets::get_instance();
+
 		( new Consumer() )->register();
 		( new Notices() )->register();
+		( new Delta_Promo() )->register();
+		Sunset::register();
+		( new Google_Fonts() )->register();
 
 		// Migrations.
 		$this->database_upgrader = new Database_Upgrader();
@@ -89,13 +102,12 @@ final class Plugin {
 		}
 
 		wp_enqueue_style( 'wp-components' );
-		wp_enqueue_style( 'analog-google-fonts', 'https://fonts.googleapis.com/css?family=Poppins:400,500,600,700&display=swap', array(), '20190716' );
-		wp_enqueue_style( 'ang-sk-main', ANG_PLUGIN_URL . 'assets/css/sk-main.css', array(), filemtime( ANG_PLUGIN_DIR . 'assets/css/sk-main.css' ) );
+		wp_enqueue_style( 'analog-google-fonts', ANG_PLUGIN_URL . 'assets/css/inter-font.css', array(), filemtime( ANG_PLUGIN_DIR . 'assets/css/inter-font.css' ) );
 		wp_enqueue_style( 'analogwp-components-css', ANG_PLUGIN_URL . 'assets/css/sk-components.css', array(), filemtime( ANG_PLUGIN_DIR . 'assets/css/sk-components.css' ) );
 
 		wp_enqueue_script(
 			'analogwp-app',
-			ANG_PLUGIN_URL . 'assets/js/app.js',
+			ANG_PLUGIN_URL . 'assets/js/app/index.js',
 			array(
 				'react',
 				'react-dom',
@@ -107,17 +119,15 @@ final class Plugin {
 				'wp-api-fetch',
 				'wp-html-entities',
 			),
-			filemtime( ANG_PLUGIN_DIR . 'assets/js/app.js' ),
+			filemtime( ANG_PLUGIN_DIR . 'assets/js/app/index.js' ),
 			true
 		);
-		wp_set_script_translations( 'analogwp-app', 'ang' );
+		wp_set_script_translations( 'analogwp-app', 'analogwp-templates', ANG_PLUGIN_DIR . 'languages' );
 
 		$i10n = apply_filters( // phpcs:ignore
 			'analog/app/strings',
 			array(
-				'is_settings_page'  => 'toplevel_page_analogwp_templates' === $hook,
-				'rollback_url'      => wp_nonce_url( admin_url( 'admin-post.php?action=ang_rollback&version=VERSION' ), 'ang_rollback' ),
-				'rollback_versions' => Utils::get_rollback_versions(),
+				'is_settings_page' => 'toplevel_page_analogwp_templates' === $hook,
 			)
 		);
 
@@ -149,33 +159,49 @@ final class Plugin {
 
 		$global_kit_title = get_the_title( Utils::get_global_kit_id() );
 
+		$plugins = get_option( 'active_plugins' );
+		$plugins = array_map( array( $this, 'filter_plugins' ), $plugins );
+
 		$new_domains = array(
-			'ajaxurl'        => admin_url( 'admin-ajax.php' ),
-			'favorites'      => $favorites,
-			'blockFavorites' => $block_favorites,
-			'isPro'          => false,
-			'version'        => ANG_VERSION,
-			'elementorURL'   => admin_url( 'edit.php?post_type=elementor_library' ),
-			'debugMode'      => ( defined( 'ANALOG_DEV_DEBUG' ) && ANALOG_DEV_DEBUG ),
-			'pluginURL'      => ANG_PLUGIN_URL,
-			'license'        => array(
-				'status'  => Options::get_instance()->get( 'ang_license_key_status' ),
-				'message' => get_transient( 'ang_license_message' ),
-			),
-			'installed_kits' => Utils::imported_remote_kits(),
-			'globalKit'      => array(
+			'ajaxurl'                 => admin_url( 'admin-ajax.php' ),
+			'favorites'               => $favorites,
+			'blockFavorites'          => $block_favorites,
+			'version'                 => ANG_VERSION,
+			'elementorURL'            => admin_url( 'edit.php?post_type=elementor_library' ),
+			'debugMode'               => ( defined( 'ANALOG_DEV_DEBUG' ) && ANALOG_DEV_DEBUG ),
+			'pluginURL'               => ANG_PLUGIN_URL,
+			'installed_kits'          => Utils::imported_remote_kits(),
+			'globalKit'               => array(
 				array(
 					'label' => $global_kit_title,
 					'value' => $global_kit_title,
 				),
 			),
-			'adminURL'       => admin_url( 'admin.php?page=ang-settings&tab=general#global_kit' ),
-			'blockMediaURL'  => 'https://bs.analogwp.com/',
+			'adminURL'                => admin_url( 'admin.php?page=ang-settings&tab=general#global_kit' ),
+			'blockMediaURL'           => 'https://ss.analogwp.com/',
+			'librarySunset'           => ang_library_retired() ? Sunset::headline() . ' ' . Sunset::details() : Sunset::headline(),
+			'libraryRetired'          => ang_library_retired(),
+			'isGlobalSkEnabled'       => (bool) Options::get_instance()->get( 'use_global_sk' ),
+			'globalSkAlwaysEnableURL' => admin_url( 'admin.php?page=style-kits' ),
+			'isContainer'             => Utils::is_container(),
+			'activePlugins'           => array_values( $plugins ),
+			'wp_version'              => get_bloginfo( 'version' ),
 		);
 
 		$domains += $new_domains;
 
 		return $domains;
+	}
+
+	/**
+	 * Filter plugin name.
+	 *
+	 * @param string $plugin Plugin name.
+	 * @return string
+	 */
+	public function filter_plugins( $plugin ) {
+		$plugin = explode( '/', $plugin );
+		return $plugin[0];
 	}
 
 	/**
@@ -193,14 +219,9 @@ final class Plugin {
 	 * @return array An array of plugin action links.
 	 */
 	public function plugin_action_links( $links ) {
-		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'admin.php?page=ang-settings' ), __( 'Settings', 'ang' ) );
+		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', esc_url( admin_url( 'admin.php?page=ang-settings' ) ), esc_html__( 'Settings', 'analogwp-templates' ) );
 
 		array_unshift( $links, $settings_link );
-
-		if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-			/* translators: %1$s: Link to Style Kits Pro. %2$s: Go Pro text. */
-			$links['go_pro'] = sprintf( '<a href="%1$s" style="color: #5c32b6;font-weight: 700;" target="_blank" class="ang-plugins-gopro">%2$s</a>', Utils::get_pro_link(), __( 'Go Pro', 'ang' ) );
-		}
 
 		return $links;
 	}
@@ -218,20 +239,21 @@ final class Plugin {
 
 		require_once ANG_PLUGIN_DIR . 'inc/register-settings.php';
 		require_once ANG_PLUGIN_DIR . 'inc/settings-helpers.php';
+		require_once ANG_PLUGIN_DIR . 'inc/Featuresets/class-register-featuresets.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-base.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-import-image.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-options.php';
+		require_once ANG_PLUGIN_DIR . 'inc/Core/SVGs/Allow.php';
 		require_once ANG_PLUGIN_DIR . 'inc/Consumer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Notice.php';
 		require_once ANG_PLUGIN_DIR . 'inc/admin/Notices.php';
+		require_once ANG_PLUGIN_DIR . 'inc/class-sunset.php';
+		require_once ANG_PLUGIN_DIR . 'inc/admin/Delta_Promo.php';
 		require_once ANG_PLUGIN_DIR . 'inc/Utils.php';
 		require_once ANG_PLUGIN_DIR . 'inc/api/class-remote.php';
 		require_once ANG_PLUGIN_DIR . 'inc/api/class-local.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-analog-importer.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/Google_Fonts.php';
 		require_once ANG_PLUGIN_DIR . 'inc/class-elementor.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-tracker.php';
-		require_once ANG_PLUGIN_DIR . 'inc/class-cron.php';
 
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/Reset_Default_Style_Trait.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/trait-document.php';
@@ -245,8 +267,6 @@ final class Plugin {
 
 		require_once ANG_PLUGIN_DIR . 'inc/admin/class-admin.php';
 
-		require_once ANG_PLUGIN_DIR . 'inc/class-beta-testers.php';
-
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/sections/background-color-classes.php';
 
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/kit/Manager.php';
@@ -254,13 +274,13 @@ final class Plugin {
 		require_once ANG_PLUGIN_DIR . 'inc/Core/Util/Migration.php';
 		require_once ANG_PLUGIN_DIR . 'inc/elementor/kit/tabs/Theme_Style_Kits.php';
 
-		if ( ! defined( 'ANG_PRO_VERSION' ) ) {
-			require_once ANG_PLUGIN_DIR . 'inc/elementor/Promotions.php';
-		}
-
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			require_once ANG_PLUGIN_DIR . 'inc/cli/commands.php';
 		}
+
+		// Features formerly in Style Kits Pro.
+		require_once ANG_PLUGIN_DIR . 'inc/pro/class-features.php';
+		\Analog\Pro\Features::load();
 	}
 
 	/**
@@ -271,7 +291,7 @@ final class Plugin {
 	 * @return void
 	 */
 	public function add_kit_to_menu_bar( \WP_Admin_Bar $wp_admin_bar ) {
-		if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG  ) {
+		if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
 			return;
 		}
 
@@ -281,21 +301,25 @@ final class Plugin {
 		if ( ! isset( $settings['ang_action_tokens'] ) ) {
 			$title = get_the_title( Options::get_instance()->get( 'global_kit' ) );
 		} else {
-			$title = get_the_title( $settings['ang_action_tokens'] );
+			$title = get_the_title( absint( $settings['ang_action_tokens'] ) );
 		}
 
 		$parent = 'style_kits';
-		$wp_admin_bar->add_menu( array(
-			'id'     => $parent,
-			'parent' => 'elementor_inspector',
-			'title'  => 'Style Kit',
-		) );
+		$wp_admin_bar->add_menu(
+			array(
+				'id'     => $parent,
+				'parent' => 'elementor_inspector',
+				'title'  => 'Style Kit',
+			)
+		);
 
-		$wp_admin_bar->add_menu( array(
-			'id'     => 'style_kits_kit',
-			'parent' => $parent,
-			'title'  => 'Kit: ' . $title,
-		) );
+		$wp_admin_bar->add_menu(
+			array(
+				'id'     => 'style_kits_kit',
+				'parent' => $parent,
+				'title'  => 'Kit: ' . esc_html( $title ),
+			)
+		);
 	}
 
 	/**
@@ -315,7 +339,38 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain() {
-		load_plugin_textdomain( 'ang', false, dirname( plugin_basename( ANG_PLUGIN_DIR ) ) . '/languages/' );
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+		$mofile = ANG_PLUGIN_DIR . 'languages/' . ANG_TEXT_DOMAIN . '-' . $locale . '.mo';
+
+		if ( file_exists( $mofile ) ) {
+			load_textdomain( ANG_TEXT_DOMAIN, $mofile );
+		}
+
+		$this->load_legacy_textdomain();
+	}
+
+	/**
+	 * Load legacy translation files into the current text domain.
+	 *
+	 * This keeps existing custom translations working while the plugin migrates
+	 * from the historic `ang` text domain to the plugin-slug text domain.
+	 *
+	 * @return void
+	 */
+	private function load_legacy_textdomain() {
+		$locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+
+		$mofile_paths = array(
+			WP_LANG_DIR . '/plugins/' . ANG_LEGACY_TEXT_DOMAIN . '-' . $locale . '.mo',
+			ANG_PLUGIN_DIR . 'languages/' . ANG_LEGACY_TEXT_DOMAIN . '-' . $locale . '.mo',
+		);
+
+		foreach ( $mofile_paths as $mofile_path ) {
+			if ( file_exists( $mofile_path ) ) {
+				load_textdomain( ANG_TEXT_DOMAIN, $mofile_path );
+				break;
+			}
+		}
 	}
 
 	/**
@@ -326,7 +381,7 @@ final class Plugin {
 	 * @return Plugin Plugin main instance.
 	 */
 	public static function instance() {
-		return static::$instance;
+		return self::$instance;
 	}
 
 	/**
@@ -338,14 +393,14 @@ final class Plugin {
 	 * @return bool True if the plugin main instance could be loaded, false otherwise.
 	 */
 	public static function load( $main_file ) {
-		if ( null !== static::$instance ) {
+		if ( null !== self::$instance ) {
 			return false;
 		}
 
-		static::$instance = new static( $main_file );
-		static::$instance->register();
+		self::$instance = new self( $main_file );
+		self::$instance->register();
 
-		do_action( 'ang_loaded' );
+		do_action( 'ang_loaded' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 
 		return true;
 	}

@@ -20,7 +20,7 @@ class Misc extends Settings_Page {
 	 */
 	public function __construct() {
 		$this->id    = 'misc';
-		$this->label = __( 'Misc', 'ang' );
+		$this->label = __( 'Misc', 'analogwp-templates' );
 
 		parent::__construct();
 	}
@@ -32,24 +32,27 @@ class Misc extends Settings_Page {
 	 */
 	public function get_settings() {
 		$settings = apply_filters(
-			'ang_misc_settings',
+			'ang_misc_settings', // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 			array(
 				array(
 					'type' => 'title',
 					'id'   => 'ang_misc',
 				),
 				array(
-					'title'         => __( 'Usage Data Tracking', 'ang' ),
-					'desc'          => __( 'Opt-in to our anonymous plugin data collection and to updates', 'ang' ),
-					'id'            => 'ang_data_collection',
+					'title'         => __( 'Show Global Kit Data', 'analogwp-templates' ),
+					'desc'          => sprintf(
+						"%s <a href='https://analogwp.com/docs/global-kit-data/'>%s</a>",
+						__( 'Global Colors and Fonts that belong to the Global Style Kit will still be available when working with other Style Kits.', 'analogwp-templates' ),
+						__( 'More Info', 'analogwp-templates' )
+					),
+					'id'            => 'also_inline_global_kit',
 					'default'       => false,
 					'type'          => 'checkbox',
 					'checkboxgroup' => 'start',
-					'desc_tip'      => __( 'We guarantee no sensitive data is collected. ', 'ang' ) . '<a class="ang-link" href="https://docs.analogwp.com/article/547-what-data-is-tracked-by-the-plugin" target="_blank">' . __( 'More Info', 'ang' ) . '</a>',
 				),
 				array(
-					'title'         => __( 'Remove Data on Uninstall', 'ang' ),
-					'desc'          => __( 'Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed.', 'ang' ),
+					'title'         => __( 'Remove Data on Uninstall', 'analogwp-templates' ),
+					'desc'          => __( 'Check this box to remove all data stored by Style Kit for Elementor plugin, including license info, user settings, import history etc. Any imported or manually saved Style Kits are not removed.', 'analogwp-templates' ),
 					'id'            => 'remove_on_uninstall',
 					'default'       => false,
 					'type'          => 'checkbox',
@@ -62,7 +65,7 @@ class Misc extends Settings_Page {
 			)
 		);
 
-		return apply_filters( 'ang_get_settings_' . $this->id, $settings );
+		return apply_filters( 'ang_get_settings_' . $this->id, $settings ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 	}
 
 	/**

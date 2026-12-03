@@ -43,7 +43,34 @@ class Theme_Style_Kits extends Tab_Base {
 	 * @return string|void
 	 */
 	public function get_title() {
-		return __( 'Style Kits', 'ang' );
+		return __( 'Style Kits', 'analogwp-templates' );
+	}
+
+	/**
+	 * Tab Group.
+	 *
+	 * @return string
+	 */
+	public function get_group() {
+		return 'theme-style';
+	}
+
+	/**
+	 * Tab icon.
+	 *
+	 * @return string
+	 */
+	public function get_icon() {
+		return 'eicon-global-settings';
+	}
+
+	/**
+	 * Tab help URL.
+	 *
+	 * @return string
+	 */
+	public function get_help_url() {
+		return 'https://analogwp.com/docs/';
 	}
 
 	/**
@@ -54,4 +81,19 @@ class Theme_Style_Kits extends Tab_Base {
 	protected function register_tab_controls() {}
 }
 
-new Theme_Style_Kits( Kit::class );
+add_action(
+	'init',
+	function () {
+		new Theme_Style_Kits( Kit::class );
+
+		/**
+		* Fires on tabs registering.
+		*/
+		add_action(
+			'elementor/kit/register_tabs',
+			function ( $kit ) {
+				$kit->register_tab( 'theme-style-kits', Theme_Style_Kits::class );
+			}
+		);
+	}
+);

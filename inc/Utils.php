@@ -8,9 +8,12 @@
 namespace Analog;
 
 use Analog\Core\Storage\Transients;
-use Elementor\Controls_Manager;
 use Elementor\Core\Base\Document;
 use Elementor\Core\Kits\Manager;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 use Elementor\TemplateLibrary\Source_Local;
 use WP_Query;
 
@@ -106,7 +109,7 @@ class Utils extends Base {
 
 		$imports[] = compact( 'id', 'post_id', 'method', 'time' );
 
-		update_option( '_ang_import_history', $imports );
+		update_option( '_ang_import_history', array_slice( $imports, -100 ), false );
 	}
 
 	/**
@@ -132,7 +135,7 @@ class Utils extends Base {
 
 			if ( $global_token && $post->ID === $global_token && $prefix ) {
 				/* translators: Global Style Kit post title. */
-				$title = sprintf( __( 'Global: %s', 'ang' ), $title );
+				$title = sprintf( __( 'Global: %s', 'analogwp-templates' ), $title );
 			}
 
 			$tokens[ $post->ID ] = $title;
@@ -148,6 +151,76 @@ class Utils extends Base {
 	 */
 	public static function get_global_kit_id() {
 		return (int) Options::get_instance()->get( 'global_kit' );
+	}
+
+	/**
+	 * Capability required to create or import Style Kits.
+	 *
+	 * Contributors have `edit_posts` and can use Elementor, but Style Kits are
+	 * site-wide theme styles. Default is `edit_others_posts` so editors and
+	 * administrators retain Clone/Import, while contributors cannot.
+	 *
+	 * @since 2.6.6
+	 * @return string
+	 */
+	public static function get_create_kits_capability() {
+		/**
+		 * Filter the capability required to create or import Style Kits.
+		 *
+		 * @since 2.6.6
+		 * @param string $capability Default edit_others_posts.
+		 */
+		return (string) apply_filters( 'analog_create_kits_capability', 'edit_others_posts' );
+	}
+
+	/**
+	 * Capability required to manage Style Kits in wp-admin.
+	 *
+	 * Matches Local Style Kits and Settings screens (`manage_options`).
+	 *
+	 * @since 2.6.6
+	 * @return string
+	 */
+	public static function get_manage_kits_capability() {
+		/**
+		 * Filter the capability required to trash, set global, or locally import/export Style Kits.
+		 *
+		 * @since 2.6.6
+		 * @param string $capability Default manage_options.
+		 */
+		return (string) apply_filters( 'analog_manage_kits_capability', 'manage_options' );
+	}
+
+	/**
+	 * Whether the current user can create or import Style Kits.
+	 *
+	 * Used to close CVE-2026-65484 (contributor missing authorization).
+	 *
+	 * @since 2.6.6
+	 * @return bool
+	 */
+	public static function current_user_can_create_kits() {
+		if ( ! current_user_can( self::get_create_kits_capability() ) ) {
+			return false;
+		}
+
+		if ( ! class_exists( '\Elementor\User' ) ) {
+			return false;
+		}
+
+		return \Elementor\User::is_current_user_can_edit_post_type( Source_Local::CPT );
+	}
+
+	/**
+	 * Whether the current user can manage Style Kits in wp-admin.
+	 *
+	 * Covers trash, set-global, and local import/export.
+	 *
+	 * @since 2.6.6
+	 * @return bool
+	 */
+	public static function current_user_can_manage_kits() {
+		return current_user_can( self::get_manage_kits_capability() );
 	}
 
 	/**
@@ -230,9 +303,12 @@ class Utils extends Base {
 	 * @return array
 	 */
 	public static function posts_using_stylekit( $kit_id = false ) {
-		$post_types  = get_post_types( array( 'public' => true ) );
-		$post_types += array( 'elementor_library' );
+		$post_types = get_post_types( array( 'public' => true ) );
 		unset( $post_types['attachment'] );
+
+		if ( ! in_array( 'elementor_library', $post_types, true ) ) {
+			$post_types += array( 'elementor_library' );
+		}
 
 		$query_args = array(
 			'post_type'      => apply_filters( 'analog/stylekit/posttypes', $post_types ),
@@ -288,97 +364,6 @@ class Utils extends Base {
 	}
 
 	/**
-	 * Refresh all posts using a specific Style Kit.
-	 *
-	 * @param array $token Token/Style Kit data.
-	 * @param bool  $kit_id Style Kit ID.
-	 * @param bool  $current_id ID of post being edited.
-	 *
-	 * @since 1.2.3
-	 *
-	 * @return bool
-	 */
-	public static function refresh_posts_using_stylekit( $token, $kit_id = false, $current_id = false ) {
-		if ( self::get_global_kit_id() === (int) $kit_id ) {
-			$posts = self::posts_using_stylekit();
-		} else {
-			$posts = self::posts_using_stylekit( $kit_id );
-		}
-
-		// Return early if there aren't any posts.
-		if ( ! $posts ) {
-			return false;
-		}
-
-		foreach ( $posts as $post_id ) {
-			if ( (int) $current_id === $post_id ) {
-				continue;
-			}
-
-			self::add_to_stylekit_queue( $post_id );
-
-			$tokens = json_decode( $token, ARRAY_A );
-
-			$tokens['ang_action_tokens'] = $kit_id;
-
-			self::update_style_kit_for_post( $post_id, $tokens );
-		}
-
-		return true;
-	}
-
-	/**
-	 * Add a post to Stylekit queue.
-	 *
-	 * A style kit queue holds an array of posts
-	 * that needs their style kit data refreshed.
-	 *
-	 * @since 1.2.3
-	 * @param int $posts Post ID.
-	 *
-	 * @return void
-	 */
-	public static function add_to_stylekit_queue( $posts ) {
-		$queue = Options::get_instance()->get( 'stylekit_refresh_queue' );
-
-		if ( ! $queue ) {
-			$queue = array();
-		}
-
-		$queue[] = $posts;
-
-		Options::get_instance()->set( 'stylekit_refresh_queue', array_unique( $queue ) );
-	}
-
-	/**
-	 * Remove a post from Stylekit.
-	 *
-	 * @param int $item Post ID.
-	 * @since 1.2.3
-	 * @return void
-	 */
-	public static function remove_from_stylekit_queue( $item ) {
-		$queue = Options::get_instance()->get( 'stylekit_refresh_queue' );
-		$key   = array_search( (int) $item, $queue, true );
-
-		if ( false !== $key ) {
-			unset( $queue[ $key ] );
-		}
-
-		Options::get_instance()->set( 'stylekit_refresh_queue', $queue );
-	}
-
-	/**
-	 * Get a list of posts in style kit queue.
-	 *
-	 * @since 1.2.3
-	 * @return array|bool
-	 */
-	public static function get_stylekit_queue() {
-		return Options::get_instance()->get( 'stylekit_refresh_queue' );
-	}
-
-	/**
 	 * Get a list of Style Kits that were imported from library.
 	 *
 	 * @since 1.3.4
@@ -418,58 +403,6 @@ class Utils extends Base {
 	}
 
 	/**
-	 * Get valid rollback versions.
-	 *
-	 * @since 1.3.7
-	 * @return array|mixed
-	 */
-	public static function get_rollback_versions() {
-		$rollback_versions = get_transient( 'ang_rollback_versions_' . ANG_VERSION );
-
-		if ( false === $rollback_versions ) {
-			$max_versions = 30;
-
-			require_once ABSPATH . 'wp-admin/includes/plugin-install.php';
-
-			$plugin_information = plugins_api(
-				'plugin_information',
-				array( 'slug' => 'analogwp-templates' )
-			);
-
-			if ( empty( $plugin_information->versions ) || ! is_array( $plugin_information->versions ) ) {
-				return array();
-			}
-
-			krsort( $plugin_information->versions, SORT_NATURAL );
-
-			$rollback_versions = array();
-
-			$current_index = 0;
-
-			foreach ( $plugin_information->versions as $version => $download_link ) {
-				if ( $max_versions <= $current_index ) {
-					break;
-				}
-
-				if ( preg_match( '/(trunk|beta|rc)/i', strtolower( $version ) ) ) {
-					continue;
-				}
-
-				if ( version_compare( $version, ANG_VERSION, '>=' ) ) {
-					continue;
-				}
-
-				$current_index++;
-				$rollback_versions[] = $version;
-			}
-
-			set_transient( 'ang_rollback_versions_' . ANG_VERSION, $rollback_versions, WEEK_IN_SECONDS );
-		}
-
-		return $rollback_versions;
-	}
-
-	/**
 	 * Convert string to boolean.
 	 *
 	 * @param array $data Array object.
@@ -483,7 +416,7 @@ class Utils extends Base {
 
 		array_walk_recursive(
 			$data,
-			function( &$value, $key ) {
+			function ( &$value, $key ) {
 				if ( 'isInner' === $key || 'isLinked' === $key ) {
 					$value = (bool) $value;
 				}
@@ -514,7 +447,7 @@ class Utils extends Base {
 
 		return array_filter(
 			$settings,
-			function( $key ) use ( $allowed ) {
+			function ( $key ) use ( $allowed ) {
 				foreach ( $allowed as $allow ) {
 					if ( strpos( $key, $allow ) === 0 ) {
 						return false;
@@ -554,20 +487,6 @@ class Utils extends Base {
 		$modified_settings = array_merge( $preserved_settings, $tokens );
 
 		\update_post_meta( $post_id, '_elementor_page_settings', wp_slash( $modified_settings ) );
-	}
-
-	/**
-	 * Check if current user has a valid license.
-	 *
-	 * @access public
-	 * @since 1.4.0
-	 * @return bool Whether license is valid or not.
-	 */
-	public static function has_valid_license() {
-		$license = Options::get_instance()->get( 'ang_license_key' );
-		$message = Options::get_instance()->get( 'ang_license_key_status' );
-
-		return ! empty( $license ) && 'valid' === $message;
 	}
 
 	/**
@@ -649,7 +568,7 @@ class Utils extends Base {
 
 			if ( $global_kit && $post->ID === $global_kit && $prefix ) {
 				/* translators: Global Style Kit post title. */
-				$title = sprintf( __( 'Global: %s', 'ang' ), $title );
+				$title = 'Global: ' . $title;
 			}
 
 			$kits[ $post->ID ] = $title;
@@ -669,41 +588,6 @@ class Utils extends Base {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::line( $message );
 		}
-	}
-
-	/**
-	 * Get Style Kit Pro link.
-	 *
-	 * @since 1.6.0
-	 * @access public
-	 * @static
-	 *
-	 * @param array $args UTM arguments.
-	 *
-	 * @return string
-	 */
-	public static function get_pro_link( $args = array() ) {
-		static $theme_name = false;
-
-		if ( ! $theme_name ) {
-			$theme_obj = wp_get_theme();
-			if ( $theme_obj->parent() ) {
-				$theme_name = $theme_obj->parent()->get( 'Name' );
-			} else {
-				$theme_name = $theme_obj->get( 'Name' );
-			}
-
-			$theme_name = sanitize_key( $theme_name );
-		}
-
-		$default_args = array(
-			'utm_source'   => 'wp-plugin',
-			'utm_campaign' => 'gopro',
-			'utm_medium'   => 'wp-dash',
-			'utm_term'     => $theme_name,
-		);
-
-		return add_query_arg( wp_parse_args( $args, $default_args ), 'https://analogwp.com/style-kits-pro/' );
 	}
 
 	/**
@@ -763,12 +647,45 @@ class Utils extends Base {
 		return $document->get_settings( $setting );
 	}
 
+
+	/**
+	 * Get Kit active on document.
+	 *
+	 * @since 1.9.0
+	 *
+	 * @param int $post_id Post ID.
+	 *
+	 * @return mixed
+	 */
+	public static function get_document_kit( $post_id ) {
+		// Exit early if no post id provided.
+		if ( ! $post_id ) {
+			return false;
+		}
+
+		$document = Plugin::elementor()->documents->get_doc_for_frontend( $post_id );
+
+		// Check if document exists.
+		if ( ! $document ) {
+			return false;
+		}
+
+		$kit_id = $document->get_settings( 'ang_action_tokens' );
+
+		// Check if this is a valid kit or not.
+		if ( ! Plugin::elementor()->kits_manager->is_kit( $kit_id ) ) {
+			return false;
+		}
+
+		return Plugin::elementor()->documents->get_doc_for_frontend( $kit_id );
+	}
+
 	/**
 	 * Check if the installed version of Elementor is older than a specified version.
 	 *
 	 * @param string $version Version number.
 	 *
-	 * @since n.e.x.t
+	 * @since 1.8.0
 	 *
 	 * @return bool
 	 */
@@ -788,14 +705,140 @@ class Utils extends Base {
 	 * @return string
 	 */
 	public static function get_kit_settings_tab() {
-		if ( self::is_elementor_pre( '3.0' ) ) {
-			$tab = Controls_Manager::TAB_STYLE;
-		} else {
-			$tab = 'theme-style-kits';
-		}
+		$tab = 'theme-style-kits';
 
 		return $tab;
 	}
+
+	/**
+	 * Get the current kit ID.
+	 *
+	 * @param $id int
+	 *
+	 * @return bool
+	 */
+	public static function set_elementor_active_kit( $id ) {
+		$default_kit       = Options::get_instance()->get( 'global_kit' );
+		$elementor_kit_key = Manager::OPTION_ACTIVE;
+		$elementor_kit     = \get_option( $elementor_kit_key );
+
+		if ( $id !== $default_kit || $id !== $elementor_kit ) {
+			if ( empty( $id ) || '-1' === $id ) {
+				\update_option( $elementor_kit_key, Options::get_instance()->get( 'default_kit' ) );
+			}
+
+			\update_option( $elementor_kit_key, $id );
+
+			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Returns true if Elementor Container experiment is on.
+	 *
+	 * @return bool
+	 */
+	public static function is_elementor_container() {
+		$flexbox_container           = get_option( 'elementor_experiment-container' );
+		$is_flexbox_container_active = \Elementor\Core\Experiments\Manager::STATE_ACTIVE === $flexbox_container;
+
+		if ( 'default' === $flexbox_container || ! $is_flexbox_container_active ) {
+			$experiments                 = \Elementor\Plugin::$instance->experiments ?? new \Elementor\Core\Experiments\Manager();
+			$is_flexbox_container_active = $experiments->is_feature_active( 'container' );
+		}
+
+		if ( ! $is_flexbox_container_active ) {
+			return false;
+		}
+
+		return true;
+	}
+
+	/**
+	 * Returns true if Elementor Optimized Markup experiment is on.
+	 *
+	 * @return bool
+	 */
+	public static function is_elementor_optimized_markup() {
+		return Plugin::elementor()->experiments->is_feature_active( 'e_optimized_markup' );
+	}
+
+	/**
+	 * Returns true if Container experiment is on.
+	 *
+	 * @return bool
+	 */
+	public static function is_container() {
+		$sk_container_lib = Options::get_instance()->get( 'container_library_experiment' );
+
+		if ( self::is_elementor_container() && ( 'default' === $sk_container_lib || false === $sk_container_lib ) ) {
+			return true;
+		}
+
+		return 'active' === $sk_container_lib;
+	}
+
+	/**
+	 * Returns sanitized super global value from super globals if exists.
+	 *
+	 * @since 2.0.5
+	 *
+	 * @param array  $super_global Source data.
+	 * @param string $key          Entry key.
+	 * @param bool   $is_file      Whether the source data came from a file upload.
+	 * @return mixed|null
+	 */
+	public static function get_super_global_value( $super_global, $key, $is_file = false ) {
+		if ( ! isset( $super_global[ $key ] ) ) {
+			return null;
+		}
+
+		if ( $is_file ) {
+			$super_global[ $key ]['name'] = sanitize_file_name( $super_global[ $key ]['name'] );
+
+			return $super_global[ $key ];
+		}
+
+		return wp_kses_post_deep( wp_unslash( $super_global[ $key ] ) );
+	}
+
+	/**
+	 * Unserializes data without instantiating any objects.
+	 *
+	 * Style Kit data is made of arrays and scalars only.
+	 *
+	 * @since 2.7.0
+	 *
+	 * @param mixed $data Data to unserialize, if serialized.
+	 * @return mixed
+	 */
+	public static function safe_unserialize( $data ) {
+		if ( ! is_serialized( $data ) ) {
+			return $data;
+		}
+
+		return @unserialize( trim( $data ), array( 'allowed_classes' => false ) ); // phpcs:ignore
+	}
+
+	/**
+	 * Returns file content.
+	 *
+	 * @since 2.0.5
+	 *
+	 * @param $file
+	 * @param mixed ...$args
+	 * @return false|string
+	 */
+	public static function file_get_contents( $file, ...$args ) {
+		if ( ! is_file( $file ) || ! is_readable( $file ) ) {
+			return false;
+		}
+
+		return file_get_contents( $file, ...$args );
+	}
+
 }
 
 new Utils();

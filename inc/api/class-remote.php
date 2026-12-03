@@ -9,6 +9,7 @@ namespace Analog\API;
 
 use \Analog\Base;
 use Analog\Options;
+use Analog\Utils;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -18,32 +19,10 @@ defined( 'ABSPATH' ) || exit;
  * @package Analog\API
  */
 class Remote extends Base {
-	const TRANSIENT_KEY = 'analogwp_template_info';
-	const ENDPOINT      = 'https://analogwp.com/wp-json/analogwp/v2/info/';
-
 	/**
-	 * API template URL.
-	 * Holds the URL for getting a single template data.
-	 *
-	 * @var string API template URL.
+	 * Default library API host. Change with the `analog/api/store_url` filter.
 	 */
-	private static $template_url = 'https://analogwp.com/wp-json/analogwp/v1/templates/%d';
-
-	/**
-	 * Style kits API endpoint.
-	 *
-	 * @since 1.3.4
-	 * @var string API endpoint for style kits.
-	 */
-	private static $kits_endpoint = 'https://analogwp.com/wp-json/analogwp/v2/stylekits/';
-
-	/**
-	 * Blocks API endpoint.
-	 *
-	 * @since 1.4.0
-	 * @var string API endpoint for style kits.
-	 */
-	private static $blocks_endpoint = 'https://analogwp.com/wp-json/analogwp/v1/blocks/';
+	const STORE_URL = 'https://preview.analogwp.com/';
 
 	/**
 	 * Common API call args.
@@ -65,17 +44,89 @@ class Remote extends Base {
 	}
 
 	/**
+	 * Transient key for library data, changes if container experiment is active.
+	 *
+	 * @return string
+	 */
+	public static function transient_key() {
+		$key = 'analogwp_template_info';
+
+		if ( Utils::is_container() ) {
+			$key .= '_v3';
+		}
+
+		return $key;
+	}
+
+	/**
+	 * Full URL for a library API route.
+	 *
+	 * @param string $route Route under wp-json/analogwp/, e.g. `v1/blocks/12`.
+	 * @return string
+	 */
+	public static function url( $route ) {
+		/**
+		 * Filters the library API host.
+		 *
+		 * @param string $store_url Base URL, with trailing slash.
+		 */
+		$store_url = apply_filters( 'analog/api/store_url', self::STORE_URL ); // phpcs:ignore WordPress.NamingConventions.ValidHookName.UseUnderscores
+
+		return trailingslashit( $store_url ) . 'wp-json/analogwp/' . $route;
+	}
+
+	/**
+	 * Library listing with no items, served once the library is retired.
+	 *
+	 * @return array
+	 */
+	public static function empty_library() {
+		return array(
+			'timestamp' => time(),
+			'library'   => array(
+				'templates'     => array(),
+				'blocks'        => array(),
+				'stylekits'     => array(),
+				'template_kits' => array(),
+			),
+		);
+	}
+
+	/**
+	 * Error returned for imports once the library is retired.
+	 *
+	 * @return \WP_Error
+	 */
+	public static function retired_error() {
+		return new \WP_Error( 'library_retired', \Analog\Sunset::headline() );
+	}
+
+	/**
+	 * Returns API endpoint for remote library, changes if container experiment is active.
+	 *
+	 * @return string
+	 */
+	public static function api_endpoint() {
+		return self::url( Utils::is_container() ? 'v3/info/' : 'v2/info/' );
+	}
+
+	/**
 	 * Retrieve template library and save as a transient.
 	 *
 	 * @param boolean $force_update Force new info from remote API.
 	 * @return void
 	 */
 	public static function set_templates_info( $force_update = false ) {
-		$transient = get_transient( self::TRANSIENT_KEY );
+		if ( ang_library_retired() ) {
+			delete_transient( self::transient_key() );
+			return;
+		}
+
+		$transient = get_transient( self::transient_key() );
 
 		if ( ! $transient || $force_update ) {
 			$info = self::request_remote_templates_info( $force_update );
-			set_transient( self::TRANSIENT_KEY, $info, DAY_IN_SECONDS );
+			set_transient( self::transient_key(), $info, DAY_IN_SECONDS );
 		}
 	}
 
@@ -87,10 +138,14 @@ class Remote extends Base {
 	 * @return array
 	 */
 	public function get_templates_info( $force_update = false ) {
-		if ( ! get_transient( self::TRANSIENT_KEY ) || $force_update ) {
+		if ( ang_library_retired() ) {
+			return self::empty_library();
+		}
+
+		if ( ! get_transient( self::transient_key() ) || $force_update ) {
 			self::set_templates_info( true );
 		}
-		return get_transient( self::TRANSIENT_KEY );
+		return get_transient( self::transient_key() );
 	}
 
 	/**
@@ -102,15 +157,22 @@ class Remote extends Base {
 	public static function request_remote_templates_info( $force_update ) {
 		global $wp_version;
 
+		if ( ang_library_retired() ) {
+			return self::empty_library();
+		}
+
 		$body_args = apply_filters( 'analog/api/get_templates/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 
+		if ( $force_update ) {
+			$body_args['force_update'] = $force_update;
+		}
+
 		$request = wp_remote_get(
-			self::ENDPOINT,
+			self::api_endpoint(),
 			array(
 				'timeout'    => $force_update ? 25 : 10,
 				'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url(),
 				'body'       => $body_args,
-				'sslverify'  => false,
 			)
 		);
 
@@ -121,19 +183,23 @@ class Remote extends Base {
 	 * Get Block content.
 	 *
 	 * @param int      $block_id    Block ID.
-	 * @param string   $license     Customer license.
+	 * @param string   $license     Unused, kept for compatibility.
 	 * @param string   $method      Whether being imported from Elementor, or library.
 	 * @param int|bool $site_id     Site ID to fetch Remote template from.
 	 * @return mixed|\WP_Error
 	 */
 	public function get_block_content( $block_id, $license, $method, $site_id ) {
-		$url = self::$blocks_endpoint . $block_id;
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
+		$block_id = absint( $block_id );
+		$url      = self::url( ( Utils::is_container() ? 'v1/patterns/' : 'v1/blocks/' ) . $block_id );
 
 		$body_args = apply_filters( 'analog/api/get_block_content/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => $license,
 				'url'     => home_url(),
 				'method'  => $method,
 				'site_id' => $site_id,
@@ -143,9 +209,8 @@ class Remote extends Base {
 		$response = wp_remote_get(
 			$url,
 			array(
-				'timeout'   => 40,
-				'sslverify' => false,
-				'body'      => $body_args,
+				'timeout' => 40,
+				'body'    => $body_args,
 			)
 		);
 
@@ -182,14 +247,17 @@ class Remote extends Base {
 	 * @return array|mixed|object
 	 */
 	public function get_stylekit_data( $kit ) {
-		$url = self::$kits_endpoint . $kit['id'];
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
+		$url = self::url( 'v2/stylekits/' . absint( $kit['id'] ) );
 
 		global $wp_version;
 		$body_args = apply_filters( 'analog/api/get_stylekits_data/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => Options::get_instance()->get( 'ang_license_key' ),
 				'url'     => home_url(),
 				'site_id' => $kit['site_id'],
 			)
@@ -201,7 +269,6 @@ class Remote extends Base {
 				'timeout'    => 10,
 				'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url(),
 				'body'       => $body_args,
-				'sslverify'  => false,
 			)
 		);
 
@@ -216,19 +283,22 @@ class Remote extends Base {
 	 * Get a single template content.
 	 *
 	 * @param int      $template_id Template ID.
-	 * @param string   $license Customer license.
+	 * @param string   $license Unused, kept for compatibility.
 	 * @param string   $method Whether being imported from Elementor, library, or page.
 	 * @param int|bool $site_id Site ID to fetch Remote template from.
 	 * @return mixed|\WP_Error
 	 */
 	public function get_template_content( $template_id, $license, $method = 'elementor', $site_id = false ) {
-		$url = sprintf( self::$template_url, $template_id );
+		if ( ang_library_retired() ) {
+			return self::retired_error();
+		}
+
+		$url = self::url( 'v1/templates/' . absint( $template_id ) );
 
 		$body_args = apply_filters( 'analog/api/get_template_content/body_args', self::$api_call_args ); // @codingStandardsIgnoreLine
 		$body_args = array_merge(
 			$body_args,
 			array(
-				'license' => $license,
 				'url'     => home_url(),
 				'method'  => $method,
 				'site_id' => $site_id,
@@ -238,9 +308,8 @@ class Remote extends Base {
 		$response = wp_remote_get(
 			$url,
 			array(
-				'timeout'   => 40,
-				'body'      => $body_args,
-				'sslverify' => false,
+				'timeout' => 40,
+				'body'    => $body_args,
 			)
 		);
 
@@ -267,6 +336,7 @@ class Remote extends Base {
 
 		return $template_content;
 	}
+
 }
 
 new Remote();

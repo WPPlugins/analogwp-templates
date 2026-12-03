@@ -49,7 +49,7 @@ final class BackgroundColorClasses extends Module {
 		$element->start_controls_section(
 			'ang_background_color_classes',
 			array(
-				'label' => _x( 'Background Color Classes', 'Section Title', 'ang' ),
+				'label' => _x( 'Background Color Classes', 'Section Title', 'analogwp-templates' ),
 				'tab'   => Utils::get_kit_settings_tab(),
 			)
 		);
@@ -58,14 +58,18 @@ final class BackgroundColorClasses extends Module {
 
 		$element->start_controls_tab(
 			'ang_tab_background_light',
-			array( 'label' => __( 'Light', 'ang' ) )
+			array( 'label' => __( 'Light', 'analogwp-templates' ) )
 		);
 
 		$element->add_control(
 			'ang_tab_background_light_desc',
 			array(
 				'type'    => Controls_Manager::RAW_HTML,
-				'raw'     => __( 'Add the class <strong>sk-light-bg</strong> to a section or column to apply these colors.', 'ang' ),
+				'raw'     => sprintf(
+					'%1$s <a href="https://analogwp.com/docs/background-color-classes/" target="_blank">%2$s</a>',
+					__( 'Add the class <strong>sk-light-bg</strong> to a section or column to apply these colors.', 'analogwp-templates' ),
+					__( 'Learn more', 'analogwp-templates' ),
+				),
 				'classes' => 'elementor-descriptor',
 			)
 		);
@@ -73,21 +77,22 @@ final class BackgroundColorClasses extends Module {
 		$element->add_control(
 			'ang_background_light_background',
 			array(
-				'label'     => __( 'Background Color', 'ang' ),
+				'label'     => __( 'Background Color', 'analogwp-templates' ),
 				'type'      => Controls_Manager::COLOR,
+				'default'   => '#F4F4F4',
 				'variable'  => 'ang_background_light_background',
 				'selectors' => array(
 					'{{WRAPPER}}' => '--ang_background_light_background: {{VALUE}};',
 					'{{WRAPPER}} .sk-light-bg:not(.elementor-column)' => 'background-color: {{VALUE}};',
 					'{{WRAPPER}} .sk-dark-bg .elementor-counter-title, {{WRAPPER}} .sk-dark-bg .elementor-counter-number-wrapper' => 'color: currentColor',
-					'{{WRAPPER}} .sk-light-bg.elementor-column > .elementor-element-populated' => 'background-color: {{VALUE}}; color: var(--ang_color_text_light)',
+					'{{WRAPPER}} .sk-light-bg.elementor-column > .elementor-element-populated' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
 		$element->add_control(
 			'ang_background_light_text',
 			array(
-				'label'     => __( 'Text Color', 'ang' ),
+				'label'     => __( 'Text Color', 'analogwp-templates' ),
 				'type'      => Controls_Manager::COLOR,
 				'variable'  => 'ang_color_text_light',
 				'selectors' => array(
@@ -130,7 +135,7 @@ final class BackgroundColorClasses extends Module {
 		$element->add_control(
 			'ang_background_light_heading',
 			array(
-				'label'     => __( 'Headings Color', 'ang' ),
+				'label'     => __( 'Headings Color', 'analogwp-templates' ),
 				'type'      => Controls_Manager::COLOR,
 				'variable'  => 'ang_background_light_heading',
 				'selectors' => array(
@@ -144,14 +149,18 @@ final class BackgroundColorClasses extends Module {
 
 		$element->start_controls_tab(
 			'ang_tab_background_dark',
-			array( 'label' => __( 'Dark', 'ang' ) )
+			array( 'label' => __( 'Dark', 'analogwp-templates' ) )
 		);
 
 		$element->add_control(
 			'ang_tab_background_dark_desc',
 			array(
 				'type'    => Controls_Manager::RAW_HTML,
-				'raw'     => __( 'Add the class <strong>sk-dark-bg</strong> to a section or column to apply these colors.', 'ang' ),
+				'raw'     => sprintf(
+					'%1$s <a href="https://analogwp.com/docs/background-color-classes/" target="_blank">%2$s</a>',
+					__( 'Add the class <strong>sk-dark-bg</strong> to a section or column to apply these colors.', 'analogwp-templates' ),
+					__( 'Learn more', 'analogwp-templates' ),
+				),
 				'classes' => 'elementor-descriptor',
 			)
 		);
@@ -159,22 +168,24 @@ final class BackgroundColorClasses extends Module {
 		$element->add_control(
 			'ang_background_dark_background',
 			array(
-				'label'     => __( 'Background Color', 'ang' ),
+				'label'     => __( 'Background Color', 'analogwp-templates' ),
 				'type'      => Controls_Manager::COLOR,
+				'default'   => '#171720',
 				'variable'  => 'ang_background_dark_background',
 				'selectors' => array(
 					'{{WRAPPER}}' => '--ang_background_dark_background: {{VALUE}};',
 					'{{WRAPPER}} .sk-dark-bg:not(.elementor-column)' => 'background-color: {{VALUE}};',
 					'{{WRAPPER}} .sk-light-bg .elementor-counter-title, {{WRAPPER}} .sk-light-bg .elementor-counter-number-wrapper' => 'color: currentColor;',
-					'{{WRAPPER}} .sk-dark-bg.elementor-column > .elementor-element-populated' => 'background-color: {{VALUE}}; color: var(--ang_color_text_dark)',
+					'{{WRAPPER}} .sk-dark-bg.elementor-column > .elementor-element-populated' => 'background-color: {{VALUE}};',
 				),
 			)
 		);
 		$element->add_control(
 			'ang_background_dark_text',
 			array(
-				'label'     => __( 'Text Color', 'ang' ),
+				'label'     => __( 'Text Color', 'analogwp-templates' ),
 				'type'      => Controls_Manager::COLOR,
+				'default'   => '#FFFFFF',
 				'variable'  => 'ang_color_text_dark',
 				'selectors' => array(
 					'{{WRAPPER}} .sk-dark-bg'   => 'color: {{VALUE}};',
@@ -216,8 +227,9 @@ final class BackgroundColorClasses extends Module {
 		$element->add_control(
 			'ang_background_dark_heading',
 			array(
-				'label'     => __( 'Headings Color', 'ang' ),
+				'label'     => __( 'Headings Color', 'analogwp-templates' ),
 				'type'      => Controls_Manager::COLOR,
+				'default'   => '#FFFFFF',
 				'variable'  => 'ang_background_dark_heading',
 				'selectors' => array(
 					'{{WRAPPER}}'           => '--ang_background_dark_heading: {{VALUE}};',
